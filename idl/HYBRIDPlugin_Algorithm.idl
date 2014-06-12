@@ -17,23 +17,23 @@
 // See http://www.salome-platform.org/ or email : webmaster.salome@opencascade.com
 //
 
-//  File   : GHS3D_Algorithm.idl
+//  File   : HYBRID_Algorithm.idl
 //  Author : Julia DOROVSKIKH
 //
-#ifndef _GHS3D_Algorithm_IDL_
-#define _GHS3D_Algorithm_IDL_
+#ifndef _HYBRID_Algorithm_IDL_
+#define _HYBRID_Algorithm_IDL_
 
 #include "SALOME_Exception.idl"
 #include "SMESH_Hypothesis.idl"
 #include "SMESH_Mesh.idl"
 
 /*!
- * GHS3DPlugin: interfaces to GHS3D related hypotheses and algorithms
+ * HYBRIDPlugin: interfaces to HYBRID related hypotheses and algorithms
  */
-module GHS3DPlugin
+module HYBRIDPlugin
 {
   typedef sequence<double,3> TCoords;
-  struct GHS3DEnforcedVertex {
+  struct HYBRIDEnforcedVertex {
     string name;
     string geomEntry;
     boolean isCompound;
@@ -42,29 +42,29 @@ module GHS3DPlugin
     double size;
   };
   
-  typedef sequence<GHS3DEnforcedVertex> GHS3DEnforcedVertexList;
+  typedef sequence<HYBRIDEnforcedVertex> HYBRIDEnforcedVertexList;
 
-  struct GHS3DEnforcedMesh {
+  struct HYBRIDEnforcedMesh {
     string name;
     string entry;
     SMESH::ElementType elementType;
     string groupName;
   };
   
-  typedef sequence<GHS3DEnforcedMesh> GHS3DEnforcedMeshList;
+  typedef sequence<HYBRIDEnforcedMesh> HYBRIDEnforcedMeshList;
 
   /*!
-   * GHS3DPlugin_GHS3D: interface of "Tetrahedron (GHS3D)" algorithm
+   * HYBRIDPlugin_HYBRID: interface of "Tetrahedron (HYBRID)" algorithm
    */
-  interface GHS3DPlugin_GHS3D : SMESH::SMESH_3D_Algo
+  interface HYBRIDPlugin_HYBRID : SMESH::SMESH_3D_Algo
   {
     SMESH::SMESH_Mesh importGMFMesh(in string aGMFFileName);
   };
 
   /*!
-   * Parameters of "Tetrahedron (GHS3D)" algorithm
+   * Parameters of "Tetrahedron (HYBRID)" algorithm
    */
-  interface GHS3DPlugin_Hypothesis : SMESH::SMESH_Hypothesis
+  interface HYBRIDPlugin_Hypothesis : SMESH::SMESH_Hypothesis
   {
     /*!
      * To mesh "holes" in a solid or not. Default is to mesh.
@@ -175,7 +175,7 @@ module GHS3DPlugin
     double GetEnforcedVertexGeom(in GEOM::GEOM_Object theVertex) raises (SALOME::SALOME_Exception);
     boolean RemoveEnforcedVertex(in double x, in double y, in double z) raises (SALOME::SALOME_Exception);
     boolean RemoveEnforcedVertexGeom(in GEOM::GEOM_Object theVertex) raises (SALOME::SALOME_Exception);
-    GHS3DEnforcedVertexList GetEnforcedVertices();
+    HYBRIDEnforcedVertexList GetEnforcedVertices();
     void ClearEnforcedVertices();
    /*!
     * Set/get/unset an enforced vertex (private method for GUI)
@@ -192,7 +192,7 @@ module GHS3DPlugin
     boolean SetEnforcedMeshSizeWithGroup(in SMESH::SMESH_IDSource theSource, in SMESH::ElementType elementType, in double size, in string groupName) raises (SALOME::SALOME_Exception);
     /* OBSOLETE FUNCTIONS */
     
-    GHS3DEnforcedMeshList GetEnforcedMeshes();
+    HYBRIDEnforcedMeshList GetEnforcedMeshes();
     void ClearEnforcedMeshes();
 
    /*!

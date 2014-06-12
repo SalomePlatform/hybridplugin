@@ -17,14 +17,14 @@
 // See http://www.salome-platform.org/ or email : webmaster.salome@opencascade.com
 //
 
-//  GHS3DPlugin GUI: GUI for plugged-in mesher GHS3DPlugin
-//  File   : GHS3DPluginGUI_HypothesisCreator.cxx
+//  HYBRIDPlugin GUI: GUI for plugged-in mesher HYBRIDPlugin
+//  File   : HYBRIDPluginGUI_HypothesisCreator.cxx
 //  Author : Michael Zorin
-//  Module : GHS3DPlugin
+//  Module : HYBRIDPlugin
 //
-#include "GHS3DPluginGUI_HypothesisCreator.h"
-#include "GHS3DPluginGUI_Enums.h"
-#include "GHS3DPluginGUI_Dlg.h"
+#include "HYBRIDPluginGUI_HypothesisCreator.h"
+#include "HYBRIDPluginGUI_Enums.h"
+#include "HYBRIDPluginGUI_Dlg.h"
 
 #include <GeometryGUI.h>
 
@@ -325,7 +325,7 @@ void EnforcedMeshTableWidgetDelegate::updateEditorGeometry(QWidget *editor,
 //
 
 
-GHS3DPluginGUI_HypothesisCreator::GHS3DPluginGUI_HypothesisCreator( const QString& theHypType )
+HYBRIDPluginGUI_HypothesisCreator::HYBRIDPluginGUI_HypothesisCreator( const QString& theHypType )
 : SMESHGUI_GenericHypothesisCreator( theHypType )
 {
   GeomToolSelected = NULL;
@@ -334,12 +334,12 @@ GHS3DPluginGUI_HypothesisCreator::GHS3DPluginGUI_HypothesisCreator( const QStrin
   iconVertex  = QPixmap(SUIT_Session::session()->resourceMgr()->loadPixmap("GEOM", tr("ICON_OBJBROWSER_VERTEX")));
   iconCompound  = QPixmap(SUIT_Session::session()->resourceMgr()->loadPixmap("GEOM", tr("ICON_OBJBROWSER_COMPOUND")));
 //   mySelectionMgr = SMESH::GetSelectionMgr(SMESHGUI::GetSMESHGUI());
-  myEnfMeshConstraintLabels << tr( "GHS3D_ENF_MESH_CONSTRAINT_NODE" ) << tr( "GHS3D_ENF_MESH_CONSTRAINT_EDGE" ) << tr("GHS3D_ENF_MESH_CONSTRAINT_FACE");
+  myEnfMeshConstraintLabels << tr( "HYBRID_ENF_MESH_CONSTRAINT_NODE" ) << tr( "HYBRID_ENF_MESH_CONSTRAINT_EDGE" ) << tr("HYBRID_ENF_MESH_CONSTRAINT_FACE");
 }
 
-GHS3DPluginGUI_HypothesisCreator::~GHS3DPluginGUI_HypothesisCreator()
+HYBRIDPluginGUI_HypothesisCreator::~HYBRIDPluginGUI_HypothesisCreator()
 {
-  GHS3DPluginGUI_HypothesisCreator* that = (GHS3DPluginGUI_HypothesisCreator*)this;
+  HYBRIDPluginGUI_HypothesisCreator* that = (HYBRIDPluginGUI_HypothesisCreator*)this;
   that->getGeomSelectionTool()->selectionMgr()->clearFilters();
   myEnfMeshWdg->deactivateSelection();
 }
@@ -347,9 +347,9 @@ GHS3DPluginGUI_HypothesisCreator::~GHS3DPluginGUI_HypothesisCreator()
 /**
  * \brief {Get or create the geom selection tool for active study}
  * */
-GeomSelectionTools* GHS3DPluginGUI_HypothesisCreator::getGeomSelectionTool()
+GeomSelectionTools* HYBRIDPluginGUI_HypothesisCreator::getGeomSelectionTool()
 {
-  GHS3DPluginGUI_HypothesisCreator* that = (GHS3DPluginGUI_HypothesisCreator*)this;
+  HYBRIDPluginGUI_HypothesisCreator* that = (HYBRIDPluginGUI_HypothesisCreator*)this;
   _PTR(Study) aStudy = SMESH::GetActiveStudyDocument();
   if (that->GeomToolSelected == NULL || that->GeomToolSelected->getMyStudy() != aStudy) {
     that->GeomToolSelected = new GeomSelectionTools(aStudy);
@@ -357,12 +357,12 @@ GeomSelectionTools* GHS3DPluginGUI_HypothesisCreator::getGeomSelectionTool()
   return that->GeomToolSelected;
 }
 
-GEOM::GEOM_Gen_var GHS3DPluginGUI_HypothesisCreator::getGeomEngine()
+GEOM::GEOM_Gen_var HYBRIDPluginGUI_HypothesisCreator::getGeomEngine()
 {
   return GeometryGUI::GetGeomGen();
 }
 
-QFrame* GHS3DPluginGUI_HypothesisCreator::buildFrame()
+QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
 {
   QFrame* fr = new QFrame( 0 );
   QVBoxLayout* lay = new QVBoxLayout( fr );
@@ -390,12 +390,12 @@ QFrame* GHS3DPluginGUI_HypothesisCreator::buildFrame()
     aStdLayout->addWidget( myName, row++, 1, 1, 1 );
   }
 
-  myToMeshHolesCheck = new QCheckBox( tr( "GHS3D_TO_MESH_HOLES" ), myStdGroup );
+  myToMeshHolesCheck = new QCheckBox( tr( "HYBRID_TO_MESH_HOLES" ), myStdGroup );
   aStdLayout->addWidget( myToMeshHolesCheck, row, 0, 1, 1 );
-  myToMakeGroupsOfDomains = new QCheckBox( tr( "GHS3D_TO_MAKE_DOMAIN_GROUPS" ), myStdGroup );
+  myToMakeGroupsOfDomains = new QCheckBox( tr( "HYBRID_TO_MAKE_DOMAIN_GROUPS" ), myStdGroup );
   aStdLayout->addWidget( myToMakeGroupsOfDomains, row++, 1, 1, 1 );
 
-  aStdLayout->addWidget( new QLabel( tr( "GHS3D_OPTIMIZATIOL_LEVEL" ), myStdGroup ), row, 0, 1, 1 );
+  aStdLayout->addWidget( new QLabel( tr( "HYBRID_OPTIMIZATIOL_LEVEL" ), myStdGroup ), row, 0, 1, 1 );
   myOptimizationLevelCombo = new QComboBox( myStdGroup );
   aStdLayout->addWidget( myOptimizationLevelCombo, row++, 1, 1, 1 );
 
@@ -410,7 +410,7 @@ QFrame* GHS3DPluginGUI_HypothesisCreator::buildFrame()
   QGridLayout* anAdvLayout = new QGridLayout( myAdvGroup );
   anAdvLayout->setSpacing( 6 );
   anAdvLayout->setMargin( 11 );
-  myAdvWidget = new GHS3DPluginGUI_AdvWidget(myAdvGroup);
+  myAdvWidget = new HYBRIDPluginGUI_AdvWidget(myAdvGroup);
   anAdvLayout->addWidget( myAdvWidget);
 
   myAdvWidget->maxMemoryCheck->setText(tr( "MAX_MEMORY_SIZE" ));
@@ -440,7 +440,7 @@ QFrame* GHS3DPluginGUI_HypothesisCreator::buildFrame()
   myAdvWidget->removeInitialCentralPointCheck->setText (tr( "NO_INITIAL_CENTRAL_POINT" ));
   myAdvWidget->boundaryRecoveryCheck         ->setText (tr( "RECOVERY_VERSION" ));
   myAdvWidget->FEMCorrectionCheck            ->setText (tr( "FEM_CORRECTION" ));
-  myAdvWidget->gradationLabel                ->setText (tr( "GHS3D_GRADATION" ));
+  myAdvWidget->gradationLabel                ->setText (tr( "HYBRID_GRADATION" ));
   myAdvWidget->gradationSpinBox->RangeStepAndValidator(1.05, 5.0, 0.05, "length_precision");
   myAdvWidget->textOptionLabel->setText(tr( "TEXT_OPTION" ));
 
@@ -454,9 +454,9 @@ QFrame* GHS3DPluginGUI_HypothesisCreator::buildFrame()
   myEnforcedTableWidget->setColumnCount( ENF_VER_NB_COLUMNS );
   myEnforcedTableWidget->setSortingEnabled(true);
   QStringList enforcedHeaders;
-  enforcedHeaders << tr( "GHS3D_ENF_NAME_COLUMN" )
-                  << tr( "GHS3D_ENF_VER_X_COLUMN" )<< tr( "GHS3D_ENF_VER_Y_COLUMN" ) << tr( "GHS3D_ENF_VER_Z_COLUMN" )
-                  << tr( "GHS3D_ENF_SIZE_COLUMN" ) << tr("GHS3D_ENF_ENTRY_COLUMN") << tr("GHS3D_ENF_VER_COMPOUND_COLUMN") << tr( "GHS3D_ENF_GROUP_COLUMN" );
+  enforcedHeaders << tr( "HYBRID_ENF_NAME_COLUMN" )
+                  << tr( "HYBRID_ENF_VER_X_COLUMN" )<< tr( "HYBRID_ENF_VER_Y_COLUMN" ) << tr( "HYBRID_ENF_VER_Z_COLUMN" )
+                  << tr( "HYBRID_ENF_SIZE_COLUMN" ) << tr("HYBRID_ENF_ENTRY_COLUMN") << tr("HYBRID_ENF_VER_COMPOUND_COLUMN") << tr( "HYBRID_ENF_GROUP_COLUMN" );
 
   myEnforcedTableWidget->setHorizontalHeaderLabels(enforcedHeaders);
   myEnforcedTableWidget->verticalHeader()->hide();
@@ -478,33 +478,33 @@ QFrame* GHS3DPluginGUI_HypothesisCreator::buildFrame()
 
   SMESH_NumberFilter* vertexFilter = new SMESH_NumberFilter("GEOM", TopAbs_SHAPE, 1, shapeTypes);
   myEnfVertexWdg = new StdMeshersGUI_ObjectReferenceParamWdg( vertexFilter, 0, /*multiSel=*/true, /*stretch=*/false);
-  myEnfVertexWdg->SetDefaultText(tr("GHS3D_ENF_SELECT_VERTEX"), "QLineEdit { color: grey }");
+  myEnfVertexWdg->SetDefaultText(tr("HYBRID_ENF_SELECT_VERTEX"), "QLineEdit { color: grey }");
   
-  QLabel* myXCoordLabel = new QLabel( tr( "GHS3D_ENF_VER_X_LABEL" ), myEnfGroup );
+  QLabel* myXCoordLabel = new QLabel( tr( "HYBRID_ENF_VER_X_LABEL" ), myEnfGroup );
   myXCoord = new SMESHGUI_SpinBox(myEnfGroup);
   myXCoord->RangeStepAndValidator(COORD_MIN, COORD_MAX, 10.0, "length_precision");
-  QLabel* myYCoordLabel = new QLabel( tr( "GHS3D_ENF_VER_Y_LABEL" ), myEnfGroup );
+  QLabel* myYCoordLabel = new QLabel( tr( "HYBRID_ENF_VER_Y_LABEL" ), myEnfGroup );
   myYCoord = new SMESHGUI_SpinBox(myEnfGroup);
   myYCoord->RangeStepAndValidator(COORD_MIN, COORD_MAX, 10.0, "length_precision");
-  QLabel* myZCoordLabel = new QLabel( tr( "GHS3D_ENF_VER_Z_LABEL" ), myEnfGroup );
+  QLabel* myZCoordLabel = new QLabel( tr( "HYBRID_ENF_VER_Z_LABEL" ), myEnfGroup );
   myZCoord = new SMESHGUI_SpinBox(myEnfGroup);
   myZCoord->RangeStepAndValidator(COORD_MIN, COORD_MAX, 10.0, "length_precision");
-  QLabel* mySizeLabel = new QLabel( tr( "GHS3D_ENF_SIZE_LABEL" ), myEnfGroup );
+  QLabel* mySizeLabel = new QLabel( tr( "HYBRID_ENF_SIZE_LABEL" ), myEnfGroup );
   mySizeValue = new SMESHGUI_SpinBox(myEnfGroup);
   mySizeValue->RangeStepAndValidator(COORD_MIN, COORD_MAX, 10.0, "length_precision");
 
-  QLabel* myGroupNameLabel = new QLabel( tr( "GHS3D_ENF_GROUP_LABEL" ), myEnfGroup );
+  QLabel* myGroupNameLabel = new QLabel( tr( "HYBRID_ENF_GROUP_LABEL" ), myEnfGroup );
   myGroupName = new QLineEdit(myEnfGroup);
 
-  addVertexButton = new QPushButton(tr("GHS3D_ENF_ADD"),myEnfGroup);
+  addVertexButton = new QPushButton(tr("HYBRID_ENF_ADD"),myEnfGroup);
   addVertexButton->setEnabled(false);
-  removeVertexButton = new QPushButton(tr("GHS3D_ENF_REMOVE"),myEnfGroup);
-//   myGlobalGroupName = new QCheckBox(tr("GHS3D_ENF_VER_GROUPS"), myEnfGroup);
+  removeVertexButton = new QPushButton(tr("HYBRID_ENF_REMOVE"),myEnfGroup);
+//   myGlobalGroupName = new QCheckBox(tr("HYBRID_ENF_VER_GROUPS"), myEnfGroup);
 //   myGlobalGroupName->setChecked(false);
   
   // QGroupBox* GroupBox = new QGroupBox( myEnfGroup );
   // QLabel* info = new QLabel( GroupBox );
-  // info->setText( tr( "GHS3D_ENF_VER_INFO" ) );
+  // info->setText( tr( "HYBRID_ENF_VER_INFO" ) );
   // info->setWordWrap( true );
   // QVBoxLayout* GroupBoxVLayout = new QVBoxLayout( GroupBox );
   // GroupBoxVLayout->setSpacing( 6 );
@@ -545,10 +545,10 @@ QFrame* GHS3DPluginGUI_HypothesisCreator::buildFrame()
   myEnforcedMeshTableWidget->setSortingEnabled(true);
   myEnforcedMeshTableWidget->verticalHeader()->hide();
   QStringList enforcedMeshHeaders;
-  enforcedMeshHeaders << tr( "GHS3D_ENF_NAME_COLUMN" ) 
-                      << tr( "GHS3D_ENF_ENTRY_COLUMN" ) 
-                      << tr( "GHS3D_ENF_MESH_CONSTRAINT_COLUMN" ) 
-                      << tr( "GHS3D_ENF_GROUP_COLUMN" );
+  enforcedMeshHeaders << tr( "HYBRID_ENF_NAME_COLUMN" ) 
+                      << tr( "HYBRID_ENF_ENTRY_COLUMN" ) 
+                      << tr( "HYBRID_ENF_MESH_CONSTRAINT_COLUMN" ) 
+                      << tr( "HYBRID_ENF_GROUP_COLUMN" );
   myEnforcedMeshTableWidget->setHorizontalHeaderLabels(enforcedMeshHeaders);
   myEnforcedMeshTableWidget->horizontalHeader()->setStretchLastSection(true);
   myEnforcedMeshTableWidget->horizontalHeader()->setResizeMode(QHeaderView::Interactive);
@@ -564,26 +564,26 @@ QFrame* GHS3DPluginGUI_HypothesisCreator::buildFrame()
 //   myEnfMeshArray = new SMESH::mesh_array();
 
   myEnfMeshWdg = new StdMeshersGUI_ObjectReferenceParamWdg( SMESH::IDSOURCE, myEnfMeshGroup, /*multiSel=*/true);
-  myEnfMeshWdg->SetDefaultText(tr("GHS3D_ENF_SELECT_MESH"), "QLineEdit { color: grey }");
+  myEnfMeshWdg->SetDefaultText(tr("HYBRID_ENF_SELECT_MESH"), "QLineEdit { color: grey }");
   
   myEnfMeshWdg->AvoidSimultaneousSelection(myEnfVertexWdg);
   
-  QLabel* myMeshConstraintLabel = new QLabel( tr( "GHS3D_ENF_MESH_CONSTRAINT_LABEL" ), myEnfMeshGroup );
+  QLabel* myMeshConstraintLabel = new QLabel( tr( "HYBRID_ENF_MESH_CONSTRAINT_LABEL" ), myEnfMeshGroup );
   myEnfMeshConstraint = new QComboBox(myEnfMeshGroup);
   myEnfMeshConstraint->insertItems(0,myEnfMeshConstraintLabels);
   myEnfMeshConstraint->setEditable(false);
   myEnfMeshConstraint->setCurrentIndex(0);
 
-  QLabel* myMeshGroupNameLabel = new QLabel( tr( "GHS3D_ENF_GROUP_LABEL" ), myEnfMeshGroup );
+  QLabel* myMeshGroupNameLabel = new QLabel( tr( "HYBRID_ENF_GROUP_LABEL" ), myEnfMeshGroup );
   myMeshGroupName = new QLineEdit(myEnfMeshGroup);
 
-  addEnfMeshButton = new QPushButton(tr("GHS3D_ENF_ADD"),myEnfMeshGroup);
+  addEnfMeshButton = new QPushButton(tr("HYBRID_ENF_ADD"),myEnfMeshGroup);
 //   addEnfMeshButton->setEnabled(false);
-  removeEnfMeshButton = new QPushButton(tr("GHS3D_ENF_REMOVE"),myEnfMeshGroup);
+  removeEnfMeshButton = new QPushButton(tr("HYBRID_ENF_REMOVE"),myEnfMeshGroup);
     
   // QGroupBox* GroupBox2 = new QGroupBox( myEnfMeshGroup );
   // QLabel* info2 = new QLabel( GroupBox2 );
-  // info2->setText( tr( "GHS3D_ENF_MESH_INFO" ) );
+  // info2->setText( tr( "HYBRID_ENF_MESH_INFO" ) );
   // info2->setWordWrap( true );
   // QVBoxLayout* GroupBox2VLayout = new QVBoxLayout( GroupBox2 );
   // GroupBox2VLayout->setSpacing( 6 );
@@ -608,9 +608,9 @@ QFrame* GHS3DPluginGUI_HypothesisCreator::buildFrame()
   
   // add tabs
   tab->insertTab( STD_TAB, myStdGroup, tr( "SMESH_ARGUMENTS" ) );
-  tab->insertTab( ADV_TAB, myAdvGroup, tr( "GHS3D_ADV_ARGS" ) );
-  tab->insertTab( ENF_VER_TAB, myEnfGroup, tr( "GHS3D_ENFORCED_VERTICES" ) );
-  tab->insertTab( ENF_MESH_TAB, myEnfMeshGroup, tr( "GHS3D_ENFORCED_MESHES" ) );
+  tab->insertTab( ADV_TAB, myAdvGroup, tr( "HYBRID_ADV_ARGS" ) );
+  tab->insertTab( ENF_VER_TAB, myEnfGroup, tr( "HYBRID_ENFORCED_VERTICES" ) );
+  tab->insertTab( ENF_MESH_TAB, myEnfMeshGroup, tr( "HYBRID_ENFORCED_MESHES" ) );
   tab->setCurrentIndex( STD_TAB );
 
   // connections
@@ -651,7 +651,7 @@ QFrame* GHS3DPluginGUI_HypothesisCreator::buildFrame()
 /** 
  * This method checks if an enforced vertex is defined;
 **/
-void GHS3DPluginGUI_HypothesisCreator::clearEnfVertexSelection()
+void HYBRIDPluginGUI_HypothesisCreator::clearEnfVertexSelection()
 {
   if (myEnfVertexWdg->NbObjects() != 0) {
     disconnect( myEnfVertexWdg, SIGNAL( contentModified()), this, SLOT( onSelectEnforcedVertex() ) );
@@ -660,14 +660,14 @@ void GHS3DPluginGUI_HypothesisCreator::clearEnfVertexSelection()
     connect( myEnfVertexWdg, SIGNAL( contentModified()), this, SLOT( onSelectEnforcedVertex() ) );
     connect( myEnfVertexWdg, SIGNAL( contentModified()), this, SLOT( checkVertexIsDefined() ) );
   }
-  GHS3DPluginGUI_HypothesisCreator* that = (GHS3DPluginGUI_HypothesisCreator*)this;
+  HYBRIDPluginGUI_HypothesisCreator* that = (HYBRIDPluginGUI_HypothesisCreator*)this;
   that->checkVertexIsDefined();
 }
 
 /** 
  * This method checks if an enforced vertex is defined;
 **/
-void GHS3DPluginGUI_HypothesisCreator::checkVertexIsDefined()
+void HYBRIDPluginGUI_HypothesisCreator::checkVertexIsDefined()
 {
   bool enfVertexIsDefined = false;
   enfVertexIsDefined = (!mySizeValue->GetString().isEmpty() &&
@@ -681,7 +681,7 @@ void GHS3DPluginGUI_HypothesisCreator::checkVertexIsDefined()
 /** 
  * This method checks if an enforced mesh is defined;
 **/
-void GHS3DPluginGUI_HypothesisCreator::checkEnfMeshIsDefined()
+void HYBRIDPluginGUI_HypothesisCreator::checkEnfMeshIsDefined()
 {
   emit enfMeshDefined( myEnfVertexWdg->NbObjects() != 0);
 }
@@ -689,7 +689,7 @@ void GHS3DPluginGUI_HypothesisCreator::checkEnfMeshIsDefined()
 /** 
  * This method resets the content of the X, Y, Z, size and GroupName widgets;
 **/
-void GHS3DPluginGUI_HypothesisCreator::clearEnforcedVertexWidgets()
+void HYBRIDPluginGUI_HypothesisCreator::clearEnforcedVertexWidgets()
 {
   myXCoord->setCleared(true);
   myYCoord->setCleared(true);
@@ -703,12 +703,12 @@ void GHS3DPluginGUI_HypothesisCreator::clearEnforcedVertexWidgets()
   addVertexButton->setEnabled(false);
 }
 
-/** GHS3DPluginGUI_HypothesisCreator::updateEnforcedVertexValues(item)
+/** HYBRIDPluginGUI_HypothesisCreator::updateEnforcedVertexValues(item)
 This method updates the tooltip of a modified item. The QLineEdit widgets content
 is synchronized with the coordinates of the enforced vertex clicked in the tree widget.
 */
-void GHS3DPluginGUI_HypothesisCreator::updateEnforcedVertexValues(QTableWidgetItem* item) {
-//   MESSAGE("GHS3DPluginGUI_HypothesisCreator::updateEnforcedVertexValues");
+void HYBRIDPluginGUI_HypothesisCreator::updateEnforcedVertexValues(QTableWidgetItem* item) {
+//   MESSAGE("HYBRIDPluginGUI_HypothesisCreator::updateEnforcedVertexValues");
   int row = myEnforcedTableWidget->row(item);
       
   QVariant vertexName = myEnforcedTableWidget->item(row,ENF_VER_NAME_COLUMN)->data(Qt::EditRole);
@@ -762,7 +762,7 @@ void GHS3DPluginGUI_HypothesisCreator::updateEnforcedVertexValues(QTableWidgetIt
   }
 }
 
-void GHS3DPluginGUI_HypothesisCreator::onSelectEnforcedVertex() {
+void HYBRIDPluginGUI_HypothesisCreator::onSelectEnforcedVertex() {
   int nbSelEnfVertex = myEnfVertexWdg->NbObjects();
   clearEnforcedVertexWidgets();
   if (nbSelEnfVertex == 1)
@@ -774,7 +774,7 @@ void GHS3DPluginGUI_HypothesisCreator::onSelectEnforcedVertex() {
     if (myEnfVertex == GEOM::GEOM_Object::_nil())
       return;
     if (myEnfVertex->GetShapeType() == GEOM::VERTEX) {
-      GHS3DPluginGUI_HypothesisCreator* that = (GHS3DPluginGUI_HypothesisCreator*)this;
+      HYBRIDPluginGUI_HypothesisCreator* that = (HYBRIDPluginGUI_HypothesisCreator*)this;
       GEOM::GEOM_IMeasureOperations_var measureOp = getGeomEngine()->GetIMeasureOperations( that->getGeomSelectionTool()->getMyStudy()->StudyId() );
       if (CORBA::is_nil(measureOp))
         return;
@@ -797,11 +797,11 @@ void GHS3DPluginGUI_HypothesisCreator::onSelectEnforcedVertex() {
   }
 }
 
-/** GHS3DPluginGUI_HypothesisCreator::synchronizeCoords()
+/** HYBRIDPluginGUI_HypothesisCreator::synchronizeCoords()
 This method synchronizes the QLineEdit/SMESHGUI_SpinBox widgets content with the coordinates
 of the enforced vertex clicked in the tree widget.
 */
-void GHS3DPluginGUI_HypothesisCreator::synchronizeCoords() {
+void HYBRIDPluginGUI_HypothesisCreator::synchronizeCoords() {
   clearEnforcedVertexWidgets();
   QList<QTableWidgetItem *> items = myEnforcedTableWidget->selectedItems();
 //   myEnfVertexWdg->disconnect(SIGNAL(contentModified()));
@@ -871,14 +871,14 @@ void GHS3DPluginGUI_HypothesisCreator::synchronizeCoords() {
     myEnfVertexWdg->SetObject(GEOM::GEOM_Object::_nil());
   }
   connect( myEnfVertexWdg, SIGNAL( contentModified()), this, SLOT( onSelectEnforcedVertex() ) );
-  GHS3DPluginGUI_HypothesisCreator* that = (GHS3DPluginGUI_HypothesisCreator*)this;
+  HYBRIDPluginGUI_HypothesisCreator* that = (HYBRIDPluginGUI_HypothesisCreator*)this;
   that->checkVertexIsDefined();
 }
 
-/** GHS3DPluginGUI_HypothesisCreator::addEnforcedMesh( meshName, geomEntry, elemType, size, groupName)
+/** HYBRIDPluginGUI_HypothesisCreator::addEnforcedMesh( meshName, geomEntry, elemType, size, groupName)
 This method adds in the tree widget an enforced mesh from mesh, submesh or group with optionally size and and groupName.
 */
-void GHS3DPluginGUI_HypothesisCreator::addEnforcedMesh(std::string name, std::string entry, int elementType, std::string groupName)
+void HYBRIDPluginGUI_HypothesisCreator::addEnforcedMesh(std::string name, std::string entry, int elementType, std::string groupName)
 {
   MESSAGE("addEnforcedMesh(\"" << name << ", \"" << entry << "\", " << elementType << ", \"" << groupName << "\")");
   bool okToCreate = true;
@@ -982,10 +982,10 @@ void GHS3DPluginGUI_HypothesisCreator::addEnforcedMesh(std::string name, std::st
     
 }
 
-/** GHS3DPluginGUI_HypothesisCreator::addEnforcedVertex( x, y, z, size, vertexName, geomEntry, groupName)
+/** HYBRIDPluginGUI_HypothesisCreator::addEnforcedVertex( x, y, z, size, vertexName, geomEntry, groupName)
 This method adds in the tree widget an enforced vertex with given size and coords (x,y,z) or GEOM vertex or compound and with optionally groupName.
 */
-void GHS3DPluginGUI_HypothesisCreator::addEnforcedVertex(double x, double y, double z, double size, std::string vertexName, std::string geomEntry, std::string groupName, bool isCompound)
+void HYBRIDPluginGUI_HypothesisCreator::addEnforcedVertex(double x, double y, double z, double size, std::string vertexName, std::string geomEntry, std::string groupName, bool isCompound)
 {
   MESSAGE("addEnforcedVertex(" << x << ", " << y << ", " << z << ", " << size << ", \"" << vertexName << ", \"" << geomEntry << "\", \"" << groupName << "\", " << isCompound << ")");
   myEnforcedTableWidget->disconnect(SIGNAL( itemChanged(QTableWidgetItem *)));
@@ -1149,14 +1149,14 @@ void GHS3DPluginGUI_HypothesisCreator::addEnforcedVertex(double x, double y, dou
   updateEnforcedVertexValues(myEnforcedTableWidget->item(rowCount,ENF_VER_NAME_COLUMN));
 }
 
-/** GHS3DPluginGUI_HypothesisCreator::onAddEnforcedMesh()
+/** HYBRIDPluginGUI_HypothesisCreator::onAddEnforcedMesh()
 This method is called when a item is added into the enforced meshes tree widget
 */
-void GHS3DPluginGUI_HypothesisCreator::onAddEnforcedMesh()
+void HYBRIDPluginGUI_HypothesisCreator::onAddEnforcedMesh()
 {
-  MESSAGE("GHS3DPluginGUI_HypothesisCreator::onAddEnforcedMesh()");
+  MESSAGE("HYBRIDPluginGUI_HypothesisCreator::onAddEnforcedMesh()");
 
-  GHS3DPluginGUI_HypothesisCreator* that = (GHS3DPluginGUI_HypothesisCreator*)this;
+  HYBRIDPluginGUI_HypothesisCreator* that = (HYBRIDPluginGUI_HypothesisCreator*)this;
   
   that->getGeomSelectionTool()->selectionMgr()->clearFilters();
   myEnfMeshWdg->deactivateSelection();
@@ -1219,14 +1219,14 @@ void GHS3DPluginGUI_HypothesisCreator::onAddEnforcedMesh()
 }
 
 
-/** GHS3DPluginGUI_HypothesisCreator::onAddEnforcedVertex()
+/** HYBRIDPluginGUI_HypothesisCreator::onAddEnforcedVertex()
 This method is called when a item is added into the enforced vertices tree widget
 */
-void GHS3DPluginGUI_HypothesisCreator::onAddEnforcedVertex()
+void HYBRIDPluginGUI_HypothesisCreator::onAddEnforcedVertex()
 {
-  MESSAGE("GHS3DPluginGUI_HypothesisCreator::onAddEnforcedVertex()");
+  MESSAGE("HYBRIDPluginGUI_HypothesisCreator::onAddEnforcedVertex()");
 
-  GHS3DPluginGUI_HypothesisCreator* that = (GHS3DPluginGUI_HypothesisCreator*)this;
+  HYBRIDPluginGUI_HypothesisCreator* that = (HYBRIDPluginGUI_HypothesisCreator*)this;
   
   that->getGeomSelectionTool()->selectionMgr()->clearFilters();
   myEnfVertexWdg->deactivateSelection();
@@ -1303,10 +1303,10 @@ void GHS3DPluginGUI_HypothesisCreator::onAddEnforcedVertex()
     myEnforcedTableWidget->resizeColumnToContents(column);  
 }
 
-/** GHS3DPluginGUI_HypothesisCreator::onRemoveEnforcedMesh()
+/** HYBRIDPluginGUI_HypothesisCreator::onRemoveEnforcedMesh()
 This method is called when a item is removed from the enforced meshes tree widget
 */
-void GHS3DPluginGUI_HypothesisCreator::onRemoveEnforcedMesh()
+void HYBRIDPluginGUI_HypothesisCreator::onRemoveEnforcedMesh()
 {
   QList<int> selectedRows;
   QList<QTableWidgetItem *> selectedItems = myEnforcedMeshTableWidget->selectedItems();
@@ -1330,10 +1330,10 @@ void GHS3DPluginGUI_HypothesisCreator::onRemoveEnforcedMesh()
   myEnforcedMeshTableWidget->selectionModel()->clearSelection();
 }
 
-/** GHS3DPluginGUI_HypothesisCreator::onRemoveEnforcedVertex()
+/** HYBRIDPluginGUI_HypothesisCreator::onRemoveEnforcedVertex()
 This method is called when a item is removed from the enforced vertices tree widget
 */
-void GHS3DPluginGUI_HypothesisCreator::onRemoveEnforcedVertex()
+void HYBRIDPluginGUI_HypothesisCreator::onRemoveEnforcedVertex()
 {
   QList<int> selectedRows;
   QList<QTableWidgetItem *> selectedItems = myEnforcedTableWidget->selectedItems();
@@ -1357,21 +1357,21 @@ void GHS3DPluginGUI_HypothesisCreator::onRemoveEnforcedVertex()
   myEnforcedTableWidget->selectionModel()->clearSelection();
 }
 
-void GHS3DPluginGUI_HypothesisCreator::onToMeshHoles(bool isOn)
+void HYBRIDPluginGUI_HypothesisCreator::onToMeshHoles(bool isOn)
 {
   // myToMakeGroupsOfDomains->setEnabled( isOn );
   // if ( !isOn )
   //   myToMakeGroupsOfDomains->setChecked( false );
 }
 
-void GHS3DPluginGUI_HypothesisCreator::onDirBtnClicked()
+void HYBRIDPluginGUI_HypothesisCreator::onDirBtnClicked()
 {
   QString dir = SUIT_FileDlg::getExistingDirectory( dlg(), myAdvWidget->workingDirectoryLineEdit->text(), QString() );
   if ( !dir.isEmpty() )
     myAdvWidget->workingDirectoryLineEdit->setText( dir );
 }
 
-void GHS3DPluginGUI_HypothesisCreator::updateWidgets()
+void HYBRIDPluginGUI_HypothesisCreator::updateWidgets()
 {
   //myToMakeGroupsOfDomains->setEnabled( myToMeshHolesCheck->isChecked() );
   myAdvWidget->maxMemorySpin->setEnabled( myAdvWidget->maxMemoryCheck->isChecked() );
@@ -1388,25 +1388,25 @@ void GHS3DPluginGUI_HypothesisCreator::updateWidgets()
   }
 }
 
-bool GHS3DPluginGUI_HypothesisCreator::checkParams(QString& msg) const
+bool HYBRIDPluginGUI_HypothesisCreator::checkParams(QString& msg) const
 {
-  MESSAGE("GHS3DPluginGUI_HypothesisCreator::checkParams");
+  MESSAGE("HYBRIDPluginGUI_HypothesisCreator::checkParams");
 
   if ( !QFileInfo( myAdvWidget->workingDirectoryLineEdit->text().trimmed() ).isWritable() ) {
     SUIT_MessageBox::warning( dlg(),
                               tr( "SMESH_WRN_WARNING" ),
-                              tr( "GHS3D_PERMISSION_DENIED" ) );
+                              tr( "HYBRID_PERMISSION_DENIED" ) );
     return false;
   }
 
   return true;
 }
 
-void GHS3DPluginGUI_HypothesisCreator::retrieveParams() const
+void HYBRIDPluginGUI_HypothesisCreator::retrieveParams() const
 {
-  MESSAGE("GHS3DPluginGUI_HypothesisCreator::retrieveParams");
-  GHS3DPluginGUI_HypothesisCreator* that = (GHS3DPluginGUI_HypothesisCreator*)this;
-  GHS3DHypothesisData data;
+  MESSAGE("HYBRIDPluginGUI_HypothesisCreator::retrieveParams");
+  HYBRIDPluginGUI_HypothesisCreator* that = (HYBRIDPluginGUI_HypothesisCreator*)this;
+  HYBRIDHypothesisData data;
   readParamsFromHypo( data );
 
   if ( myName )
@@ -1579,10 +1579,10 @@ void GHS3DPluginGUI_HypothesisCreator::retrieveParams() const
   that->checkVertexIsDefined();
 }
 
-QString GHS3DPluginGUI_HypothesisCreator::storeParams() const
+QString HYBRIDPluginGUI_HypothesisCreator::storeParams() const
 {
-    MESSAGE("GHS3DPluginGUI_HypothesisCreator::storeParams");
-    GHS3DHypothesisData data;
+    MESSAGE("HYBRIDPluginGUI_HypothesisCreator::storeParams");
+    HYBRIDHypothesisData data;
     readParamsFromWidgets( data );
     storeParamsToHypo( data );
     
@@ -1650,11 +1650,11 @@ QString GHS3DPluginGUI_HypothesisCreator::storeParams() const
   return valStr;
 }
 
-bool GHS3DPluginGUI_HypothesisCreator::readParamsFromHypo( GHS3DHypothesisData& h_data ) const
+bool HYBRIDPluginGUI_HypothesisCreator::readParamsFromHypo( HYBRIDHypothesisData& h_data ) const
 {
-  MESSAGE("GHS3DPluginGUI_HypothesisCreator::readParamsFromHypo");
-  GHS3DPlugin::GHS3DPlugin_Hypothesis_var h =
-    GHS3DPlugin::GHS3DPlugin_Hypothesis::_narrow( initParamsHypothesis() );
+  MESSAGE("HYBRIDPluginGUI_HypothesisCreator::readParamsFromHypo");
+  HYBRIDPlugin::HYBRIDPlugin_Hypothesis_var h =
+    HYBRIDPlugin::HYBRIDPlugin_Hypothesis::_narrow( initParamsHypothesis() );
 
   HypothesisData* data = SMESH::GetHypothesisData( hypType() );
   h_data.myName = isCreation() && data ? hypName() : "";
@@ -1677,7 +1677,7 @@ bool GHS3DPluginGUI_HypothesisCreator::readParamsFromHypo( GHS3DHypothesisData& 
   h_data.myLogInStandardOutput        = h->GetStandardOutputLog();
   h_data.myRemoveLogOnSuccess         = h->GetRemoveLogOnSuccess();
   
-  GHS3DPlugin::GHS3DEnforcedVertexList_var vertices = h->GetEnforcedVertices();
+  HYBRIDPlugin::HYBRIDEnforcedVertexList_var vertices = h->GetEnforcedVertices();
   MESSAGE("vertices->length(): " << vertices->length());
   h_data.myEnforcedVertices.clear();
   for (int i=0 ; i<vertices->length() ; i++) {
@@ -1695,7 +1695,7 @@ bool GHS3DPluginGUI_HypothesisCreator::readParamsFromHypo( GHS3DHypothesisData& 
     h_data.myEnforcedVertices.insert(myVertex);
   }
   
-  GHS3DPlugin::GHS3DEnforcedMeshList_var enfMeshes = h->GetEnforcedMeshes();
+  HYBRIDPlugin::HYBRIDEnforcedMeshList_var enfMeshes = h->GetEnforcedMeshes();
   MESSAGE("enfMeshes->length(): " << enfMeshes->length());
   h_data.myEnforcedMeshes.clear();
   for (int i=0 ; i<enfMeshes->length() ; i++) {
@@ -1722,11 +1722,11 @@ bool GHS3DPluginGUI_HypothesisCreator::readParamsFromHypo( GHS3DHypothesisData& 
   return true;
 }
 
-bool GHS3DPluginGUI_HypothesisCreator::storeParamsToHypo( const GHS3DHypothesisData& h_data ) const
+bool HYBRIDPluginGUI_HypothesisCreator::storeParamsToHypo( const HYBRIDHypothesisData& h_data ) const
 {
-  MESSAGE("GHS3DPluginGUI_HypothesisCreator::storeParamsToHypo");
-  GHS3DPlugin::GHS3DPlugin_Hypothesis_var h =
-    GHS3DPlugin::GHS3DPlugin_Hypothesis::_narrow( hypothesis() );
+  MESSAGE("HYBRIDPluginGUI_HypothesisCreator::storeParamsToHypo");
+  HYBRIDPlugin::HYBRIDPlugin_Hypothesis_var h =
+    HYBRIDPlugin::HYBRIDPlugin_Hypothesis::_narrow( hypothesis() );
 
   bool ok = true;
   try
@@ -1771,7 +1771,7 @@ bool GHS3DPluginGUI_HypothesisCreator::storeParamsToHypo( const GHS3DHypothesisD
     
     // Enforced vertices
     int nbVertex = (int) h_data.myEnforcedVertices.size();
-    GHS3DPlugin::GHS3DEnforcedVertexList_var vertexHyp = h->GetEnforcedVertices();
+    HYBRIDPlugin::HYBRIDEnforcedVertexList_var vertexHyp = h->GetEnforcedVertices();
     int nbVertexHyp = vertexHyp->length();
     
     MESSAGE("Store params for size maps: " << nbVertex << " enforced vertices");
@@ -1797,7 +1797,7 @@ bool GHS3DPluginGUI_HypothesisCreator::storeParamsToHypo( const GHS3DHypothesisD
     
     // Enforced Meshes
     int nbEnfMeshes = (int) h_data.myEnforcedMeshes.size();
-    GHS3DPlugin::GHS3DEnforcedMeshList_var enfMeshListHyp = h->GetEnforcedMeshes();
+    HYBRIDPlugin::HYBRIDEnforcedMeshList_var enfMeshListHyp = h->GetEnforcedMeshes();
     int nbEnfMeshListHyp = enfMeshListHyp->length();
     
     MESSAGE("Store params for size maps: " << nbEnfMeshes << " enforced meshes");
@@ -1850,9 +1850,9 @@ bool GHS3DPluginGUI_HypothesisCreator::storeParamsToHypo( const GHS3DHypothesisD
   return ok;
 }
 
-bool GHS3DPluginGUI_HypothesisCreator::readParamsFromWidgets( GHS3DHypothesisData& h_data ) const
+bool HYBRIDPluginGUI_HypothesisCreator::readParamsFromWidgets( HYBRIDHypothesisData& h_data ) const
 {
-  MESSAGE("GHS3DPluginGUI_HypothesisCreator::readParamsFromWidgets");
+  MESSAGE("HYBRIDPluginGUI_HypothesisCreator::readParamsFromWidgets");
   h_data.myName                       = myName ? myName->text() : "";
   h_data.myToMeshHoles                = myToMeshHolesCheck->isChecked();
   h_data.myToMakeGroupsOfDomains      = myToMakeGroupsOfDomains->isChecked();
@@ -1925,22 +1925,22 @@ bool GHS3DPluginGUI_HypothesisCreator::readParamsFromWidgets( GHS3DHypothesisDat
   return true;
 }
 
-QString GHS3DPluginGUI_HypothesisCreator::caption() const
+QString HYBRIDPluginGUI_HypothesisCreator::caption() const
 {
-  return tr( "GHS3D_TITLE" );
+  return tr( "HYBRID_TITLE" );
 }
 
-QPixmap GHS3DPluginGUI_HypothesisCreator::icon() const
+QPixmap HYBRIDPluginGUI_HypothesisCreator::icon() const
 {
-  return SUIT_Session::session()->resourceMgr()->loadPixmap( "GHS3DPlugin", tr( "ICON_DLG_GHS3D_PARAMETERS" ) );
+  return SUIT_Session::session()->resourceMgr()->loadPixmap( "HYBRIDPlugin", tr( "ICON_DLG_HYBRID_PARAMETERS" ) );
 }
 
-QString GHS3DPluginGUI_HypothesisCreator::type() const
+QString HYBRIDPluginGUI_HypothesisCreator::type() const
 {
-  return tr( "GHS3D_HYPOTHESIS" );
+  return tr( "HYBRID_HYPOTHESIS" );
 }
 
-QString GHS3DPluginGUI_HypothesisCreator::helpPage() const
+QString HYBRIDPluginGUI_HypothesisCreator::helpPage() const
 {
-  return "ghs3d_hypo_page.html";
+  return "hybrid_hypo_page.html";
 }

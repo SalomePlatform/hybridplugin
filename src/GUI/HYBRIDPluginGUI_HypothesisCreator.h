@@ -17,22 +17,22 @@
 // See http://www.salome-platform.org/ or email : webmaster.salome@opencascade.com
 //
 
-//  GHS3DPlugin GUI: GUI for plugged-in mesher GHS3DPlugin
-//  File   : GHS3DPluginGUI_HypothesisCreator.h
+//  HYBRIDPlugin GUI: GUI for plugged-in mesher HYBRIDPlugin
+//  File   : HYBRIDPluginGUI_HypothesisCreator.h
 //  Author : Michael Zorin
-//  Module : GHS3DPlugin
+//  Module : HYBRIDPlugin
 //
-#ifndef GHS3DPLUGINGUI_HypothesisCreator_HeaderFile
-#define GHS3DPLUGINGUI_HypothesisCreator_HeaderFile
+#ifndef HYBRIDPLUGINGUI_HypothesisCreator_HeaderFile
+#define HYBRIDPLUGINGUI_HypothesisCreator_HeaderFile
 
 #ifdef WIN32
-  #if defined GHS3DPluginGUI_EXPORTS
-    #define GHS3DPLUGINGUI_EXPORT __declspec( dllexport )
+  #if defined HYBRIDPluginGUI_EXPORTS
+    #define HYBRIDPLUGINGUI_EXPORT __declspec( dllexport )
   #else
-    #define GHS3DPLUGINGUI_EXPORT __declspec( dllimport )
+    #define HYBRIDPLUGINGUI_EXPORT __declspec( dllimport )
   #endif
 #else
-  #define GHS3DPLUGINGUI_EXPORT
+  #define HYBRIDPLUGINGUI_EXPORT
 #endif
 
 #include <SMESHGUI_Hypotheses.h>
@@ -44,7 +44,7 @@
 #include <vector>
 #include <set>
 #include <GEOM_Client.hxx>
-#include CORBA_SERVER_HEADER(GHS3DPlugin_Algorithm)
+#include CORBA_SERVER_HEADER(HYBRIDPlugin_Algorithm)
 #include CORBA_SERVER_HEADER(SMESH_Gen)
 #include CORBA_SERVER_HEADER(SMESH_Mesh)
 
@@ -61,7 +61,7 @@ class SMESHGUI_SpinBox;
 class StdMeshersGUI_ObjectReferenceParamWdg;
 class LightApp_SelectionMgr;
 class SUIT_SelectionFilter;
-class GHS3DPluginGUI_AdvWidget;
+class HYBRIDPluginGUI_AdvWidget;
 
 class QTEnfVertex
 {
@@ -150,18 +150,18 @@ typedef struct
   short   myVerboseLevel;
   TEnfVertexList myEnforcedVertices;
   TEnfMeshList myEnforcedMeshes;
-} GHS3DHypothesisData;
+} HYBRIDHypothesisData;
 
 /*!
-  \brief Class for creation of GHS3D2D and GHS3D3D hypotheses
+  \brief Class for creation of HYBRID2D and HYBRID3D hypotheses
 */
-class GHS3DPLUGINGUI_EXPORT GHS3DPluginGUI_HypothesisCreator : public SMESHGUI_GenericHypothesisCreator
+class HYBRIDPLUGINGUI_EXPORT HYBRIDPluginGUI_HypothesisCreator : public SMESHGUI_GenericHypothesisCreator
 {
   Q_OBJECT
 
 public:
-  GHS3DPluginGUI_HypothesisCreator( const QString& );
-  virtual ~GHS3DPluginGUI_HypothesisCreator();
+  HYBRIDPluginGUI_HypothesisCreator( const QString& );
+  virtual ~HYBRIDPluginGUI_HypothesisCreator();
 
   virtual bool     checkParams(QString& msg) const;
   virtual QString  helpPage() const;
@@ -203,9 +203,9 @@ signals:
   void                enfMeshDefined(bool);
   
 private:
-  bool                readParamsFromHypo( GHS3DHypothesisData& ) const;
-  bool                readParamsFromWidgets( GHS3DHypothesisData& ) const;
-  bool                storeParamsToHypo( const GHS3DHypothesisData& ) const;
+  bool                readParamsFromHypo( HYBRIDHypothesisData& ) const;
+  bool                readParamsFromWidgets( HYBRIDHypothesisData& ) const;
+  bool                storeParamsToHypo( const HYBRIDHypothesisData& ) const;
   GeomSelectionTools* getGeomSelectionTool();
   GEOM::GEOM_Gen_var  getGeomEngine();
 
@@ -217,7 +217,7 @@ private:
   QComboBox*          myOptimizationLevelCombo;
 
   QWidget*                  myAdvGroup;
-  GHS3DPluginGUI_AdvWidget* myAdvWidget;
+  HYBRIDPluginGUI_AdvWidget* myAdvWidget;
   
   QWidget*            myEnfGroup;
   QPixmap             iconVertex, iconCompound;

@@ -18,20 +18,20 @@
 //
 
 //=============================================================================
-// File      : GHS3DPlugin_Defs.hxx
+// File      : HYBRIDPlugin_Defs.hxx
 // Author    : Alexander A. BORODIN
 //
-#ifndef _GHS3DPlugin_DEFS_HXX_
-#define _GHS3DPlugin_DEFS_HXX_
+#ifndef _HYBRIDPlugin_DEFS_HXX_
+#define _HYBRIDPlugin_DEFS_HXX_
 
 #ifdef WIN32
-  #if defined GHS3DPLUGIN_EXPORTS || defined GHS3DEngine_EXPORTS
-    #define GHS3DPLUGIN_EXPORT __declspec( dllexport )
+  #if defined HYBRIDPLUGIN_EXPORTS || defined HYBRIDEngine_EXPORTS
+    #define HYBRIDPLUGIN_EXPORT __declspec( dllexport )
   #else
-    #define GHS3DPLUGIN_EXPORT __declspec( dllimport )
+    #define HYBRIDPLUGIN_EXPORT __declspec( dllimport )
   #endif
 #else
-  #define GHS3DPLUGIN_EXPORT
+  #define HYBRIDPLUGIN_EXPORT
 #endif
 
 #endif

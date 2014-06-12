@@ -21,8 +21,8 @@
 #
 
 SET(_m4_data
-  check_GHS3D.m4
-  check_GHS3DPLUGIN.m4
+  check_HYBRID.m4
+  check_HYBRIDPLUGIN.m4
 )
             
 INSTALL(FILES ${_m4_data} DESTINATION ${SALOME_INSTALL_AMCONFIG_LOCAL}/config_files)

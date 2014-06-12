@@ -1,51 +1,51 @@
 /*!
 
-\page ghs3dplugin_python_interface_page Python Interface
+\page hybridplugin_python_interface_page Python Interface
 
-Python package GHS3DPluginBuilder defines several classes, destined for creation of the 3D meshes.
+Python package HYBRIDPluginBuilder defines several classes, destined for creation of the 3D meshes.
 
-GHS3D meshing plugin dynamically adds several methods to the smeshBuilder.Mesh class to create meshing algorithms.
+HYBRID meshing plugin dynamically adds several methods to the smeshBuilder.Mesh class to create meshing algorithms.
 
-Below you can see an example of usage of the GHS3DPluginBuilder Python API for mesh generation:
+Below you can see an example of usage of the HYBRIDPluginBuilder Python API for mesh generation:
 
-\anchor tui_ghs3d
+\anchor tui_hybrid
 
--# \ref tui_ghs3d_basic
--# \ref tui_ghs3d_enforced_vertices
--# \ref tui_ghs3d_enforced_meshes
+-# \ref tui_hybrid_basic
+-# \ref tui_hybrid_enforced_vertices
+-# \ref tui_hybrid_enforced_meshes
 
-\section tui_ghs3d_basic Construction of Mesh using Ghs3D algorithm
+\section tui_hybrid_basic Construction of Mesh using Ghs3D algorithm
 
 \anchor example_BLSURFPlugin
-<h2>Example of mesh generation with GHS3D algorithm:</h2>
-\tui_script{ghs3ddemo.py}
+<h2>Example of mesh generation with HYBRID algorithm:</h2>
+\tui_script{hybriddemo.py}
 
 
-\image html ghs3d_screenshot.png Ghs3d mesh without hypothesis
+\image html hybrid_screenshot.png Hybrid mesh without hypothesis
 
-\ref tui_ghs3d "Back to top"
+\ref tui_hybrid "Back to top"
 
-\section tui_ghs3d_enforced_vertices Adding enforced vertices
+\section tui_hybrid_enforced_vertices Adding enforced vertices
 
-<h2>Example of enforced vertices with GHS3D algorithm:</h2>
-\tui_script{ghs3d_enfvert.py}
+<h2>Example of enforced vertices with HYBRID algorithm:</h2>
+\tui_script{hybrid_enfvert.py}
 
 
-\image html ghs3d_screenshot_enf1.png Ghs3d mesh with enforced vertex
-\image html ghs3d_screenshot_enf2.png Ghs3d mesh with enforced vertex from GEOM vertex
+\image html hybrid_screenshot_enf1.png Hybrid mesh with enforced vertex
+\image html hybrid_screenshot_enf2.png Hybrid mesh with enforced vertex from GEOM vertex
 
-\ref tui_ghs3d "Back to top"
+\ref tui_hybrid "Back to top"
 
-\section tui_ghs3d_enforced_meshes Adding enforced mesh
+\section tui_hybrid_enforced_meshes Adding enforced mesh
 
-<h2>Example of enforced meshes with GHS3D algorithm:</h2>
-\tui_script{ghs3d_enfmesh.py}
+<h2>Example of enforced meshes with HYBRID algorithm:</h2>
+\tui_script{hybrid_enfmesh.py}
 
-\image html ghs3d_screenshot_enf3.png
-\image html ghs3d_screenshot_enf4.png
-\image html ghs3d_screenshot_enf5.png
-\image html ghs3d_screenshot_enf6.png
+\image html hybrid_screenshot_enf3.png
+\image html hybrid_screenshot_enf4.png
+\image html hybrid_screenshot_enf5.png
+\image html hybrid_screenshot_enf6.png
 
-\ref tui_ghs3d "Back to top"
+\ref tui_hybrid "Back to top"
 
 */

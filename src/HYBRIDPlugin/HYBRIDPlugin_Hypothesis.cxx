@@ -18,12 +18,12 @@
 //
 
 //=============================================================================
-// File      : GHS3DPlugin_Hypothesis.cxx
+// File      : HYBRIDPlugin_Hypothesis.cxx
 // Created   : Wed Apr  2 12:36:29 2008
 // Author    : Edward AGAPOV (eap)
 //=============================================================================
 //
-#include "GHS3DPlugin_Hypothesis.hxx"
+#include "HYBRIDPlugin_Hypothesis.hxx"
 #include <SMESH_ProxyMesh.hxx>
 #include <SMESH_Group.hxx>
 #include <StdMeshers_QuadToTriaAdaptor.hxx>
@@ -36,10 +36,10 @@
 #endif
 
 //=======================================================================
-//function : GHS3DPlugin_Hypothesis
+//function : HYBRIDPlugin_Hypothesis
 //=======================================================================
 
-GHS3DPlugin_Hypothesis::GHS3DPlugin_Hypothesis(int hypId, int studyId, SMESH_Gen * gen)
+HYBRIDPlugin_Hypothesis::HYBRIDPlugin_Hypothesis(int hypId, int studyId, SMESH_Gen * gen)
   : SMESH_Hypothesis(hypId, studyId, gen),
   myToMeshHoles(DefaultMeshHoles()),
   myToMakeGroupsOfDomains(DefaultToMakeGroupsOfDomains()),
@@ -55,20 +55,20 @@ GHS3DPlugin_Hypothesis::GHS3DPlugin_Hypothesis(int hypId, int studyId, SMESH_Gen
   myToRemoveCentralPoint(DefaultToRemoveCentralPoint()),
   myGradation(DefaultGradation()),
   myLogInStandardOutput(DefaultStandardOutputLog()),
-  _enfVertexList(DefaultGHS3DEnforcedVertexList()),
-  _enfVertexCoordsSizeList(DefaultGHS3DEnforcedVertexCoordsValues()),
-  _enfVertexEntrySizeList(DefaultGHS3DEnforcedVertexEntryValues()),
-  _coordsEnfVertexMap(DefaultCoordsGHS3DEnforcedVertexMap()),
-  _geomEntryEnfVertexMap(DefaultGeomEntryGHS3DEnforcedVertexMap()),
-  _enfMeshList(DefaultGHS3DEnforcedMeshList()),
-  _entryEnfMeshMap(DefaultEntryGHS3DEnforcedMeshListMap()),
+  _enfVertexList(DefaultHYBRIDEnforcedVertexList()),
+  _enfVertexCoordsSizeList(DefaultHYBRIDEnforcedVertexCoordsValues()),
+  _enfVertexEntrySizeList(DefaultHYBRIDEnforcedVertexEntryValues()),
+  _coordsEnfVertexMap(DefaultCoordsHYBRIDEnforcedVertexMap()),
+  _geomEntryEnfVertexMap(DefaultGeomEntryHYBRIDEnforcedVertexMap()),
+  _enfMeshList(DefaultHYBRIDEnforcedMeshList()),
+  _entryEnfMeshMap(DefaultEntryHYBRIDEnforcedMeshListMap()),
   _enfNodes(TIDSortedNodeGroupMap()),
   _enfEdges(TIDSortedElemGroupMap()),
   _enfTriangles(TIDSortedElemGroupMap()),
   _nodeIDToSizeMap(DefaultID2SizeMap()),
   _groupsToRemove(DefaultGroupsToRemove())
 {
-  _name = "GHS3D_Parameters";
+  _name = "HYBRID_Parameters";
   _param_algo_dim = 3;
 }
 
@@ -76,7 +76,7 @@ GHS3DPlugin_Hypothesis::GHS3DPlugin_Hypothesis(int hypId, int studyId, SMESH_Gen
 //function : SetToMeshHoles
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis::SetToMeshHoles(bool toMesh)
+void HYBRIDPlugin_Hypothesis::SetToMeshHoles(bool toMesh)
 {
   if ( myToMeshHoles != toMesh ) {
     myToMeshHoles = toMesh;
@@ -88,7 +88,7 @@ void GHS3DPlugin_Hypothesis::SetToMeshHoles(bool toMesh)
 //function : GetToMeshHoles
 //=======================================================================
 
-bool GHS3DPlugin_Hypothesis::GetToMeshHoles(bool checkFreeOption) const
+bool HYBRIDPlugin_Hypothesis::GetToMeshHoles(bool checkFreeOption) const
 {
   if (checkFreeOption && !myTextOption.empty()) {
     if ( myTextOption.find("-c 0"))
@@ -103,7 +103,7 @@ bool GHS3DPlugin_Hypothesis::GetToMeshHoles(bool checkFreeOption) const
 //function : SetToMakeGroupsOfDomains
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis::SetToMakeGroupsOfDomains(bool toMakeGroups)
+void HYBRIDPlugin_Hypothesis::SetToMakeGroupsOfDomains(bool toMakeGroups)
 {
   if ( myToMakeGroupsOfDomains != toMakeGroups ) {
     myToMakeGroupsOfDomains = toMakeGroups;
@@ -115,7 +115,7 @@ void GHS3DPlugin_Hypothesis::SetToMakeGroupsOfDomains(bool toMakeGroups)
 //function : GetToMakeGroupsOfDomains
 //=======================================================================
 
-bool GHS3DPlugin_Hypothesis::GetToMakeGroupsOfDomains() const
+bool HYBRIDPlugin_Hypothesis::GetToMakeGroupsOfDomains() const
 {
   return myToMakeGroupsOfDomains;
 }
@@ -124,7 +124,7 @@ bool GHS3DPlugin_Hypothesis::GetToMakeGroupsOfDomains() const
 //function : GetToMakeGroupsOfDomains
 //=======================================================================
 
-bool GHS3DPlugin_Hypothesis::GetToMakeGroupsOfDomains(const GHS3DPlugin_Hypothesis* hyp)
+bool HYBRIDPlugin_Hypothesis::GetToMakeGroupsOfDomains(const HYBRIDPlugin_Hypothesis* hyp)
 {
   bool res;
   if ( hyp ) res = /*hyp->GetToMeshHoles(true) &&*/ hyp->GetToMakeGroupsOfDomains();
@@ -136,7 +136,7 @@ bool GHS3DPlugin_Hypothesis::GetToMakeGroupsOfDomains(const GHS3DPlugin_Hypothes
 //function : SetMaximumMemory
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis::SetMaximumMemory(double MB)
+void HYBRIDPlugin_Hypothesis::SetMaximumMemory(double MB)
 {
   if ( myMaximumMemory != MB ) {
     myMaximumMemory = MB;
@@ -149,7 +149,7 @@ void GHS3DPlugin_Hypothesis::SetMaximumMemory(double MB)
 //           * automatic memory adjustment mode. Default is zero
 //=======================================================================
 
-double GHS3DPlugin_Hypothesis::GetMaximumMemory() const
+double HYBRIDPlugin_Hypothesis::GetMaximumMemory() const
 {
   return myMaximumMemory;
 }
@@ -158,7 +158,7 @@ double GHS3DPlugin_Hypothesis::GetMaximumMemory() const
 //function : SetInitialMemory
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis::SetInitialMemory(double MB)
+void HYBRIDPlugin_Hypothesis::SetInitialMemory(double MB)
 {
   if ( myInitialMemory != MB ) {
     myInitialMemory = MB;
@@ -170,7 +170,7 @@ void GHS3DPlugin_Hypothesis::SetInitialMemory(double MB)
 //function : GetInitialMemory
 //=======================================================================
 
-double GHS3DPlugin_Hypothesis::GetInitialMemory() const
+double HYBRIDPlugin_Hypothesis::GetInitialMemory() const
 {
   return myInitialMemory;
 }
@@ -179,7 +179,7 @@ double GHS3DPlugin_Hypothesis::GetInitialMemory() const
 //function : SetOptimizationLevel
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis::SetOptimizationLevel(OptimizationLevel level)
+void HYBRIDPlugin_Hypothesis::SetOptimizationLevel(OptimizationLevel level)
 {
   if ( myOptimizationLevel != level ) {
     myOptimizationLevel = level;
@@ -191,7 +191,7 @@ void GHS3DPlugin_Hypothesis::SetOptimizationLevel(OptimizationLevel level)
 //function : GetOptimizationLevel
 //=======================================================================
 
-GHS3DPlugin_Hypothesis::OptimizationLevel GHS3DPlugin_Hypothesis::GetOptimizationLevel() const
+HYBRIDPlugin_Hypothesis::OptimizationLevel HYBRIDPlugin_Hypothesis::GetOptimizationLevel() const
 {
   return (OptimizationLevel) myOptimizationLevel;
 }
@@ -200,7 +200,7 @@ GHS3DPlugin_Hypothesis::OptimizationLevel GHS3DPlugin_Hypothesis::GetOptimizatio
 //function : SetWorkingDirectory
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis::SetWorkingDirectory(const std::string& path)
+void HYBRIDPlugin_Hypothesis::SetWorkingDirectory(const std::string& path)
 {
   if ( myWorkingDirectory != path ) {
     myWorkingDirectory = path;
@@ -212,7 +212,7 @@ void GHS3DPlugin_Hypothesis::SetWorkingDirectory(const std::string& path)
 //function : GetWorkingDirectory
 //=======================================================================
 
-std::string GHS3DPlugin_Hypothesis::GetWorkingDirectory() const
+std::string HYBRIDPlugin_Hypothesis::GetWorkingDirectory() const
 {
   return myWorkingDirectory;
 }
@@ -221,7 +221,7 @@ std::string GHS3DPlugin_Hypothesis::GetWorkingDirectory() const
 //function : SetKeepFiles
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis::SetKeepFiles(bool toKeep)
+void HYBRIDPlugin_Hypothesis::SetKeepFiles(bool toKeep)
 {
   if ( myKeepFiles != toKeep ) {
     myKeepFiles = toKeep;
@@ -233,7 +233,7 @@ void GHS3DPlugin_Hypothesis::SetKeepFiles(bool toKeep)
 //function : GetKeepFiles
 //=======================================================================
 
-bool GHS3DPlugin_Hypothesis::GetKeepFiles() const
+bool HYBRIDPlugin_Hypothesis::GetKeepFiles() const
 {
   return myKeepFiles;
 }
@@ -242,7 +242,7 @@ bool GHS3DPlugin_Hypothesis::GetKeepFiles() const
 //function : SetVerboseLevel
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis::SetVerboseLevel(short level)
+void HYBRIDPlugin_Hypothesis::SetVerboseLevel(short level)
 {
   if ( myVerboseLevel != level ) {
     myVerboseLevel = level;
@@ -254,7 +254,7 @@ void GHS3DPlugin_Hypothesis::SetVerboseLevel(short level)
 //function : GetVerboseLevel
 //=======================================================================
 
-short GHS3DPlugin_Hypothesis::GetVerboseLevel() const
+short HYBRIDPlugin_Hypothesis::GetVerboseLevel() const
 {
   return myVerboseLevel;
 }
@@ -263,7 +263,7 @@ short GHS3DPlugin_Hypothesis::GetVerboseLevel() const
 //function : SetToCreateNewNodes
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis::SetToCreateNewNodes(bool toCreate)
+void HYBRIDPlugin_Hypothesis::SetToCreateNewNodes(bool toCreate)
 {
   if ( myToCreateNewNodes != toCreate ) {
     myToCreateNewNodes = toCreate;
@@ -275,7 +275,7 @@ void GHS3DPlugin_Hypothesis::SetToCreateNewNodes(bool toCreate)
 //function : GetToCreateNewNodes
 //=======================================================================
 
-bool GHS3DPlugin_Hypothesis::GetToCreateNewNodes() const
+bool HYBRIDPlugin_Hypothesis::GetToCreateNewNodes() const
 {
   return myToCreateNewNodes;
 }
@@ -284,7 +284,7 @@ bool GHS3DPlugin_Hypothesis::GetToCreateNewNodes() const
 //function : SetToUseBoundaryRecoveryVersion
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis::SetToUseBoundaryRecoveryVersion(bool toUse)
+void HYBRIDPlugin_Hypothesis::SetToUseBoundaryRecoveryVersion(bool toUse)
 {
   if ( myToUseBoundaryRecoveryVersion != toUse ) {
     myToUseBoundaryRecoveryVersion = toUse;
@@ -296,7 +296,7 @@ void GHS3DPlugin_Hypothesis::SetToUseBoundaryRecoveryVersion(bool toUse)
 //function : GetToUseBoundaryRecoveryVersion
 //=======================================================================
 
-bool GHS3DPlugin_Hypothesis::GetToUseBoundaryRecoveryVersion() const
+bool HYBRIDPlugin_Hypothesis::GetToUseBoundaryRecoveryVersion() const
 {
   return myToUseBoundaryRecoveryVersion;
 }
@@ -305,7 +305,7 @@ bool GHS3DPlugin_Hypothesis::GetToUseBoundaryRecoveryVersion() const
 //function : SetFEMCorrection
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis::SetFEMCorrection(bool toUseFem)
+void HYBRIDPlugin_Hypothesis::SetFEMCorrection(bool toUseFem)
 {
   if ( myToUseFemCorrection != toUseFem ) {
     myToUseFemCorrection = toUseFem;
@@ -317,7 +317,7 @@ void GHS3DPlugin_Hypothesis::SetFEMCorrection(bool toUseFem)
 //function : GetFEMCorrection
 //=======================================================================
 
-bool GHS3DPlugin_Hypothesis::GetFEMCorrection() const
+bool HYBRIDPlugin_Hypothesis::GetFEMCorrection() const
 {
   return myToUseFemCorrection;
 }
@@ -326,7 +326,7 @@ bool GHS3DPlugin_Hypothesis::GetFEMCorrection() const
 //function : SetToRemoveCentralPoint
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis::SetToRemoveCentralPoint(bool toRemove)
+void HYBRIDPlugin_Hypothesis::SetToRemoveCentralPoint(bool toRemove)
 {
   if ( myToRemoveCentralPoint != toRemove ) {
     myToRemoveCentralPoint = toRemove;
@@ -338,7 +338,7 @@ void GHS3DPlugin_Hypothesis::SetToRemoveCentralPoint(bool toRemove)
 //function : GetToRemoveCentralPoint
 //=======================================================================
 
-bool GHS3DPlugin_Hypothesis::GetToRemoveCentralPoint() const
+bool HYBRIDPlugin_Hypothesis::GetToRemoveCentralPoint() const
 {
   return myToRemoveCentralPoint;
 }
@@ -347,7 +347,7 @@ bool GHS3DPlugin_Hypothesis::GetToRemoveCentralPoint() const
 //function : SetTextOption
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis::SetTextOption(const std::string& option)
+void HYBRIDPlugin_Hypothesis::SetTextOption(const std::string& option)
 {
   if ( myTextOption != option ) {
     myTextOption = option;
@@ -359,7 +359,7 @@ void GHS3DPlugin_Hypothesis::SetTextOption(const std::string& option)
 //function : GetTextOption
 //=======================================================================
 
-std::string GHS3DPlugin_Hypothesis::GetTextOption() const
+std::string HYBRIDPlugin_Hypothesis::GetTextOption() const
 {
   return myTextOption;
 }
@@ -368,7 +368,7 @@ std::string GHS3DPlugin_Hypothesis::GetTextOption() const
 //function : SetGradation
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis::SetGradation(double gradation)
+void HYBRIDPlugin_Hypothesis::SetGradation(double gradation)
 {
   if ( myGradation != gradation ) {
     myGradation = gradation;
@@ -380,7 +380,7 @@ void GHS3DPlugin_Hypothesis::SetGradation(double gradation)
 //function : GetGradation
 //=======================================================================
 
-double GHS3DPlugin_Hypothesis::GetGradation() const
+double HYBRIDPlugin_Hypothesis::GetGradation() const
 {
   return myGradation;
 }
@@ -389,7 +389,7 @@ double GHS3DPlugin_Hypothesis::GetGradation() const
 //function : SetStandardOutputLog
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis::SetStandardOutputLog(bool logInStandardOutput)
+void HYBRIDPlugin_Hypothesis::SetStandardOutputLog(bool logInStandardOutput)
 {
   if ( myLogInStandardOutput != logInStandardOutput ) {
     myLogInStandardOutput = logInStandardOutput;
@@ -401,7 +401,7 @@ void GHS3DPlugin_Hypothesis::SetStandardOutputLog(bool logInStandardOutput)
 //function : GetStandardOutputLog
 //=======================================================================
 
-bool GHS3DPlugin_Hypothesis::GetStandardOutputLog() const
+bool HYBRIDPlugin_Hypothesis::GetStandardOutputLog() const
 {
   return myLogInStandardOutput;
 }
@@ -410,7 +410,7 @@ bool GHS3DPlugin_Hypothesis::GetStandardOutputLog() const
 //function : SetRemoveLogOnSuccess
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis::SetRemoveLogOnSuccess(bool removeLogOnSuccess)
+void HYBRIDPlugin_Hypothesis::SetRemoveLogOnSuccess(bool removeLogOnSuccess)
 {
   if ( myRemoveLogOnSuccess != removeLogOnSuccess ) {
     myRemoveLogOnSuccess = removeLogOnSuccess;
@@ -422,7 +422,7 @@ void GHS3DPlugin_Hypothesis::SetRemoveLogOnSuccess(bool removeLogOnSuccess)
 //function : GetRemoveLogOnSuccess
 //=======================================================================
 
-bool GHS3DPlugin_Hypothesis::GetRemoveLogOnSuccess() const
+bool HYBRIDPlugin_Hypothesis::GetRemoveLogOnSuccess() const
 {
   return myRemoveLogOnSuccess;
 }
@@ -431,17 +431,17 @@ bool GHS3DPlugin_Hypothesis::GetRemoveLogOnSuccess() const
 //function : SetEnforcedVertex
 //=======================================================================
 
-bool GHS3DPlugin_Hypothesis::SetEnforcedVertex(std::string theName, std::string theEntry, std::string theGroupName,
+bool HYBRIDPlugin_Hypothesis::SetEnforcedVertex(std::string theName, std::string theEntry, std::string theGroupName,
                                                double size, double x, double y, double z, bool isCompound)
 {
-  MESSAGE("GHS3DPlugin_Hypothesis::SetEnforcedVertex(\""<< theName << "\", \""<< theEntry << "\", \"" << theGroupName << "\", "
+  MESSAGE("HYBRIDPlugin_Hypothesis::SetEnforcedVertex(\""<< theName << "\", \""<< theEntry << "\", \"" << theGroupName << "\", "
                                                       << size << ", " << x << ", " << y << ", " << z  << ", "<< isCompound << ")");
 
   bool toNotify = false;
   bool toCreate = true;
 
-  TGHS3DEnforcedVertex *oldEnVertex;
-  TGHS3DEnforcedVertex *newEnfVertex = new TGHS3DEnforcedVertex();
+  THYBRIDEnforcedVertex *oldEnVertex;
+  THYBRIDEnforcedVertex *newEnfVertex = new THYBRIDEnforcedVertex();
   newEnfVertex->name = theName;
   newEnfVertex->geomEntry = theEntry;
   newEnfVertex->coords.clear();
@@ -456,7 +456,7 @@ bool GHS3DPlugin_Hypothesis::SetEnforcedVertex(std::string theName, std::string 
   
   
   // update _enfVertexList
-  TGHS3DEnforcedVertexList::iterator it = _enfVertexList.find(newEnfVertex);
+  THYBRIDEnforcedVertexList::iterator it = _enfVertexList.find(newEnfVertex);
   if (it != _enfVertexList.end()) {
     toCreate = false;
     oldEnVertex = (*it);
@@ -509,7 +509,7 @@ bool GHS3DPlugin_Hypothesis::SetEnforcedVertex(std::string theName, std::string 
   if (toNotify)
     NotifySubMeshesHypothesisModification();
 
-  MESSAGE("GHS3DPlugin_Hypothesis::SetEnforcedVertex END");
+  MESSAGE("HYBRIDPlugin_Hypothesis::SetEnforcedVertex END");
   return toNotify;
 }
 
@@ -517,7 +517,7 @@ bool GHS3DPlugin_Hypothesis::SetEnforcedVertex(std::string theName, std::string 
 //=======================================================================
 //function : SetEnforcedMesh
 //=======================================================================
-bool GHS3DPlugin_Hypothesis::SetEnforcedMesh(SMESH_Mesh& theMesh, SMESH::ElementType elementType, std::string name, std::string entry, std::string groupName)
+bool HYBRIDPlugin_Hypothesis::SetEnforcedMesh(SMESH_Mesh& theMesh, SMESH::ElementType elementType, std::string name, std::string entry, std::string groupName)
 {
   TIDSortedElemSet theElemSet;
   SMDS_ElemIteratorPtr eIt = theMesh.GetMeshDS()->elementsIterator(SMDSAbs_ElementType(elementType));
@@ -526,14 +526,14 @@ bool GHS3DPlugin_Hypothesis::SetEnforcedMesh(SMESH_Mesh& theMesh, SMESH::Element
   MESSAGE("Add "<<theElemSet.size()<<" types["<<elementType<<"] from source mesh");
   bool added = SetEnforcedElements( theElemSet, elementType, groupName);
   if (added) {
-    TGHS3DEnforcedMesh* newEnfMesh = new TGHS3DEnforcedMesh();
+    THYBRIDEnforcedMesh* newEnfMesh = new THYBRIDEnforcedMesh();
     newEnfMesh->persistID   = theMesh.GetMeshDS()->GetPersistentId();
     newEnfMesh->name        = name;
     newEnfMesh->entry       = entry;
     newEnfMesh->elementType = elementType;
     newEnfMesh->groupName   = groupName;
     
-    TGHS3DEnforcedMeshList::iterator it = _enfMeshList.find(newEnfMesh);
+    THYBRIDEnforcedMeshList::iterator it = _enfMeshList.find(newEnfMesh);
     if (it == _enfMeshList.end()) {
       _entryEnfMeshMap[entry].insert(newEnfMesh);
       _enfMeshList.insert(newEnfMesh);
@@ -548,9 +548,9 @@ bool GHS3DPlugin_Hypothesis::SetEnforcedMesh(SMESH_Mesh& theMesh, SMESH::Element
 //=======================================================================
 //function : SetEnforcedGroup
 //=======================================================================
-bool GHS3DPlugin_Hypothesis::SetEnforcedGroup(const SMESHDS_Mesh* theMeshDS, SMESH::long_array_var theIDs, SMESH::ElementType elementType, std::string name, std::string entry, std::string groupName)
+bool HYBRIDPlugin_Hypothesis::SetEnforcedGroup(const SMESHDS_Mesh* theMeshDS, SMESH::long_array_var theIDs, SMESH::ElementType elementType, std::string name, std::string entry, std::string groupName)
 {
-  MESSAGE("GHS3DPlugin_Hypothesis::SetEnforcedGroup");
+  MESSAGE("HYBRIDPlugin_Hypothesis::SetEnforcedGroup");
   TIDSortedElemSet theElemSet;
     if ( theIDs->length() == 0 ){MESSAGE("The source group is empty");}
     for (int i=0; i < theIDs->length(); i++) {
@@ -576,13 +576,13 @@ bool GHS3DPlugin_Hypothesis::SetEnforcedGroup(const SMESHDS_Mesh* theMeshDS, SME
   MESSAGE("Add "<<theElemSet.size()<<" types["<<elementType<<"] from source group ");
   bool added = SetEnforcedElements( theElemSet, elementType, groupName);
   if (added) {
-    TGHS3DEnforcedMesh* newEnfMesh = new TGHS3DEnforcedMesh();
+    THYBRIDEnforcedMesh* newEnfMesh = new THYBRIDEnforcedMesh();
     newEnfMesh->name = name;
     newEnfMesh->entry = entry;
     newEnfMesh->elementType = elementType;
     newEnfMesh->groupName = groupName;
     
-    TGHS3DEnforcedMeshList::iterator it = _enfMeshList.find(newEnfMesh);
+    THYBRIDEnforcedMeshList::iterator it = _enfMeshList.find(newEnfMesh);
     if (it == _enfMeshList.end()) {
       _entryEnfMeshMap[entry].insert(newEnfMesh);
       _enfMeshList.insert(newEnfMesh);
@@ -594,9 +594,9 @@ bool GHS3DPlugin_Hypothesis::SetEnforcedGroup(const SMESHDS_Mesh* theMeshDS, SME
 //=======================================================================
 //function : SetEnforcedElements
 //=======================================================================
-bool GHS3DPlugin_Hypothesis::SetEnforcedElements(TIDSortedElemSet theElemSet, SMESH::ElementType elementType, std::string groupName)
+bool HYBRIDPlugin_Hypothesis::SetEnforcedElements(TIDSortedElemSet theElemSet, SMESH::ElementType elementType, std::string groupName)
 {
-  MESSAGE("GHS3DPlugin_Hypothesis::SetEnforcedElements");
+  MESSAGE("HYBRIDPlugin_Hypothesis::SetEnforcedElements");
   TIDSortedElemSet::const_iterator it = theElemSet.begin();
   const SMDS_MeshElement* elem;
   const SMDS_MeshNode* node;
@@ -673,7 +673,7 @@ bool GHS3DPlugin_Hypothesis::SetEnforcedElements(TIDSortedElemSet theElemSet, SM
 //function : GetEnforcedVertex
 //=======================================================================
 
-GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertex* GHS3DPlugin_Hypothesis::GetEnforcedVertex(double x, double y, double z)
+HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertex* HYBRIDPlugin_Hypothesis::GetEnforcedVertex(double x, double y, double z)
   throw (std::invalid_argument)
 {
   std::vector<double> coord(3);
@@ -687,7 +687,7 @@ GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertex* GHS3DPlugin_Hypothesis::GetEnforce
   throw std::invalid_argument(msg.str());
 }
 
-GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertex* GHS3DPlugin_Hypothesis::GetEnforcedVertex(const std::string theEntry)
+HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertex* HYBRIDPlugin_Hypothesis::GetEnforcedVertex(const std::string theEntry)
   throw (std::invalid_argument)
 {
   if (_geomEntryEnfVertexMap.count(theEntry)>0)
@@ -702,19 +702,19 @@ GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertex* GHS3DPlugin_Hypothesis::GetEnforce
 //function : RemoveEnforcedVertex
 //=======================================================================
 
-bool GHS3DPlugin_Hypothesis::RemoveEnforcedVertex(double x, double y, double z, const std::string theEntry)
+bool HYBRIDPlugin_Hypothesis::RemoveEnforcedVertex(double x, double y, double z, const std::string theEntry)
   throw (std::invalid_argument)
 {
   bool toNotify = false;
   std::ostringstream msg;
-  TGHS3DEnforcedVertex *oldEnfVertex;
+  THYBRIDEnforcedVertex *oldEnfVertex;
   std::vector<double> coords(3);
   coords[0] = x;
   coords[1] = y;
   coords[2] = z;
   
   // check that enf vertex with given enf vertex entry exists
-  TGeomEntryGHS3DEnforcedVertexMap::iterator it_enfVertexEntry = _geomEntryEnfVertexMap.find(theEntry);
+  TGeomEntryHYBRIDEnforcedVertexMap::iterator it_enfVertexEntry = _geomEntryEnfVertexMap.find(theEntry);
   if (it_enfVertexEntry != _geomEntryEnfVertexMap.end()) {
     // Success
     MESSAGE("Found enforced vertex with geom entry " << theEntry);
@@ -724,7 +724,7 @@ bool GHS3DPlugin_Hypothesis::RemoveEnforcedVertex(double x, double y, double z, 
     // Fail
     MESSAGE("Enforced vertex with geom entry " << theEntry << " not found");
     // check that enf vertex with given coords exists
-    TCoordsGHS3DEnforcedVertexMap::iterator it_coords_enf = _coordsEnfVertexMap.find(coords);
+    TCoordsHYBRIDEnforcedVertexMap::iterator it_coords_enf = _coordsEnfVertexMap.find(coords);
     if (it_coords_enf != _coordsEnfVertexMap.end()) {
       // Success
       MESSAGE("Found enforced vertex with coords " << x << ", " << y << ", " << z);
@@ -741,7 +741,7 @@ bool GHS3DPlugin_Hypothesis::RemoveEnforcedVertex(double x, double y, double z, 
   MESSAGE("Remove enf vertex from _enfVertexList");
 
   // update _enfVertexList
-  TGHS3DEnforcedVertexList::iterator it = _enfVertexList.find(oldEnfVertex);
+  THYBRIDEnforcedVertexList::iterator it = _enfVertexList.find(oldEnfVertex);
   if (it != _enfVertexList.end()) {
     if ((*it)->groupName != "")
       _groupsToRemove.insert((*it)->groupName);
@@ -759,9 +759,9 @@ bool GHS3DPlugin_Hypothesis::RemoveEnforcedVertex(double x, double y, double z, 
 //=======================================================================
 //function : ClearEnforcedVertices
 //=======================================================================
-void GHS3DPlugin_Hypothesis::ClearEnforcedVertices()
+void HYBRIDPlugin_Hypothesis::ClearEnforcedVertices()
 {
-  TGHS3DEnforcedVertexList::const_iterator it = _enfVertexList.begin();
+  THYBRIDEnforcedVertexList::const_iterator it = _enfVertexList.begin();
   for(;it != _enfVertexList.end();++it) {
     if ((*it)->groupName != "")
       _groupsToRemove.insert((*it)->groupName);
@@ -777,9 +777,9 @@ void GHS3DPlugin_Hypothesis::ClearEnforcedVertices()
 //=======================================================================
 //function : ClearEnforcedMeshes
 //=======================================================================
-void GHS3DPlugin_Hypothesis::ClearEnforcedMeshes()
+void HYBRIDPlugin_Hypothesis::ClearEnforcedMeshes()
 {
-  TGHS3DEnforcedMeshList::const_iterator it = _enfMeshList.begin();
+  THYBRIDEnforcedMeshList::const_iterator it = _enfMeshList.begin();
   for(;it != _enfMeshList.end();++it) {
     if ((*it)->groupName != "")
       _groupsToRemove.insert((*it)->groupName);
@@ -799,11 +799,11 @@ void GHS3DPlugin_Hypothesis::ClearEnforcedMeshes()
  */
 //================================================================================
 
-void GHS3DPlugin_Hypothesis::RestoreEnfElemsByMeshes()
+void HYBRIDPlugin_Hypothesis::RestoreEnfElemsByMeshes()
 {
-  TGHS3DEnforcedMeshList::const_iterator it = _enfMeshList.begin();
+  THYBRIDEnforcedMeshList::const_iterator it = _enfMeshList.begin();
   for(;it != _enfMeshList.end();++it) {
-    TGHS3DEnforcedMesh* enfMesh = *it;
+    THYBRIDEnforcedMesh* enfMesh = *it;
     if ( SMESH_Mesh* mesh = GetMeshByPersistentID( enfMesh->persistID ))
       SetEnforcedMesh( *mesh,
                        enfMesh->elementType,
@@ -818,7 +818,7 @@ void GHS3DPlugin_Hypothesis::RestoreEnfElemsByMeshes()
 //function : SetGroupsToRemove
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis::ClearGroupsToRemove()
+void HYBRIDPlugin_Hypothesis::ClearGroupsToRemove()
 {
   _groupsToRemove.clear();
 }
@@ -828,7 +828,7 @@ void GHS3DPlugin_Hypothesis::ClearGroupsToRemove()
 //function : DefaultMeshHoles
 //=======================================================================
 
-bool GHS3DPlugin_Hypothesis::DefaultMeshHoles()
+bool HYBRIDPlugin_Hypothesis::DefaultMeshHoles()
 {
   return false; // PAL19680
 }
@@ -837,7 +837,7 @@ bool GHS3DPlugin_Hypothesis::DefaultMeshHoles()
 //function : DefaultToMakeGroupsOfDomains
 //=======================================================================
 
-bool GHS3DPlugin_Hypothesis::DefaultToMakeGroupsOfDomains()
+bool HYBRIDPlugin_Hypothesis::DefaultToMakeGroupsOfDomains()
 {
   return false; // issue 0022172
 }
@@ -852,7 +852,7 @@ bool GHS3DPlugin_Hypothesis::DefaultToMakeGroupsOfDomains()
 #include <windows.h>
 #endif
 
-double  GHS3DPlugin_Hypothesis::DefaultMaximumMemory()
+double  HYBRIDPlugin_Hypothesis::DefaultMaximumMemory()
 {
 #ifndef WIN32
   struct sysinfo si;
@@ -881,7 +881,7 @@ double  GHS3DPlugin_Hypothesis::DefaultMaximumMemory()
 //function : DefaultInitialMemory
 //=======================================================================
 
-double  GHS3DPlugin_Hypothesis::DefaultInitialMemory()
+double  HYBRIDPlugin_Hypothesis::DefaultInitialMemory()
 {
   return DefaultMaximumMemory();
 }
@@ -890,7 +890,7 @@ double  GHS3DPlugin_Hypothesis::DefaultInitialMemory()
 //function : DefaultOptimizationLevel
 //=======================================================================
 
-short  GHS3DPlugin_Hypothesis::DefaultOptimizationLevel()
+short  HYBRIDPlugin_Hypothesis::DefaultOptimizationLevel()
 {
   return Medium;
 }
@@ -899,7 +899,7 @@ short  GHS3DPlugin_Hypothesis::DefaultOptimizationLevel()
 //function : DefaultWorkingDirectory
 //=======================================================================
 
-std::string GHS3DPlugin_Hypothesis::DefaultWorkingDirectory()
+std::string HYBRIDPlugin_Hypothesis::DefaultWorkingDirectory()
 {
   TCollection_AsciiString aTmpDir;
 
@@ -921,7 +921,7 @@ std::string GHS3DPlugin_Hypothesis::DefaultWorkingDirectory()
 //function : DefaultKeepFiles
 //=======================================================================
 
-bool   GHS3DPlugin_Hypothesis::DefaultKeepFiles()
+bool   HYBRIDPlugin_Hypothesis::DefaultKeepFiles()
 {
   return false;
 }
@@ -930,7 +930,7 @@ bool   GHS3DPlugin_Hypothesis::DefaultKeepFiles()
 //function : DefaultRemoveLogOnSuccess
 //=======================================================================
 
-bool   GHS3DPlugin_Hypothesis::DefaultRemoveLogOnSuccess()
+bool   HYBRIDPlugin_Hypothesis::DefaultRemoveLogOnSuccess()
 {
   return false;
 }
@@ -940,7 +940,7 @@ bool   GHS3DPlugin_Hypothesis::DefaultRemoveLogOnSuccess()
 //function : DefaultVerboseLevel
 //=======================================================================
 
-short  GHS3DPlugin_Hypothesis::DefaultVerboseLevel()
+short  HYBRIDPlugin_Hypothesis::DefaultVerboseLevel()
 {
   return 10;
 }
@@ -949,7 +949,7 @@ short  GHS3DPlugin_Hypothesis::DefaultVerboseLevel()
 //function : DefaultToCreateNewNodes
 //=======================================================================
 
-bool GHS3DPlugin_Hypothesis::DefaultToCreateNewNodes()
+bool HYBRIDPlugin_Hypothesis::DefaultToCreateNewNodes()
 {
   return true;
 }
@@ -958,7 +958,7 @@ bool GHS3DPlugin_Hypothesis::DefaultToCreateNewNodes()
 //function : DefaultToUseBoundaryRecoveryVersion
 //=======================================================================
 
-bool GHS3DPlugin_Hypothesis::DefaultToUseBoundaryRecoveryVersion()
+bool HYBRIDPlugin_Hypothesis::DefaultToUseBoundaryRecoveryVersion()
 {
   return false;
 }
@@ -967,7 +967,7 @@ bool GHS3DPlugin_Hypothesis::DefaultToUseBoundaryRecoveryVersion()
 //function : DefaultToUseFEMCorrection
 //=======================================================================
 
-bool GHS3DPlugin_Hypothesis::DefaultToUseFEMCorrection()
+bool HYBRIDPlugin_Hypothesis::DefaultToUseFEMCorrection()
 {
   return false;
 }
@@ -976,7 +976,7 @@ bool GHS3DPlugin_Hypothesis::DefaultToUseFEMCorrection()
 //function : DefaultToRemoveCentralPoint
 //=======================================================================
 
-bool GHS3DPlugin_Hypothesis::DefaultToRemoveCentralPoint()
+bool HYBRIDPlugin_Hypothesis::DefaultToRemoveCentralPoint()
 {
   return false;
 }
@@ -985,7 +985,7 @@ bool GHS3DPlugin_Hypothesis::DefaultToRemoveCentralPoint()
 //function : DefaultGradation
 //=======================================================================
 
-double GHS3DPlugin_Hypothesis::DefaultGradation()
+double HYBRIDPlugin_Hypothesis::DefaultGradation()
 {
   return 1.05;
 }
@@ -994,7 +994,7 @@ double GHS3DPlugin_Hypothesis::DefaultGradation()
 //function : DefaultStandardOutputLog
 //=======================================================================
 
-bool GHS3DPlugin_Hypothesis::DefaultStandardOutputLog()
+bool HYBRIDPlugin_Hypothesis::DefaultStandardOutputLog()
 {
   return false;
 }
@@ -1003,9 +1003,9 @@ bool GHS3DPlugin_Hypothesis::DefaultStandardOutputLog()
 // //function : DefaultID2SizeMap
 // //=======================================================================
 // 
-// GHS3DPlugin_Hypothesis::TID2SizeMap GHS3DPlugin_Hypothesis::DefaultID2SizeMap()
+// HYBRIDPlugin_Hypothesis::TID2SizeMap HYBRIDPlugin_Hypothesis::DefaultID2SizeMap()
 // {
-//   return GHS3DPlugin_Hypothesis::TID2SizeMap();
+//   return HYBRIDPlugin_Hypothesis::TID2SizeMap();
 // }
 
 
@@ -1013,7 +1013,7 @@ bool GHS3DPlugin_Hypothesis::DefaultStandardOutputLog()
 //function : SaveTo
 //=======================================================================
 
-std::ostream & GHS3DPlugin_Hypothesis::SaveTo(std::ostream & save)
+std::ostream & HYBRIDPlugin_Hypothesis::SaveTo(std::ostream & save)
 {
   save << (int) myToMeshHoles                 << " ";
   save << myMaximumMemory                     << " ";
@@ -1035,11 +1035,11 @@ std::ostream & GHS3DPlugin_Hypothesis::SaveTo(std::ostream & save)
   }
   
 
-  TGHS3DEnforcedVertexList::iterator it  = _enfVertexList.begin();
+  THYBRIDEnforcedVertexList::iterator it  = _enfVertexList.begin();
   if (it != _enfVertexList.end()) {
     save << " " << "__ENFORCED_VERTICES_BEGIN__ ";
     for ( ; it != _enfVertexList.end(); ++it ) {
-      TGHS3DEnforcedVertex *enfVertex = (*it);
+      THYBRIDEnforcedVertex *enfVertex = (*it);
       save << " " << "__BEGIN_VERTEX__";
       if (!enfVertex->name.empty()) {
         save << " " << "__BEGIN_NAME__";
@@ -1071,11 +1071,11 @@ std::ostream & GHS3DPlugin_Hypothesis::SaveTo(std::ostream & save)
     save << " " << "__ENFORCED_VERTICES_END__ ";
   }
 
-  TGHS3DEnforcedMeshList::iterator it_mesh  = _enfMeshList.begin();
+  THYBRIDEnforcedMeshList::iterator it_mesh  = _enfMeshList.begin();
   if (it_mesh != _enfMeshList.end()) {
     save << " " << "__ENFORCED_MESHES_BEGIN__ ";
     for ( ; it_mesh != _enfMeshList.end(); ++it_mesh ) {
-      TGHS3DEnforcedMesh *enfMesh = (*it_mesh);
+      THYBRIDEnforcedMesh *enfMesh = (*it_mesh);
       save << " " << "__BEGIN_ENF_MESH__";
 
       save << " " << "__BEGIN_NAME__";
@@ -1109,7 +1109,7 @@ std::ostream & GHS3DPlugin_Hypothesis::SaveTo(std::ostream & save)
 //function : LoadFrom
 //=======================================================================
 
-std::istream & GHS3DPlugin_Hypothesis::LoadFrom(std::istream & load)
+std::istream & HYBRIDPlugin_Hypothesis::LoadFrom(std::istream & load)
 {
   bool isOK = true;
   int i;
@@ -1255,7 +1255,7 @@ std::istream & GHS3DPlugin_Hypothesis::LoadFrom(std::istream & load)
       if (txt == "__ENFORCED_VERTICES_END__")
         isOK = false;
 
-      TGHS3DEnforcedVertex *enfVertex = new TGHS3DEnforcedVertex();
+      THYBRIDEnforcedVertex *enfVertex = new THYBRIDEnforcedVertex();
       while (isOK) {
         isOK = (load >> txt);
         if (txt == "__END_VERTEX__") {
@@ -1351,7 +1351,7 @@ std::istream & GHS3DPlugin_Hypothesis::LoadFrom(std::istream & load)
       if (txt == "__ENFORCED_MESHES_END__")
         isOK = false;
 
-      TGHS3DEnforcedMesh *enfMesh = new TGHS3DEnforcedMesh();
+      THYBRIDEnforcedMesh *enfMesh = new THYBRIDEnforcedMesh();
       while (isOK) {
         isOK = (load >> txt);
         if (txt == "__END_ENF_MESH__") {
@@ -1430,7 +1430,7 @@ std::istream & GHS3DPlugin_Hypothesis::LoadFrom(std::istream & load)
 //function : SetParametersByMesh
 //=======================================================================
 
-bool GHS3DPlugin_Hypothesis::SetParametersByMesh(const SMESH_Mesh* ,const TopoDS_Shape&)
+bool HYBRIDPlugin_Hypothesis::SetParametersByMesh(const SMESH_Mesh* ,const TopoDS_Shape&)
 {
   return false;
 }
@@ -1442,7 +1442,7 @@ bool GHS3DPlugin_Hypothesis::SetParametersByMesh(const SMESH_Mesh* ,const TopoDS
  */
 //================================================================================
 
-bool GHS3DPlugin_Hypothesis::SetParametersByDefaults(const TDefaults&  dflts,
+bool HYBRIDPlugin_Hypothesis::SetParametersByDefaults(const TDefaults&  dflts,
                                                      const SMESH_Mesh* /*theMesh*/)
 {
   myToMakeGroupsOfDomains = ( !dflts._shape || dflts._shape->IsNull() );
@@ -1451,11 +1451,11 @@ bool GHS3DPlugin_Hypothesis::SetParametersByDefaults(const TDefaults&  dflts,
 
 //================================================================================
 /*!
- * \brief Return command to run ghs3d mesher excluding file prefix (-f)
+ * \brief Return command to run hybrid mesher excluding file prefix (-f)
  */
 //================================================================================
 
-std::string GHS3DPlugin_Hypothesis::CommandToRun(const GHS3DPlugin_Hypothesis* hyp,
+std::string HYBRIDPlugin_Hypothesis::CommandToRun(const HYBRIDPlugin_Hypothesis* hyp,
                                                  const bool         hasShapeToMesh)
 {
   TCollection_AsciiString cmd = GetExeName().c_str();
@@ -1476,8 +1476,8 @@ std::string GHS3DPlugin_Hypothesis::CommandToRun(const GHS3DPlugin_Hypothesis* h
   if ( !useBndRecovery && hyp )
     useBndRecovery = hyp->myToUseBoundaryRecoveryVersion;
 
-  // ghs3d needs to know amount of memory it may use (MB).
-  // Default memory is defined at ghs3d installation but it may be not enough,
+  // hybrid needs to know amount of memory it may use (MB).
+  // Default memory is defined at hybrid installation but it may be not enough,
   // so allow to use about all available memory
   if ( m ) {
     double aMaximumMemory = hyp ? hyp->myMaximumMemory : -1;
@@ -1499,7 +1499,7 @@ std::string GHS3DPlugin_Hypothesis::CommandToRun(const GHS3DPlugin_Hypothesis* h
   // 0 , all components to be meshed
   // 1 , only the main ( outermost ) component to be meshed
   if ( c && !useBndRecovery ) {
-    // We always run GHS3D with "to mesh holes'==TRUE (see PAL19680)
+    // We always run HYBRID with "to mesh holes'==TRUE (see PAL19680)
     if ( hasShapeToMesh )
       cmd += " -c 0";
     else {
@@ -1571,7 +1571,7 @@ std::string GHS3DPlugin_Hypothesis::CommandToRun(const GHS3DPlugin_Hypothesis* h
  */
 //================================================================================
 
-std::string GHS3DPlugin_Hypothesis::GetFileName(const GHS3DPlugin_Hypothesis* hyp)
+std::string HYBRIDPlugin_Hypothesis::GetFileName(const HYBRIDPlugin_Hypothesis* hyp)
 {
   std::string aTmpDir = hyp ? hyp->GetWorkingDirectory() : DefaultWorkingDirectory();
   const char lastChar = *aTmpDir.rbegin();
@@ -1582,7 +1582,7 @@ std::string GHS3DPlugin_Hypothesis::GetFileName(const GHS3DPlugin_Hypothesis* hy
 #endif      
 
   TCollection_AsciiString aGenericName = (char*)aTmpDir.c_str();
-  aGenericName += "GHS3D_";
+  aGenericName += "HYBRID_";
   aGenericName += getpid();
   aGenericName += "_";
   aGenericName += Abs((Standard_Integer)(long) aGenericName.ToCString());
@@ -1596,7 +1596,7 @@ std::string GHS3DPlugin_Hypothesis::GetFileName(const GHS3DPlugin_Hypothesis* hy
  */
 //================================================================================
 
-std::string GHS3DPlugin_Hypothesis::GetExeName()
+std::string HYBRIDPlugin_Hypothesis::GetExeName()
 {
   return "mg-tetra.exe";
 }
@@ -1607,52 +1607,52 @@ std::string GHS3DPlugin_Hypothesis::GetExeName()
 */
 //================================================================================
 
-GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertexList GHS3DPlugin_Hypothesis::GetEnforcedVertices(const GHS3DPlugin_Hypothesis* hyp)
+HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertexList HYBRIDPlugin_Hypothesis::GetEnforcedVertices(const HYBRIDPlugin_Hypothesis* hyp)
 {
-  return hyp ? hyp->_GetEnforcedVertices():DefaultGHS3DEnforcedVertexList();
+  return hyp ? hyp->_GetEnforcedVertices():DefaultHYBRIDEnforcedVertexList();
 }
 
-GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertexCoordsValues GHS3DPlugin_Hypothesis::GetEnforcedVerticesCoordsSize (const GHS3DPlugin_Hypothesis* hyp)
+HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertexCoordsValues HYBRIDPlugin_Hypothesis::GetEnforcedVerticesCoordsSize (const HYBRIDPlugin_Hypothesis* hyp)
 {  
-  return hyp ? hyp->_GetEnforcedVerticesCoordsSize(): DefaultGHS3DEnforcedVertexCoordsValues();
+  return hyp ? hyp->_GetEnforcedVerticesCoordsSize(): DefaultHYBRIDEnforcedVertexCoordsValues();
 }
 
-GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertexEntryValues GHS3DPlugin_Hypothesis::GetEnforcedVerticesEntrySize (const GHS3DPlugin_Hypothesis* hyp)
+HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertexEntryValues HYBRIDPlugin_Hypothesis::GetEnforcedVerticesEntrySize (const HYBRIDPlugin_Hypothesis* hyp)
 {  
-  return hyp ? hyp->_GetEnforcedVerticesEntrySize(): DefaultGHS3DEnforcedVertexEntryValues();
+  return hyp ? hyp->_GetEnforcedVerticesEntrySize(): DefaultHYBRIDEnforcedVertexEntryValues();
 }
 
-GHS3DPlugin_Hypothesis::TCoordsGHS3DEnforcedVertexMap GHS3DPlugin_Hypothesis::GetEnforcedVerticesByCoords (const GHS3DPlugin_Hypothesis* hyp)
+HYBRIDPlugin_Hypothesis::TCoordsHYBRIDEnforcedVertexMap HYBRIDPlugin_Hypothesis::GetEnforcedVerticesByCoords (const HYBRIDPlugin_Hypothesis* hyp)
 {  
-  return hyp ? hyp->_GetEnforcedVerticesByCoords(): DefaultCoordsGHS3DEnforcedVertexMap();
+  return hyp ? hyp->_GetEnforcedVerticesByCoords(): DefaultCoordsHYBRIDEnforcedVertexMap();
 }
 
-GHS3DPlugin_Hypothesis::TGeomEntryGHS3DEnforcedVertexMap GHS3DPlugin_Hypothesis::GetEnforcedVerticesByEntry (const GHS3DPlugin_Hypothesis* hyp)
+HYBRIDPlugin_Hypothesis::TGeomEntryHYBRIDEnforcedVertexMap HYBRIDPlugin_Hypothesis::GetEnforcedVerticesByEntry (const HYBRIDPlugin_Hypothesis* hyp)
 {  
-  return hyp ? hyp->_GetEnforcedVerticesByEntry(): DefaultGeomEntryGHS3DEnforcedVertexMap();
+  return hyp ? hyp->_GetEnforcedVerticesByEntry(): DefaultGeomEntryHYBRIDEnforcedVertexMap();
 }
 
-GHS3DPlugin_Hypothesis::TIDSortedNodeGroupMap GHS3DPlugin_Hypothesis::GetEnforcedNodes(const GHS3DPlugin_Hypothesis* hyp)
+HYBRIDPlugin_Hypothesis::TIDSortedNodeGroupMap HYBRIDPlugin_Hypothesis::GetEnforcedNodes(const HYBRIDPlugin_Hypothesis* hyp)
 {
   return hyp ? hyp->_GetEnforcedNodes():DefaultIDSortedNodeGroupMap();
 }
 
-GHS3DPlugin_Hypothesis::TIDSortedElemGroupMap GHS3DPlugin_Hypothesis::GetEnforcedEdges(const GHS3DPlugin_Hypothesis* hyp)
+HYBRIDPlugin_Hypothesis::TIDSortedElemGroupMap HYBRIDPlugin_Hypothesis::GetEnforcedEdges(const HYBRIDPlugin_Hypothesis* hyp)
 {
   return hyp ? hyp->_GetEnforcedEdges():DefaultIDSortedElemGroupMap();
 }
 
-GHS3DPlugin_Hypothesis::TIDSortedElemGroupMap GHS3DPlugin_Hypothesis::GetEnforcedTriangles(const GHS3DPlugin_Hypothesis* hyp)
+HYBRIDPlugin_Hypothesis::TIDSortedElemGroupMap HYBRIDPlugin_Hypothesis::GetEnforcedTriangles(const HYBRIDPlugin_Hypothesis* hyp)
 {
   return hyp ? hyp->_GetEnforcedTriangles():DefaultIDSortedElemGroupMap();
 }
 
-GHS3DPlugin_Hypothesis::TID2SizeMap GHS3DPlugin_Hypothesis::GetNodeIDToSizeMap(const GHS3DPlugin_Hypothesis* hyp)
+HYBRIDPlugin_Hypothesis::TID2SizeMap HYBRIDPlugin_Hypothesis::GetNodeIDToSizeMap(const HYBRIDPlugin_Hypothesis* hyp)
 {
   return hyp ? hyp->_GetNodeIDToSizeMap(): DefaultID2SizeMap();
 }
 
-GHS3DPlugin_Hypothesis::TSetStrings GHS3DPlugin_Hypothesis::GetGroupsToRemove(const GHS3DPlugin_Hypothesis* hyp)
+HYBRIDPlugin_Hypothesis::TSetStrings HYBRIDPlugin_Hypothesis::GetGroupsToRemove(const HYBRIDPlugin_Hypothesis* hyp)
 {
   return hyp ? hyp->_GetGroupsToRemove(): DefaultGroupsToRemove();
 }

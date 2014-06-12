@@ -18,16 +18,16 @@
 //
 
 //  SMESH SMESH_I : idl implementation based on 'SMESH' unit's calsses
-//  File   : GHS3DPlugin_GHS3D_i.cxx
+//  File   : HYBRIDPlugin_HYBRID_i.cxx
 //  Author : Edward AGAPOV
-//  Module : GHS3DPlugin
+//  Module : HYBRIDPlugin
 //  $Header$
 //
-#include "GHS3DPlugin_GHS3D_i.hxx"
+#include "HYBRIDPlugin_HYBRID_i.hxx"
 #include "SMESH_Gen.hxx"
 #include "SMESH_Mesh_i.hxx"
 #include "SMESH_Gen_i.hxx"
-#include "GHS3DPlugin_GHS3D.hxx"
+#include "HYBRIDPlugin_HYBRID.hxx"
 #include "SMESH_PythonDump.hxx"
 
 #include "utilities.h"
@@ -35,13 +35,13 @@
 
 //=============================================================================
 /*!
- *  GHS3DPlugin_GHS3D_i::GHS3DPlugin_GHS3D_i
+ *  HYBRIDPlugin_HYBRID_i::HYBRIDPlugin_HYBRID_i
  *
  *  Constructor
  */
 //=============================================================================
 
-GHS3DPlugin_GHS3D_i::GHS3DPlugin_GHS3D_i (PortableServer::POA_ptr thePOA,
+HYBRIDPlugin_HYBRID_i::HYBRIDPlugin_HYBRID_i (PortableServer::POA_ptr thePOA,
                                           int                     theStudyId,
                                           ::SMESH_Gen*            theGenImpl )
      : SALOME::GenericObj_i( thePOA ), 
@@ -49,50 +49,50 @@ GHS3DPlugin_GHS3D_i::GHS3DPlugin_GHS3D_i (PortableServer::POA_ptr thePOA,
        SMESH_Algo_i( thePOA ),
        SMESH_3D_Algo_i( thePOA )
 {
-  MESSAGE( "GHS3DPlugin_GHS3D_i::GHS3DPlugin_GHS3D_i" );
-  myBaseImpl = new ::GHS3DPlugin_GHS3D (theGenImpl->GetANewId(),
+  MESSAGE( "HYBRIDPlugin_HYBRID_i::HYBRIDPlugin_HYBRID_i" );
+  myBaseImpl = new ::HYBRIDPlugin_HYBRID (theGenImpl->GetANewId(),
                                         theStudyId,
                                         theGenImpl );
 }
 
 //=============================================================================
 /*!
- *  GHS3DPlugin_GHS3D_i::~GHS3DPlugin_GHS3D_i
+ *  HYBRIDPlugin_HYBRID_i::~HYBRIDPlugin_HYBRID_i
  *
  *  Destructor
  */
 //=============================================================================
 
-GHS3DPlugin_GHS3D_i::~GHS3DPlugin_GHS3D_i()
+HYBRIDPlugin_HYBRID_i::~HYBRIDPlugin_HYBRID_i()
 {
-  MESSAGE( "GHS3DPlugin_GHS3D_i::~GHS3DPlugin_GHS3D_i" );
+  MESSAGE( "HYBRIDPlugin_HYBRID_i::~HYBRIDPlugin_HYBRID_i" );
 }
 
 //=============================================================================
 /*!
- *  GHS3DPlugin_GHS3D_i::GetImpl
+ *  HYBRIDPlugin_HYBRID_i::GetImpl
  *
  *  Get implementation
  */
 //=============================================================================
 
-::GHS3DPlugin_GHS3D* GHS3DPlugin_GHS3D_i::GetImpl()
+::HYBRIDPlugin_HYBRID* HYBRIDPlugin_HYBRID_i::GetImpl()
 {
-  MESSAGE( "GHS3DPlugin_GHS3D_i::GetImpl" );
-  return ( ::GHS3DPlugin_GHS3D* )myBaseImpl;
+  MESSAGE( "HYBRIDPlugin_HYBRID_i::GetImpl" );
+  return ( ::HYBRIDPlugin_HYBRID* )myBaseImpl;
 }
 
 //=============================================================================
 /*!
- *  GHS3DPlugin_GHS3D_i::~GHS3DPlugin_GHS3D_i
+ *  HYBRIDPlugin_HYBRID_i::~HYBRIDPlugin_HYBRID_i
  *
  *  Destructor
  */
 //=============================================================================
 
-SMESH::SMESH_Mesh_ptr GHS3DPlugin_GHS3D_i::importGMFMesh(const char* theGMFFileName)
+SMESH::SMESH_Mesh_ptr HYBRIDPlugin_HYBRID_i::importGMFMesh(const char* theGMFFileName)
 {
-  MESSAGE( "GHS3DPlugin_GHS3D_i::importGMFMesh" );
+  MESSAGE( "HYBRIDPlugin_HYBRID_i::importGMFMesh" );
   SMESH_Gen_i* smeshGen = SMESH_Gen_i::GetSMESHGen();
   SMESH::SMESH_Mesh_ptr theMesh = smeshGen->CreateEmptyMesh();
   smeshGen->RemoveLastFromPythonScript(smeshGen->GetCurrentStudy()->StudyId());

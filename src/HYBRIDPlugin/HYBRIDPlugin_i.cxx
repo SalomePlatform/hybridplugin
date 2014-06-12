@@ -17,8 +17,8 @@
 // See http://www.salome-platform.org/ or email : webmaster.salome@opencascade.com
 //
 
-//  SMESH GHS3DPlugin : implementaion of SMESH idl descriptions
-//  File   : GHS3DPlugin.cxx
+//  SMESH HYBRIDPlugin : implementaion of SMESH idl descriptions
+//  File   : HYBRIDPlugin.cxx
 //  Author : Julia DOROVSKIKH
 //  Module : SMESH
 //  $Header$
@@ -27,13 +27,13 @@
 
 #include "utilities.h"
 
-#include "GHS3DPlugin_GHS3D_i.hxx"
-#include "GHS3DPlugin_Hypothesis_i.hxx"
+#include "HYBRIDPlugin_HYBRID_i.hxx"
+#include "HYBRIDPlugin_Hypothesis_i.hxx"
 
-template <class T> class GHS3DPlugin_Creator_i:public HypothesisCreator_i<T>
+template <class T> class HYBRIDPlugin_Creator_i:public HypothesisCreator_i<T>
 {
-  // as we have 'module GHS3DPlugin' in GHS3DPlugin_Algorithm.idl
-  virtual std::string GetModuleName() { return "GHS3DPlugin"; }
+  // as we have 'module HYBRIDPlugin' in HYBRIDPlugin_Algorithm.idl
+  virtual std::string GetModuleName() { return "HYBRIDPlugin"; }
 };
 
 //=============================================================================
@@ -44,9 +44,9 @@ template <class T> class GHS3DPlugin_Creator_i:public HypothesisCreator_i<T>
 
 extern "C"
 {
-  GHS3DPLUGIN_EXPORT GenericHypothesisCreator_i* GetHypothesisCreator (const char* aHypName);
+  HYBRIDPLUGIN_EXPORT GenericHypothesisCreator_i* GetHypothesisCreator (const char* aHypName);
   
-  GHS3DPLUGIN_EXPORT
+  HYBRIDPLUGIN_EXPORT
   GenericHypothesisCreator_i* GetHypothesisCreator (const char* aHypName)
   {
     MESSAGE("GetHypothesisCreator " << aHypName);
@@ -56,11 +56,11 @@ extern "C"
     // Hypotheses
 
     // Algorithm
-    if (strcmp(aHypName, "GHS3D_3D") == 0)
-      aCreator = new GHS3DPlugin_Creator_i<GHS3DPlugin_GHS3D_i>;
+    if (strcmp(aHypName, "HYBRID_3D") == 0)
+      aCreator = new HYBRIDPlugin_Creator_i<HYBRIDPlugin_HYBRID_i>;
     // Hypothesis
-    else if (strcmp(aHypName, "GHS3D_Parameters") == 0)
-      aCreator = new GHS3DPlugin_Creator_i<GHS3DPlugin_Hypothesis_i>;
+    else if (strcmp(aHypName, "HYBRID_Parameters") == 0)
+      aCreator = new HYBRIDPlugin_Creator_i<HYBRIDPlugin_Hypothesis_i>;
     else ;
 
     return aCreator;

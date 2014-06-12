@@ -18,11 +18,11 @@
 //
 
 // ---
-// File    : GHS3DPluginGUI.cxx
+// File    : HYBRIDPluginGUI.cxx
 // Authors : Gilles DAVID (Euriware)
 // ---
 //
-#include "GHS3DPluginGUI_HypothesisCreator.h"
+#include "HYBRIDPluginGUI_HypothesisCreator.h"
 
 //=============================================================================
 /*! GetHypothesisCreator
@@ -31,12 +31,12 @@
 //=============================================================================
 extern "C"
 {
-  GHS3DPLUGINGUI_EXPORT
+  HYBRIDPLUGINGUI_EXPORT
   SMESHGUI_GenericHypothesisCreator* GetHypothesisCreator( const QString& aHypType )
   {
     SMESHGUI_GenericHypothesisCreator* aCreator = NULL;
-    if ( aHypType == "GHS3D_Parameters" )
-      aCreator =  new GHS3DPluginGUI_HypothesisCreator( aHypType );
+    if ( aHypType == "HYBRID_Parameters" )
+      aCreator =  new HYBRIDPluginGUI_HypothesisCreator( aHypType );
     return aCreator;
   }
 }

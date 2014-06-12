@@ -17,13 +17,13 @@
 // See http://www.salome-platform.org/ or email : webmaster.salome@opencascade.com
 //
 
-//  GHS3DPlugin GUI: GUI for plugged-in mesher GHS3DPlugin
-//  File   : GHS3DPluginGUI_Enums.h
+//  HYBRIDPlugin GUI: GUI for plugged-in mesher HYBRIDPlugin
+//  File   : HYBRIDPluginGUI_Enums.h
 //  Author : Gilles DAVID (Euriware)
-//  Module : GHS3DPlugin
+//  Module : HYBRIDPlugin
 //
-#ifndef GHS3DPLUGINGUI_Enums_HeaderFile
-#define GHS3DPLUGINGUI_Enums_HeaderFile
+#ifndef HYBRIDPLUGINGUI_Enums_HeaderFile
+#define HYBRIDPLUGINGUI_Enums_HeaderFile
 
 // tabs
 enum {

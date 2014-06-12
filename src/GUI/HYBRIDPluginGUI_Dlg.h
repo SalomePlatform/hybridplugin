@@ -17,27 +17,27 @@
 // See http://www.salome-platform.org/ or email : webmaster.salome@opencascade.com
 //
 
-// File   : GHS3DPluginGUI_Dlg.h
+// File   : HYBRIDPluginGUI_Dlg.h
 // Author : Renaud NEDELEC (OpenCascade)
 
-#ifndef GHS3DPLUGINGUI_H
-#define GHS3DPLUGINGUI_H
+#ifndef HYBRIDPLUGINGUI_H
+#define HYBRIDPLUGINGUI_H
 
 //////////////////////////////////////////
-// GHS3DPluginGUI_AdvWidget
+// HYBRIDPluginGUI_AdvWidget
 //////////////////////////////////////////
 
-#include "ui_GHS3DPluginGUI_AdvWidget_QTD.h"
-#include "GHS3DPluginGUI_HypothesisCreator.h"
+#include "ui_HYBRIDPluginGUI_AdvWidget_QTD.h"
+#include "HYBRIDPluginGUI_HypothesisCreator.h"
 
-class GHS3DPLUGINGUI_EXPORT GHS3DPluginGUI_AdvWidget : public QWidget, 
-                                            public Ui::GHS3DPluginGUI_AdvWidget_QTD
+class HYBRIDPLUGINGUI_EXPORT HYBRIDPluginGUI_AdvWidget : public QWidget, 
+                                            public Ui::HYBRIDPluginGUI_AdvWidget_QTD
 {
   Q_OBJECT
 
 public:
-  GHS3DPluginGUI_AdvWidget( QWidget* = 0, Qt::WindowFlags = 0 );
-  ~GHS3DPluginGUI_AdvWidget();
+  HYBRIDPluginGUI_AdvWidget( QWidget* = 0, Qt::WindowFlags = 0 );
+  ~HYBRIDPluginGUI_AdvWidget();
 };
 
 #endif

@@ -18,14 +18,14 @@
 //
 
 //=============================================================================
-// File      : GHS3DPlugin_GHS3D.cxx
+// File      : HYBRIDPlugin_HYBRID.cxx
 // Created   : 
 // Author    : Edward AGAPOV, modified by Lioka RAZAFINDRAZAKA (CEA) 09/02/2007
 // Project   : SALOME
 //=============================================================================
 //
-#include "GHS3DPlugin_GHS3D.hxx"
-#include "GHS3DPlugin_Hypothesis.hxx"
+#include "HYBRIDPlugin_HYBRID.hxx"
+#include "HYBRIDPlugin_Hypothesis.hxx"
 
 #include <SMDS_FaceOfNodes.hxx>
 #include <SMDS_MeshElement.hxx>
@@ -114,16 +114,16 @@ static void removeFile( const TCollection_AsciiString& fileName )
  */
 //=============================================================================
 
-GHS3DPlugin_GHS3D::GHS3DPlugin_GHS3D(int hypId, int studyId, SMESH_Gen* gen)
+HYBRIDPlugin_HYBRID::HYBRIDPlugin_HYBRID(int hypId, int studyId, SMESH_Gen* gen)
   : SMESH_3D_Algo(hypId, studyId, gen)
 {
-  MESSAGE("GHS3DPlugin_GHS3D::GHS3DPlugin_GHS3D");
+  MESSAGE("HYBRIDPlugin_HYBRID::HYBRIDPlugin_HYBRID");
   _name = Name();
   _shapeType = (1 << TopAbs_SHELL) | (1 << TopAbs_SOLID);// 1 bit /shape type
   _onlyUnaryInput = false; // Compute() will be called on a compound of solids
   _iShape=0;
   _nbShape=0;
-  _compatibleHypothesis.push_back( GHS3DPlugin_Hypothesis::GetHypType());
+  _compatibleHypothesis.push_back( HYBRIDPlugin_Hypothesis::GetHypType());
   _compatibleHypothesis.push_back( StdMeshers_ViscousLayers::GetHypType() );
   _requireShape = false; // can work without shape_studyId
 
@@ -147,9 +147,9 @@ GHS3DPlugin_GHS3D::GHS3DPlugin_GHS3D(int hypId, int studyId, SMESH_Gen* gen)
  */
 //=============================================================================
 
-GHS3DPlugin_GHS3D::~GHS3DPlugin_GHS3D()
+HYBRIDPlugin_HYBRID::~HYBRIDPlugin_HYBRID()
 {
-  MESSAGE("GHS3DPlugin_GHS3D::~GHS3DPlugin_GHS3D");
+  MESSAGE("HYBRIDPlugin_HYBRID::~HYBRIDPlugin_HYBRID");
 }
 
 //=============================================================================
@@ -158,7 +158,7 @@ GHS3DPlugin_GHS3D::~GHS3DPlugin_GHS3D()
  */
 //=============================================================================
 
-bool GHS3DPlugin_GHS3D::CheckHypothesis ( SMESH_Mesh&         aMesh,
+bool HYBRIDPlugin_HYBRID::CheckHypothesis ( SMESH_Mesh&         aMesh,
                                           const TopoDS_Shape& aShape,
                                           Hypothesis_Status&  aStatus )
 {
@@ -176,7 +176,7 @@ bool GHS3DPlugin_GHS3D::CheckHypothesis ( SMESH_Mesh&         aMesh,
   for ( ; h != hyps.end(); ++h )
   {
     if ( !_hyp )
-      _hyp = dynamic_cast< const GHS3DPlugin_Hypothesis*> ( *h );
+      _hyp = dynamic_cast< const HYBRIDPlugin_Hypothesis*> ( *h );
     if ( !_viscousLayersHyp )
       _viscousLayersHyp = dynamic_cast< const StdMeshers_ViscousLayers*> ( *h );
   }
@@ -196,9 +196,9 @@ bool GHS3DPlugin_GHS3D::CheckHypothesis ( SMESH_Mesh&         aMesh,
 //purpose  : 
 //=======================================================================
 
-TopoDS_Shape GHS3DPlugin_GHS3D::entryToShape(std::string entry)
+TopoDS_Shape HYBRIDPlugin_HYBRID::entryToShape(std::string entry)
 {
-  MESSAGE("GHS3DPlugin_GHS3D::entryToShape "<<entry );
+  MESSAGE("HYBRIDPlugin_HYBRID::entryToShape "<<entry );
   GEOM::GEOM_Object_var aGeomObj;
   TopoDS_Shape S = TopoDS_Shape();
   SALOMEDS::SObject_var aSObj = myStudy->FindObjectID( entry.c_str() );
@@ -313,9 +313,9 @@ static bool isTmpFace(const SMDS_MeshNode* node1,
 
 //=======================================================================
 //function : findShapeID
-//purpose  : find the solid corresponding to GHS3D sub-domain following
-//           the technique proposed in GHS3D manual (available within
-//           ghs3d installation) in chapter "B.4 Subdomain (sub-region) assignment".
+//purpose  : find the solid corresponding to HYBRID sub-domain following
+//           the technique proposed in HYBRID manual (available within
+//           hybrid installation) in chapter "B.4 Subdomain (sub-region) assignment".
 //           In brief: normal of the triangle defined by the given nodes
 //           points out of the domain it is associated to
 //=======================================================================
@@ -551,7 +551,7 @@ static int findShapeID(SMESH_Mesh&          mesh,
 //                         const int                       nbShape,
 //                         const TopoDS_Shape*             tabShape,
 //                         double**                        tabBox,
-//                         map <int,const SMDS_MeshNode*>& theGhs3dIdToNodeMap,
+//                         map <int,const SMDS_MeshNode*>& theHybridIdToNodeMap,
 //                         bool                            toMeshHoles,
 //                         int                             nbEnforcedVertices,
 //                         int                             nbEnforcedNodes)
@@ -636,8 +636,8 @@ static int findShapeID(SMESH_Mesh&          mesh,
 //   for (int i=0; i < nbTriangle; i++) {
 //     tabID[i] = 0;
 //     int nodeId1, nodeId2, nodeId3;
-//     // find the solid corresponding to GHS3D sub-domain following
-//     // the technique proposed in GHS3D manual in chapter
+//     // find the solid corresponding to HYBRID sub-domain following
+//     // the technique proposed in HYBRID manual in chapter
 //     // "B.4 Subdomain (sub-region) assignment"
 // 
 //     nodeId1 = strtol(ptr, &ptr, 10);
@@ -652,13 +652,13 @@ static int findShapeID(SMESH_Mesh&          mesh,
 // 
 //     if ( nbTriangle > 1 ) {
 //       // get the nodes indices
-//       const SMDS_MeshNode* n1 = theGhs3dIdToNodeMap[ nodeId1 ];
-//       const SMDS_MeshNode* n2 = theGhs3dIdToNodeMap[ nodeId2 ];
-//       const SMDS_MeshNode* n3 = theGhs3dIdToNodeMap[ nodeId3 ];
+//       const SMDS_MeshNode* n1 = theHybridIdToNodeMap[ nodeId1 ];
+//       const SMDS_MeshNode* n2 = theHybridIdToNodeMap[ nodeId2 ];
+//       const SMDS_MeshNode* n3 = theHybridIdToNodeMap[ nodeId3 ];
 //       try {
 //         OCC_CATCH_SIGNALS;
 //         tabID[i] = findShapeID( theMesh, n1, n2, n3, toMeshHoles );
-//         // -- 0020330: Pb with ghs3d as a submesh
+//         // -- 0020330: Pb with hybrid as a submesh
 //         // check that found shape is to be meshed
 //         if ( tabID[i] > 0 ) {
 //           const TopoDS_Shape& foundShape = theMeshDS->IndexToShape( tabID[i] );
@@ -668,7 +668,7 @@ static int findShapeID(SMESH_Mesh&          mesh,
 //           if ( !isToBeMeshed )
 //             tabID[i] = HOLE_ID;
 //         }
-//         // END -- 0020330: Pb with ghs3d as a submesh
+//         // END -- 0020330: Pb with hybrid as a submesh
 // #ifdef _DEBUG_
 //         std::cout << i+1 << " subdomain: findShapeID() returns " << tabID[i] << std::endl;
 // #endif
@@ -735,7 +735,7 @@ static int findShapeID(SMESH_Mesh&          mesh,
 //       continue;
 // 
 //     int id[nbElem*tabRef[token]];
-//     int ghs3dShapeID[nbElem];
+//     int hybridShapeID[nbElem];
 // 
 //     if (token == GmfVertices) {
 //       std::cout << " vertices" << std::endl;
@@ -748,11 +748,11 @@ static int findShapeID(SMESH_Mesh&          mesh,
 //       for ( int iElem = 0; iElem < nbElem; iElem++ ) {
 //         aGMFID = iElem + 1;
 //         if (ver == GmfFloat) {
-//           GmfGetLin(InpMsh, token, &VerTab_f[nbElem][0], &VerTab_f[nbElem][1], &VerTab_f[nbElem][2], &ghs3dShapeID[iElem]);
+//           GmfGetLin(InpMsh, token, &VerTab_f[nbElem][0], &VerTab_f[nbElem][1], &VerTab_f[nbElem][2], &hybridShapeID[iElem]);
 //           aGMFNode = theMeshDS->AddNode(VerTab_f[nbElem][0], VerTab_f[nbElem][1], VerTab_f[nbElem][2]);
 //         }
 //         else {
-//           GmfGetLin(InpMsh, token, &VerTab_d[nbElem][0], &VerTab_d[nbElem][1], &VerTab_d[nbElem][2], &ghs3dShapeID[iElem]);
+//           GmfGetLin(InpMsh, token, &VerTab_d[nbElem][0], &VerTab_d[nbElem][1], &VerTab_d[nbElem][2], &hybridShapeID[iElem]);
 //           aGMFNode = theMeshDS->AddNode(VerTab_d[nbElem][0], VerTab_d[nbElem][1], VerTab_d[nbElem][2]);
 //         }
 //         GMFNode[ aGMFID ] = aGMFNode;
@@ -773,17 +773,17 @@ static int findShapeID(SMESH_Mesh&          mesh,
 //     else if (token == GmfEdges && nbElem > 0) {
 //       std::cout << " edges" << std::endl;
 //       for ( int iElem = 0; iElem < nbElem; iElem++ )
-//         GmfGetLin(InpMsh, token, &id[iElem*tabRef[token]], &id[iElem*tabRef[token]+1], &ghs3dShapeID[iElem]);
+//         GmfGetLin(InpMsh, token, &id[iElem*tabRef[token]], &id[iElem*tabRef[token]+1], &hybridShapeID[iElem]);
 //     }
 //     else if (token == GmfTriangles && nbElem > 0) {
 //       std::cout << " triangles" << std::endl;
 //       for ( int iElem = 0; iElem < nbElem; iElem++ )
-//         GmfGetLin(InpMsh, token, &id[iElem*tabRef[token]], &id[iElem*tabRef[token]+1], &id[iElem*tabRef[token]+2], &ghs3dShapeID[iElem]);
+//         GmfGetLin(InpMsh, token, &id[iElem*tabRef[token]], &id[iElem*tabRef[token]+1], &id[iElem*tabRef[token]+2], &hybridShapeID[iElem]);
 //     }
 // //     else if (token == GmfQuadrilaterals && nbElem > 0) {
 // //       std::cout << " Quadrilaterals" << std::endl;
 // //       for ( int iElem = 0; iElem < nbElem; iElem++ )
-// //         GmfGetLin(InpMsh, token, &id[iElem*tabRef[token]], &id[iElem*tabRef[token]+1], &id[iElem*tabRef[token]+2], &id[iElem*tabRef[token]+3], &ghs3dShapeID[iElem]);
+// //         GmfGetLin(InpMsh, token, &id[iElem*tabRef[token]], &id[iElem*tabRef[token]+1], &id[iElem*tabRef[token]+2], &id[iElem*tabRef[token]+3], &hybridShapeID[iElem]);
 // //     }
 //     else if (token == GmfTetrahedra && nbElem > 0) {
 //       std::cout << " Tetrahedra" << std::endl;
@@ -793,13 +793,13 @@ static int findShapeID(SMESH_Mesh&          mesh,
 //                   &id[iElem*tabRef[token]+1], 
 //                   &id[iElem*tabRef[token]+2], 
 //                   &id[iElem*tabRef[token]+3], 
-//                   &ghs3dShapeID[iElem]);
+//                   &hybridShapeID[iElem]);
 //     }
 // //     else if (token == GmfHexahedra && nbElem > 0) {
 // //       std::cout << " Hexahedra" << std::endl;
 // //       for ( int iElem = 0; iElem < nbElem; iElem++ )
 // //         GmfGetLin(InpMsh, token, &id[iElem*tabRef[token]], &id[iElem*tabRef[token]+1], &id[iElem*tabRef[token]+2], &id[iElem*tabRef[token]+3],
-// //                   &id[iElem*tabRef[token]+4], &id[iElem*tabRef[token]+5], &id[iElem*tabRef[token]+6], &id[iElem*tabRef[token]+7], &ghs3dShapeID[iElem]);
+// //                   &id[iElem*tabRef[token]+4], &id[iElem*tabRef[token]+5], &id[iElem*tabRef[token]+6], &id[iElem*tabRef[token]+7], &hybridShapeID[iElem]);
 // //     }
 // 
 //     switch (token) {
@@ -868,21 +868,21 @@ static int findShapeID(SMESH_Mesh&          mesh,
 //           
 //           // IN WORK
 //           TopoDS_Shape aSolid;
-//           // We always run GHS3D with "to mesh holes"==TRUE but we must not create
+//           // We always run HYBRID with "to mesh holes"==TRUE but we must not create
 //           // tetras within holes depending on hypo option,
 //           // so we first check if aTet is inside a hole and then create it 
 //           if ( nbTriangle > 1 ) {
 //             tetraShapeID = HOLE_ID; // negative tetraShapeID means not to create tetras if !toMeshHoles
-//             int aGhs3dShapeID = ghs3dShapeID[iElem] - IdShapeRef;
-//             if ( tabID[ aGhs3dShapeID ] == 0 ) {
+//             int aHybridShapeID = hybridShapeID[iElem] - IdShapeRef;
+//             if ( tabID[ aHybridShapeID ] == 0 ) {
 //               TopAbs_State state;
 //               aSolid = findShape(node, aSolid, tabShape, tabBox, nbShape, &state);
 //               if ( toMeshHoles || state == TopAbs_IN )
 //                 tetraShapeID = theMeshDS->ShapeToIndex( aSolid );
-//               tabID[ aGhs3dShapeID ] = tetraShapeID;
+//               tabID[ aHybridShapeID ] = tetraShapeID;
 //             }
 //             else
-//               tetraShapeID = tabID[ aGhs3dShapeID ];
+//               tetraShapeID = tabID[ aHybridShapeID ];
 //           }
 //           else if ( nbShape > 1 ) {
 //             // Case where nbTriangle == 1 while nbShape == 2 encountered
@@ -945,8 +945,8 @@ static int findShapeID(SMESH_Mesh&          mesh,
 //       } // for
 //       
 //       if ( !toMeshHoles ) {
-//         map <int,const SMDS_MeshNode*>::iterator itOnNode = theGhs3dIdToNodeMap.find( nbVertices-(nbEnforcedVertices+nbEnforcedNodes) );
-//         for ( ; itOnNode != theGhs3dIdToNodeMap.end(); ++itOnNode) {
+//         map <int,const SMDS_MeshNode*>::iterator itOnNode = theHybridIdToNodeMap.find( nbVertices-(nbEnforcedVertices+nbEnforcedNodes) );
+//         for ( ; itOnNode != theHybridIdToNodeMap.end(); ++itOnNode) {
 //           if ( nodeAssigne[ itOnNode->first ] == HOLE_ID )
 //             theMeshDS->RemoveFreeNode( itOnNode->second, 0 );
 //         }
@@ -1132,14 +1132,14 @@ static void makeDomainGroups( std::vector< std::vector< const SMDS_MeshElement* 
 //=======================================================================
 
 static bool readGMFFile(const char*                     theFile,
-                        GHS3DPlugin_GHS3D*              theAlgo,
+                        HYBRIDPlugin_HYBRID*              theAlgo,
                         SMESH_MesherHelper*             theHelper,
-                        std::vector <const SMDS_MeshNode*> &    theNodeByGhs3dId,
-                        std::vector <const SMDS_MeshElement*> & theFaceByGhs3dId,
-                        map<const SMDS_MeshNode*,int> & theNodeToGhs3dIdMap,
-                        std::vector<std::string> &      aNodeGroupByGhs3dId,
-                        std::vector<std::string> &      anEdgeGroupByGhs3dId,
-                        std::vector<std::string> &      aFaceGroupByGhs3dId,
+                        std::vector <const SMDS_MeshNode*> &    theNodeByHybridId,
+                        std::vector <const SMDS_MeshElement*> & theFaceByHybridId,
+                        map<const SMDS_MeshNode*,int> & theNodeToHybridIdMap,
+                        std::vector<std::string> &      aNodeGroupByHybridId,
+                        std::vector<std::string> &      anEdgeGroupByHybridId,
+                        std::vector<std::string> &      aFaceGroupByHybridId,
                         std::set<std::string> &         groupsToRemove,
                         bool                            toMakeGroupsOfDomains=false,
                         bool                            toMeshHoles=true)
@@ -1148,7 +1148,7 @@ static bool readGMFFile(const char*                     theFile,
   SMESHDS_Mesh* theMeshDS = theHelper->GetMeshDS();
   const bool hasGeom = ( theHelper->GetMesh()->HasShapeToMesh() );
 
-  int nbInitialNodes = theNodeByGhs3dId.size();
+  int nbInitialNodes = theNodeByHybridId.size();
   int nbMeshNodes = theMeshDS->NbNodes();
   
   const bool isQuadMesh = 
@@ -1157,7 +1157,7 @@ static bool readGMFFile(const char*                     theFile,
     theHelper->GetMesh()->NbVolumes( ORDER_QUADRATIC );
     
 #ifdef _DEBUG_
-  std::cout << "theNodeByGhs3dId.size(): " << nbInitialNodes << std::endl;
+  std::cout << "theNodeByHybridId.size(): " << nbInitialNodes << std::endl;
   std::cout << "theHelper->GetMesh()->NbNodes(): " << nbMeshNodes << std::endl;
   std::cout << "isQuadMesh: " << isQuadMesh << std::endl;
 #endif
@@ -1215,9 +1215,9 @@ static bool readGMFFile(const char*                     theFile,
         GmfGetLin( InpMsh, GmfSubDomainFromGeom,
                    &faceNbNodes, &faceIndex, &orientation, &domainNb);
         solidIDByDomain[ domainNb ] = 1;
-        if ( 0 < faceIndex && faceIndex-1 < theFaceByGhs3dId.size() )
+        if ( 0 < faceIndex && faceIndex-1 < theFaceByHybridId.size() )
         {
-          const SMDS_MeshElement* face = theFaceByGhs3dId[ faceIndex-1 ];
+          const SMDS_MeshElement* face = theFaceByHybridId[ faceIndex-1 ];
           const SMDS_MeshNode* nn[3] = { face->GetNode(0),
                                          face->GetNode(1),
                                          face->GetNode(2) };
@@ -1286,7 +1286,7 @@ static bool readGMFFile(const char*                     theFile,
 //         while ( nodeIt->more() )
 //         {
 //           node = nodeIt->next();
-//           if (theNodeToGhs3dIdMap.find(node) != theNodeToGhs3dIdMap.end())
+//           if (theNodeToHybridIdMap.find(node) != theNodeToHybridIdMap.end())
 //             theMeshDS->RemoveNode(node);
 //         }
 //       }
@@ -1322,8 +1322,8 @@ static bool readGMFFile(const char*                     theFile,
           
           aGMFID = iElem -nbInitialNodes +1;
           GMFNode[ aGMFID ] = aGMFNode;
-          if (aGMFID-1 < aNodeGroupByGhs3dId.size() && !aNodeGroupByGhs3dId.at(aGMFID-1).empty())
-            addElemInMeshGroup(theHelper->GetMesh(), aGMFNode, aNodeGroupByGhs3dId.at(aGMFID-1), groupsToRemove);
+          if (aGMFID-1 < aNodeGroupByHybridId.size() && !aNodeGroupByHybridId.at(aGMFID-1).empty())
+            addElemInMeshGroup(theHelper->GetMesh(), aGMFNode, aNodeGroupByHybridId.at(aGMFID-1), groupsToRemove);
         }
       }
     }
@@ -1400,7 +1400,7 @@ static bool readGMFFile(const char*                     theFile,
           if (aGMFNodeID <= nbInitialNodes) // input nodes
           {
             aGMFNodeID--;
-            node[ iRef ] = theNodeByGhs3dId[aGMFNodeID];
+            node[ iRef ] = theNodeByHybridId[aGMFNodeID];
           }
           else
           {
@@ -1416,15 +1416,15 @@ static bool readGMFFile(const char*                     theFile,
         case GmfEdges:
           if (fullyCreatedElement) {
             aCreatedElem = theHelper->AddEdge( node[0], node[1], noID, force3d );
-            if (anEdgeGroupByGhs3dId.size() && !anEdgeGroupByGhs3dId[iElem].empty())
-              addElemInMeshGroup(theHelper->GetMesh(), aCreatedElem, anEdgeGroupByGhs3dId[iElem], groupsToRemove);
+            if (anEdgeGroupByHybridId.size() && !anEdgeGroupByHybridId[iElem].empty())
+              addElemInMeshGroup(theHelper->GetMesh(), aCreatedElem, anEdgeGroupByHybridId[iElem], groupsToRemove);
           }
           break;
         case GmfTriangles:
           if (fullyCreatedElement) {
             aCreatedElem = theHelper->AddFace( node[0], node[1], node[2], noID, force3d );
-            if (aFaceGroupByGhs3dId.size() && !aFaceGroupByGhs3dId[iElem].empty())
-              addElemInMeshGroup(theHelper->GetMesh(), aCreatedElem, aFaceGroupByGhs3dId[iElem], groupsToRemove);
+            if (aFaceGroupByHybridId.size() && !aFaceGroupByHybridId[iElem].empty())
+              addElemInMeshGroup(theHelper->GetMesh(), aCreatedElem, aFaceGroupByHybridId[iElem], groupsToRemove);
           }
           break;
         case GmfQuadrilaterals:
@@ -1563,33 +1563,33 @@ static bool writeGMFFile(const char*                                     theMesh
                          const char*                                     theSolFileName,
                          const SMESH_ProxyMesh&                          theProxyMesh,
                          SMESH_MesherHelper&                             theHelper,
-                         std::vector <const SMDS_MeshNode*> &            theNodeByGhs3dId,
-                         std::vector <const SMDS_MeshElement*> &         theFaceByGhs3dId,
-                         std::map<const SMDS_MeshNode*,int> &            aNodeToGhs3dIdMap,
-                         std::vector<std::string> &                      aNodeGroupByGhs3dId,
-                         std::vector<std::string> &                      anEdgeGroupByGhs3dId,
-                         std::vector<std::string> &                      aFaceGroupByGhs3dId,
-                         GHS3DPlugin_Hypothesis::TIDSortedNodeGroupMap & theEnforcedNodes,
-                         GHS3DPlugin_Hypothesis::TIDSortedElemGroupMap & theEnforcedEdges,
-                         GHS3DPlugin_Hypothesis::TIDSortedElemGroupMap & theEnforcedTriangles,
+                         std::vector <const SMDS_MeshNode*> &            theNodeByHybridId,
+                         std::vector <const SMDS_MeshElement*> &         theFaceByHybridId,
+                         std::map<const SMDS_MeshNode*,int> &            aNodeToHybridIdMap,
+                         std::vector<std::string> &                      aNodeGroupByHybridId,
+                         std::vector<std::string> &                      anEdgeGroupByHybridId,
+                         std::vector<std::string> &                      aFaceGroupByHybridId,
+                         HYBRIDPlugin_Hypothesis::TIDSortedNodeGroupMap & theEnforcedNodes,
+                         HYBRIDPlugin_Hypothesis::TIDSortedElemGroupMap & theEnforcedEdges,
+                         HYBRIDPlugin_Hypothesis::TIDSortedElemGroupMap & theEnforcedTriangles,
                          std::map<std::vector<double>, std::string> &    enfVerticesWithGroup,
-                         GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertexCoordsValues & theEnforcedVertices)
+                         HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertexCoordsValues & theEnforcedVertices)
 {
   MESSAGE("writeGMFFile w/o geometry");
   std::string tmpStr;
   int idx, idxRequired = 0, idxSol = 0;
   const int dummyint = 0;
-  GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertexCoordsValues::const_iterator vertexIt;
+  HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertexCoordsValues::const_iterator vertexIt;
   std::vector<double> enfVertexSizes;
   const SMDS_MeshElement* elem;
   TIDSortedElemSet anElemSet, theKeptEnforcedEdges, theKeptEnforcedTriangles;
   SMDS_ElemIteratorPtr nodeIt;
-  std::vector <const SMDS_MeshNode*> theEnforcedNodeByGhs3dId;
-  map<const SMDS_MeshNode*,int> anEnforcedNodeToGhs3dIdMap, anExistingEnforcedNodeToGhs3dIdMap;
+  std::vector <const SMDS_MeshNode*> theEnforcedNodeByHybridId;
+  map<const SMDS_MeshNode*,int> anEnforcedNodeToHybridIdMap, anExistingEnforcedNodeToHybridIdMap;
   std::vector< const SMDS_MeshElement* > foundElems;
   map<const SMDS_MeshNode*,TopAbs_State> aNodeToTopAbs_StateMap;
   int nbFoundElems;
-  GHS3DPlugin_Hypothesis::TIDSortedElemGroupMap::iterator elemIt;
+  HYBRIDPlugin_Hypothesis::TIDSortedElemGroupMap::iterator elemIt;
   TIDSortedElemSet::iterator elemSetIt;
   bool isOK;
   SMESH_Mesh* theMesh = theHelper.GetMesh();
@@ -1602,7 +1602,7 @@ static bool writeGMFFile(const char*                                     theMesh
   // count faces
   int nbFaces = theProxyMesh.NbFaces();
   int nbNodes;
-  theFaceByGhs3dId.reserve( nbFaces );
+  theFaceByHybridId.reserve( nbFaces );
   
   // groups management
   int usedEnforcedNodes = 0;
@@ -1627,10 +1627,10 @@ static bool writeGMFFile(const char*                                     theMesh
     nbNodes = elem->NbCornerNodes();
     while ( nodeIt->more() && nbNodes--)
     {
-      // find GHS3D ID
+      // find HYBRID ID
       const SMDS_MeshNode* node = castToNode( nodeIt->next() );
-      int newId = aNodeToGhs3dIdMap.size() + 1; // ghs3d ids count from 1
-      aNodeToGhs3dIdMap.insert( make_pair( node, newId ));
+      int newId = aNodeToHybridIdMap.size() + 1; // hybrid ids count from 1
+      aNodeToHybridIdMap.insert( make_pair( node, newId ));
     }
   }
   
@@ -1643,7 +1643,7 @@ static bool writeGMFFile(const char*                                     theMesh
     nodeIt = elem->nodesIterator();
     nbNodes = 2;
     while ( nodeIt->more() && nbNodes-- ) {
-      // find GHS3D ID
+      // find HYBRID ID
       const SMDS_MeshNode* node = castToNode( nodeIt->next() );
       // Test if point is inside shape to mesh
       gp_Pnt myPoint(node->X(),node->Y(),node->Z());
@@ -1659,7 +1659,7 @@ static bool writeGMFFile(const char*                                     theMesh
       nbNodes = 2;
       int newId = -1;
       while ( nodeIt->more() && nbNodes-- ) {
-        // find GHS3D ID
+        // find HYBRID ID
         const SMDS_MeshNode* node = castToNode( nodeIt->next() );
         gp_Pnt myPoint(node->X(),node->Y(),node->Z());
         nbFoundElems = pntCls->FindElementsByPoint(myPoint, SMDSAbs_Node, foundElems);
@@ -1669,19 +1669,19 @@ static bool writeGMFFile(const char*                                     theMesh
 #endif
         if (nbFoundElems ==0) {
           if ((*aNodeToTopAbs_StateMap.find(node)).second == TopAbs_IN) {
-            newId = aNodeToGhs3dIdMap.size() + anEnforcedNodeToGhs3dIdMap.size() + 1; // ghs3d ids count from 1
-            anEnforcedNodeToGhs3dIdMap.insert( make_pair( node, newId ));
+            newId = aNodeToHybridIdMap.size() + anEnforcedNodeToHybridIdMap.size() + 1; // hybrid ids count from 1
+            anEnforcedNodeToHybridIdMap.insert( make_pair( node, newId ));
           }
         }
         else if (nbFoundElems ==1) {
           const SMDS_MeshNode* existingNode = (SMDS_MeshNode*) foundElems.at(0);
-          newId = (*aNodeToGhs3dIdMap.find(existingNode)).second;
-          anExistingEnforcedNodeToGhs3dIdMap.insert( make_pair( node, newId ));
+          newId = (*aNodeToHybridIdMap.find(existingNode)).second;
+          anExistingEnforcedNodeToHybridIdMap.insert( make_pair( node, newId ));
         }
         else
           isOK = false;
 #ifdef _DEBUG_
-        std::cout << "GHS3D node ID: "<<newId<<std::endl;
+        std::cout << "HYBRID node ID: "<<newId<<std::endl;
 #endif
       }
       if (isOK)
@@ -1698,7 +1698,7 @@ static bool writeGMFFile(const char*                                     theMesh
     nodeIt = elem->nodesIterator();
     nbNodes = 3;
     while ( nodeIt->more() && nbNodes--) {
-      // find GHS3D ID
+      // find HYBRID ID
       const SMDS_MeshNode* node = castToNode( nodeIt->next() );
       // Test if point is inside shape to mesh
       gp_Pnt myPoint(node->X(),node->Y(),node->Z());
@@ -1714,7 +1714,7 @@ static bool writeGMFFile(const char*                                     theMesh
       nbNodes = 3;
       int newId = -1;
       while ( nodeIt->more() && nbNodes--) {
-        // find GHS3D ID
+        // find HYBRID ID
         const SMDS_MeshNode* node = castToNode( nodeIt->next() );
         gp_Pnt myPoint(node->X(),node->Y(),node->Z());
         nbFoundElems = pntCls->FindElementsByPoint(myPoint, SMDSAbs_Node, foundElems);
@@ -1723,19 +1723,19 @@ static bool writeGMFFile(const char*                                     theMesh
 #endif
         if (nbFoundElems ==0) {
           if ((*aNodeToTopAbs_StateMap.find(node)).second == TopAbs_IN) {
-            newId = aNodeToGhs3dIdMap.size() + anEnforcedNodeToGhs3dIdMap.size() + 1; // ghs3d ids count from 1
-            anEnforcedNodeToGhs3dIdMap.insert( make_pair( node, newId ));
+            newId = aNodeToHybridIdMap.size() + anEnforcedNodeToHybridIdMap.size() + 1; // hybrid ids count from 1
+            anEnforcedNodeToHybridIdMap.insert( make_pair( node, newId ));
           }
         }
         else if (nbFoundElems ==1) {
           const SMDS_MeshNode* existingNode = (SMDS_MeshNode*) foundElems.at(0);
-          newId = (*aNodeToGhs3dIdMap.find(existingNode)).second;
-          anExistingEnforcedNodeToGhs3dIdMap.insert( make_pair( node, newId ));
+          newId = (*aNodeToHybridIdMap.find(existingNode)).second;
+          anExistingEnforcedNodeToHybridIdMap.insert( make_pair( node, newId ));
         }
         else
           isOK = false;
 #ifdef _DEBUG_
-        std::cout << "GHS3D node ID: "<<newId<<std::endl;
+        std::cout << "HYBRID node ID: "<<newId<<std::endl;
 #endif
       }
       if (isOK)
@@ -1743,28 +1743,28 @@ static bool writeGMFFile(const char*                                     theMesh
     }
   }
   
-  // put nodes to theNodeByGhs3dId vector
+  // put nodes to theNodeByHybridId vector
 #ifdef _DEBUG_
-  std::cout << "aNodeToGhs3dIdMap.size(): "<<aNodeToGhs3dIdMap.size()<<std::endl;
+  std::cout << "aNodeToHybridIdMap.size(): "<<aNodeToHybridIdMap.size()<<std::endl;
 #endif
-  theNodeByGhs3dId.resize( aNodeToGhs3dIdMap.size() );
-  map<const SMDS_MeshNode*,int>::const_iterator n2id = aNodeToGhs3dIdMap.begin();
-  for ( ; n2id != aNodeToGhs3dIdMap.end(); ++ n2id)
+  theNodeByHybridId.resize( aNodeToHybridIdMap.size() );
+  map<const SMDS_MeshNode*,int>::const_iterator n2id = aNodeToHybridIdMap.begin();
+  for ( ; n2id != aNodeToHybridIdMap.end(); ++ n2id)
   {
 //     std::cout << "n2id->first: "<<n2id->first<<std::endl;
-    theNodeByGhs3dId[ n2id->second - 1 ] = n2id->first; // ghs3d ids count from 1
+    theNodeByHybridId[ n2id->second - 1 ] = n2id->first; // hybrid ids count from 1
   }
 
-  // put nodes to anEnforcedNodeToGhs3dIdMap vector
+  // put nodes to anEnforcedNodeToHybridIdMap vector
 #ifdef _DEBUG_
-  std::cout << "anEnforcedNodeToGhs3dIdMap.size(): "<<anEnforcedNodeToGhs3dIdMap.size()<<std::endl;
+  std::cout << "anEnforcedNodeToHybridIdMap.size(): "<<anEnforcedNodeToHybridIdMap.size()<<std::endl;
 #endif
-  theEnforcedNodeByGhs3dId.resize( anEnforcedNodeToGhs3dIdMap.size());
-  n2id = anEnforcedNodeToGhs3dIdMap.begin();
-  for ( ; n2id != anEnforcedNodeToGhs3dIdMap.end(); ++ n2id)
+  theEnforcedNodeByHybridId.resize( anEnforcedNodeToHybridIdMap.size());
+  n2id = anEnforcedNodeToHybridIdMap.begin();
+  for ( ; n2id != anEnforcedNodeToHybridIdMap.end(); ++ n2id)
   {
-    if (n2id->second > aNodeToGhs3dIdMap.size()) {
-      theEnforcedNodeByGhs3dId[ n2id->second - aNodeToGhs3dIdMap.size() - 1 ] = n2id->first; // ghs3d ids count from 1
+    if (n2id->second > aNodeToHybridIdMap.size()) {
+      theEnforcedNodeByHybridId[ n2id->second - aNodeToHybridIdMap.size() - 1 ] = n2id->first; // hybrid ids count from 1
     }
   }
   
@@ -1772,14 +1772,14 @@ static bool writeGMFFile(const char*                                     theMesh
   /* ========================== NODES ========================== */
   vector<const SMDS_MeshNode*> theOrderedNodes, theRequiredNodes;
   std::set< std::vector<double> > nodesCoords;
-  vector<const SMDS_MeshNode*>::const_iterator ghs3dNodeIt = theNodeByGhs3dId.begin();
-  vector<const SMDS_MeshNode*>::const_iterator after  = theNodeByGhs3dId.end();
+  vector<const SMDS_MeshNode*>::const_iterator hybridNodeIt = theNodeByHybridId.begin();
+  vector<const SMDS_MeshNode*>::const_iterator after  = theNodeByHybridId.end();
   
-  (theNodeByGhs3dId.size() <= 1) ? tmpStr = " node" : " nodes";
-  std::cout << theNodeByGhs3dId.size() << tmpStr << " from mesh ..." << std::endl;
-  for ( ; ghs3dNodeIt != after; ++ghs3dNodeIt )
+  (theNodeByHybridId.size() <= 1) ? tmpStr = " node" : " nodes";
+  std::cout << theNodeByHybridId.size() << tmpStr << " from mesh ..." << std::endl;
+  for ( ; hybridNodeIt != after; ++hybridNodeIt )
   {
-    const SMDS_MeshNode* node = *ghs3dNodeIt;
+    const SMDS_MeshNode* node = *hybridNodeIt;
     std::vector<double> coords;
     coords.push_back(node->X());
     coords.push_back(node->Y());
@@ -1789,13 +1789,13 @@ static bool writeGMFFile(const char*                                     theMesh
   }
   
   // Iterate over the enforced nodes given by enforced elements
-  ghs3dNodeIt = theEnforcedNodeByGhs3dId.begin();
-  after  = theEnforcedNodeByGhs3dId.end();
-  (theEnforcedNodeByGhs3dId.size() <= 1) ? tmpStr = " node" : " nodes";
-  std::cout << theEnforcedNodeByGhs3dId.size() << tmpStr << " from enforced elements ..." << std::endl;
-  for ( ; ghs3dNodeIt != after; ++ghs3dNodeIt )
+  hybridNodeIt = theEnforcedNodeByHybridId.begin();
+  after  = theEnforcedNodeByHybridId.end();
+  (theEnforcedNodeByHybridId.size() <= 1) ? tmpStr = " node" : " nodes";
+  std::cout << theEnforcedNodeByHybridId.size() << tmpStr << " from enforced elements ..." << std::endl;
+  for ( ; hybridNodeIt != after; ++hybridNodeIt )
   {
-    const SMDS_MeshNode* node = *ghs3dNodeIt;
+    const SMDS_MeshNode* node = *hybridNodeIt;
     std::vector<double> coords;
     coords.push_back(node->X());
     coords.push_back(node->Y());
@@ -1847,7 +1847,7 @@ static bool writeGMFFile(const char*                                     theMesh
   
   
   // Iterate over the enforced nodes
-  GHS3DPlugin_Hypothesis::TIDSortedNodeGroupMap::const_iterator enfNodeIt;
+  HYBRIDPlugin_Hypothesis::TIDSortedNodeGroupMap::const_iterator enfNodeIt;
   (theEnforcedNodes.size() <= 1) ? tmpStr = " node" : " nodes";
   std::cout << theEnforcedNodes.size() << tmpStr << " from enforced nodes ..." << std::endl;
   for(enfNodeIt = theEnforcedNodes.begin() ; enfNodeIt != theEnforcedNodes.end() ; ++enfNodeIt)
@@ -1954,15 +1954,15 @@ static bool writeGMFFile(const char*                                     theMesh
   std::cout << "Begin writting required nodes in GmfVertices" << std::endl;
   std::cout << "Nb vertices: " << theOrderedNodes.size() << std::endl;
   GmfSetKwd(idx, GmfVertices, theOrderedNodes.size()/*+solSize*/);
-  for (ghs3dNodeIt = theOrderedNodes.begin();ghs3dNodeIt != theOrderedNodes.end();++ghs3dNodeIt) {
-    GmfSetLin(idx, GmfVertices, (*ghs3dNodeIt)->X(), (*ghs3dNodeIt)->Y(), (*ghs3dNodeIt)->Z(), dummyint);
+  for (hybridNodeIt = theOrderedNodes.begin();hybridNodeIt != theOrderedNodes.end();++hybridNodeIt) {
+    GmfSetLin(idx, GmfVertices, (*hybridNodeIt)->X(), (*hybridNodeIt)->Y(), (*hybridNodeIt)->Z(), dummyint);
   }
 
   std::cout << "End writting required nodes in GmfVertices" << std::endl;
 
   if (requiredNodes + solSize) {
     std::cout << "Begin writting in req and sol file" << std::endl;
-    aNodeGroupByGhs3dId.resize( requiredNodes + solSize );
+    aNodeGroupByHybridId.resize( requiredNodes + solSize );
     idxRequired = GmfOpenMesh(theRequiredFileName, GmfWrite, GMFVERSION, GMFDIMENSION);
     if (!idxRequired) {
       GmfCloseMesh(idx);
@@ -1981,12 +1981,12 @@ static bool writeGMFFile(const char*                                     theMesh
     GmfSetKwd(idxSol, GmfSolAtVertices, requiredNodes + solSize, 1, TypTab);
 //     int usedEnforcedNodes = 0;
 //     std::string gn = "";
-    for (ghs3dNodeIt = theRequiredNodes.begin();ghs3dNodeIt != theRequiredNodes.end();++ghs3dNodeIt) {
-      GmfSetLin(idxRequired, GmfVertices, (*ghs3dNodeIt)->X(), (*ghs3dNodeIt)->Y(), (*ghs3dNodeIt)->Z(), dummyint);
+    for (hybridNodeIt = theRequiredNodes.begin();hybridNodeIt != theRequiredNodes.end();++hybridNodeIt) {
+      GmfSetLin(idxRequired, GmfVertices, (*hybridNodeIt)->X(), (*hybridNodeIt)->Y(), (*hybridNodeIt)->Z(), dummyint);
       GmfSetLin(idxSol, GmfSolAtVertices, ValTab);
-      if (theEnforcedNodes.find((*ghs3dNodeIt)) != theEnforcedNodes.end())
-        gn = theEnforcedNodes.find((*ghs3dNodeIt))->second;
-      aNodeGroupByGhs3dId[usedEnforcedNodes] = gn;
+      if (theEnforcedNodes.find((*hybridNodeIt)) != theEnforcedNodes.end())
+        gn = theEnforcedNodes.find((*hybridNodeIt))->second;
+      aNodeGroupByHybridId[usedEnforcedNodes] = gn;
       usedEnforcedNodes++;
     }
 
@@ -1998,9 +1998,9 @@ static bool writeGMFFile(const char*                                     theMesh
       double solTab[] = {enfVertexSizes.at(i)};
       GmfSetLin(idxRequired, GmfVertices, ReqVerTab[i][0], ReqVerTab[i][1], ReqVerTab[i][2], dummyint);
       GmfSetLin(idxSol, GmfSolAtVertices, solTab);
-      aNodeGroupByGhs3dId[usedEnforcedNodes] = enfVerticesWithGroup.find(ReqVerTab[i])->second;
+      aNodeGroupByHybridId[usedEnforcedNodes] = enfVerticesWithGroup.find(ReqVerTab[i])->second;
 #ifdef _DEBUG_
-      std::cout << "aNodeGroupByGhs3dId["<<usedEnforcedNodes<<"] = \""<<aNodeGroupByGhs3dId[usedEnforcedNodes]<<"\""<<std::endl;
+      std::cout << "aNodeGroupByHybridId["<<usedEnforcedNodes<<"] = \""<<aNodeGroupByHybridId[usedEnforcedNodes]<<"\""<<std::endl;
 #endif
       usedEnforcedNodes++;
     }
@@ -2012,7 +2012,7 @@ static bool writeGMFFile(const char*                                     theMesh
   // GmfEdges
   int usedEnforcedEdges = 0;
   if (theKeptEnforcedEdges.size()) {
-    anEdgeGroupByGhs3dId.resize( theKeptEnforcedEdges.size() );
+    anEdgeGroupByHybridId.resize( theKeptEnforcedEdges.size() );
 //    idxRequired = GmfOpenMesh(theRequiredFileName, GmfWrite, GMFVERSION, GMFDIMENSION);
 //    if (!idxRequired)
 //      return false;
@@ -2023,19 +2023,19 @@ static bool writeGMFFile(const char*                                     theMesh
       nodeIt = elem->nodesIterator();
       int index=0;
       while ( nodeIt->more() ) {
-        // find GHS3D ID
+        // find HYBRID ID
         const SMDS_MeshNode* node = castToNode( nodeIt->next() );
-        map< const SMDS_MeshNode*,int >::iterator it = anEnforcedNodeToGhs3dIdMap.find(node);
-        if (it == anEnforcedNodeToGhs3dIdMap.end()) {
-          it = anExistingEnforcedNodeToGhs3dIdMap.find(node);
-          if (it == anEnforcedNodeToGhs3dIdMap.end())
+        map< const SMDS_MeshNode*,int >::iterator it = anEnforcedNodeToHybridIdMap.find(node);
+        if (it == anEnforcedNodeToHybridIdMap.end()) {
+          it = anExistingEnforcedNodeToHybridIdMap.find(node);
+          if (it == anEnforcedNodeToHybridIdMap.end())
             throw "Node not found";
         }
         nedge[index] = it->second;
         index++;
       }
       GmfSetLin(idx, GmfEdges, nedge[0], nedge[1], dummyint);
-      anEdgeGroupByGhs3dId[usedEnforcedEdges] = theEnforcedEdges.find(elem)->second;
+      anEdgeGroupByHybridId[usedEnforcedEdges] = theEnforcedEdges.find(elem)->second;
 //      GmfSetLin(idxRequired, GmfEdges, nedge[0], nedge[1], dummyint);
       usedEnforcedEdges++;
     }
@@ -2053,47 +2053,47 @@ static bool writeGMFFile(const char*                                     theMesh
   // GmfTriangles
   int usedEnforcedTriangles = 0;
   if (anElemSet.size()+theKeptEnforcedTriangles.size()) {
-    aFaceGroupByGhs3dId.resize( anElemSet.size()+theKeptEnforcedTriangles.size() );
+    aFaceGroupByHybridId.resize( anElemSet.size()+theKeptEnforcedTriangles.size() );
     GmfSetKwd(idx, GmfTriangles, anElemSet.size()+theKeptEnforcedTriangles.size());
     int k=0;
     for(elemSetIt = anElemSet.begin() ; elemSetIt != anElemSet.end() ; ++elemSetIt,++k) {
       elem = (*elemSetIt);
-      theFaceByGhs3dId.push_back( elem );
+      theFaceByHybridId.push_back( elem );
       nodeIt = elem->nodesIterator();
       int index=0;
       for ( int j = 0; j < 3; ++j ) {
-        // find GHS3D ID
+        // find HYBRID ID
         const SMDS_MeshNode* node = castToNode( nodeIt->next() );
-        map< const SMDS_MeshNode*,int >::iterator it = aNodeToGhs3dIdMap.find(node);
-        if (it == aNodeToGhs3dIdMap.end())
+        map< const SMDS_MeshNode*,int >::iterator it = aNodeToHybridIdMap.find(node);
+        if (it == aNodeToHybridIdMap.end())
           throw "Node not found";
         ntri[index] = it->second;
         index++;
       }
       GmfSetLin(idx, GmfTriangles, ntri[0], ntri[1], ntri[2], dummyint);
-      aFaceGroupByGhs3dId[k] = "";
+      aFaceGroupByHybridId[k] = "";
     }
     if ( !theHelper.GetMesh()->HasShapeToMesh() )
-      SMESHUtils::FreeVector( theFaceByGhs3dId );
+      SMESHUtils::FreeVector( theFaceByHybridId );
     if (theKeptEnforcedTriangles.size()) {
       for(elemSetIt = theKeptEnforcedTriangles.begin() ; elemSetIt != theKeptEnforcedTriangles.end() ; ++elemSetIt,++k) {
         elem = (*elemSetIt);
         nodeIt = elem->nodesIterator();
         int index=0;
         for ( int j = 0; j < 3; ++j ) {
-          // find GHS3D ID
+          // find HYBRID ID
           const SMDS_MeshNode* node = castToNode( nodeIt->next() );
-          map< const SMDS_MeshNode*,int >::iterator it = anEnforcedNodeToGhs3dIdMap.find(node);
-          if (it == anEnforcedNodeToGhs3dIdMap.end()) {
-            it = anExistingEnforcedNodeToGhs3dIdMap.find(node);
-            if (it == anEnforcedNodeToGhs3dIdMap.end())
+          map< const SMDS_MeshNode*,int >::iterator it = anEnforcedNodeToHybridIdMap.find(node);
+          if (it == anEnforcedNodeToHybridIdMap.end()) {
+            it = anExistingEnforcedNodeToHybridIdMap.find(node);
+            if (it == anEnforcedNodeToHybridIdMap.end())
               throw "Node not found";
           }
           ntri[index] = it->second;
           index++;
         }
         GmfSetLin(idx, GmfTriangles, ntri[0], ntri[1], ntri[2], dummyint);
-        aFaceGroupByGhs3dId[k] = theEnforcedTriangles.find(elem)->second;
+        aFaceGroupByHybridId[k] = theEnforcedTriangles.find(elem)->second;
         usedEnforcedTriangles++;
       }
     }
@@ -2122,19 +2122,19 @@ static bool writeGMFFile(const char*                                     theMesh
 //                         SMESH_MesherHelper&                             theHelper,
 //                         const SMESH_ProxyMesh&                          theProxyMesh,
 //                         std::map <int,int> &                            theNodeId2NodeIndexMap,
-//                         std::map <int,int> &                            theSmdsToGhs3dIdMap,
-//                         std::map <int,const SMDS_MeshNode*> &           theGhs3dIdToNodeMap,
+//                         std::map <int,int> &                            theSmdsToHybridIdMap,
+//                         std::map <int,const SMDS_MeshNode*> &           theHybridIdToNodeMap,
 //                         TIDSortedNodeSet &                              theEnforcedNodes,
 //                         TIDSortedElemSet &                              theEnforcedEdges,
 //                         TIDSortedElemSet &                              theEnforcedTriangles,
 // //                         TIDSortedElemSet &                              theEnforcedQuadrangles,
-//                         GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertexCoordsValues & theEnforcedVertices)
+//                         HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertexCoordsValues & theEnforcedVertices)
 // {
 //   MESSAGE("writeGMFFile with geometry");
 //   int idx, idxRequired, idxSol;
-//   int nbv, nbev, nben, aGhs3dID = 0;
+//   int nbv, nbev, nben, aHybridID = 0;
 //   const int dummyint = 0;
-//   GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertexCoordsValues::const_iterator vertexIt;
+//   HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertexCoordsValues::const_iterator vertexIt;
 //   std::vector<double> enfVertexSizes;
 //   TIDSortedNodeSet::const_iterator enfNodeIt;
 //   const SMDS_MeshNode* node;
@@ -2154,7 +2154,7 @@ static bool writeGMFFile(const char*                                     theMesh
 //   nbev = theEnforcedVertices.size();
 //   nben = theEnforcedNodes.size();
 //   
-//   // Issue 020674: EDF 870 SMESH: Mesh generated by Netgen not usable by GHS3D
+//   // Issue 020674: EDF 870 SMESH: Mesh generated by Netgen not usable by HYBRID
 //   // The problem is in nodes on degenerated edges, we need to skip nodes which are free
 //   // and replace not-free nodes on edges by the node on vertex
 //   TNodeNodeMap n2nDegen; // map a node on degenerated edge to a node on vertex
@@ -2207,15 +2207,15 @@ static bool writeGMFFile(const char*                                     theMesh
 //     coords.push_back(node->Y());
 //     coords.push_back(node->Z());
 //     if (VerMap.find(coords) != VerMap.end()) {
-//       aGhs3dID = theSmdsToGhs3dIdMap[node->GetID()];
-//       theGhs3dIdToNodeMap[theSmdsToGhs3dIdMap[node->GetID()]] = node;
+//       aHybridID = theSmdsToHybridIdMap[node->GetID()];
+//       theHybridIdToNodeMap[theSmdsToHybridIdMap[node->GetID()]] = node;
 //       continue;
 //     }
 //     VerTab.push_back(coords);
 //     VerMap.insert(coords);
-//     aGhs3dID++;
-//     theSmdsToGhs3dIdMap.insert( make_pair( node->GetID(), aGhs3dID ));
-//     theGhs3dIdToNodeMap.insert( make_pair( aGhs3dID, node ));
+//     aHybridID++;
+//     theSmdsToHybridIdMap.insert( make_pair( node->GetID(), aHybridID ));
+//     theHybridIdToNodeMap.insert( make_pair( aHybridID, node ));
 //   }
 //   
 //   
@@ -2243,8 +2243,8 @@ static bool writeGMFFile(const char*                                     theMesh
 //         continue;
 //       VerTab.push_back(coords);
 //       VerMap.insert(coords);
-//       aGhs3dID++;
-//       theNodeId2NodeIndexMap.insert( make_pair( (*enfNodeIt)->GetID(), aGhs3dID ));
+//       aHybridID++;
+//       theNodeId2NodeIndexMap.insert( make_pair( (*enfNodeIt)->GetID(), aHybridID ));
 //     }
 //   }
 //     
@@ -2333,13 +2333,13 @@ static bool writeGMFFile(const char*                                     theMesh
 //         itOnSubFace = aFace->nodesIterator();
 //         att.clear();
 //         for ( int j = 0; j < 3; ++j ) {
-//           // find GHS3D ID
+//           // find HYBRID ID
 //           node = castToNode( itOnSubFace->next() );
 //           if (( n2nDegenIt = n2nDegen.find( node )) != n2nDegen.end() )
 //             node = n2nDegenIt->second;
 //           aSmdsID = node->GetID();
-//           itOnMap = theSmdsToGhs3dIdMap.find( aSmdsID );
-//           ASSERT( itOnMap != theSmdsToGhs3dIdMap.end() );
+//           itOnMap = theSmdsToHybridIdMap.find( aSmdsID );
+//           ASSERT( itOnMap != theSmdsToHybridIdMap.end() );
 //           att.push_back((*itOnMap).second);
 //         }
 //         tt.push_back(att);
@@ -2384,9 +2384,9 @@ static bool writeGMFFile(const char*                                     theMesh
 //         }
 //         VerTab.push_back(coords);
 //         VerMap.insert(coords);
-//         aGhs3dID++;
-//         theNodeId2NodeIndexMap.insert( make_pair( node->GetID(), aGhs3dID ));
-//         att.push_back(aGhs3dID);
+//         aHybridID++;
+//         theNodeId2NodeIndexMap.insert( make_pair( node->GetID(), aHybridID ));
+//         att.push_back(aHybridID);
 //       }
 //       if (isOK)
 //         tt.push_back(att);
@@ -2432,9 +2432,9 @@ static bool writeGMFFile(const char*                                     theMesh
 //         VerTab.push_back(coords);
 //         VerMap.insert(coords);
 //         
-//         aGhs3dID++;
-//         theNodeId2NodeIndexMap.insert( make_pair( node->GetID(), aGhs3dID ));
-//         aet.push_back(aGhs3dID);
+//         aHybridID++;
+//         theNodeId2NodeIndexMap.insert( make_pair( node->GetID(), aHybridID ));
+//         aet.push_back(aHybridID);
 //       }
 //       if (isOK)
 //         et.push_back(aet);
@@ -2443,10 +2443,10 @@ static bool writeGMFFile(const char*                                     theMesh
 // 
 // 
 //   /* Write vertices number */
-//   MESSAGE("Number of vertices: "<<aGhs3dID);
+//   MESSAGE("Number of vertices: "<<aHybridID);
 //   MESSAGE("Size of vector: "<<VerTab.size());
-//   GmfSetKwd(idx, GmfVertices, aGhs3dID/*+solSize*/);
-//   for (int i=0;i<aGhs3dID;i++)
+//   GmfSetKwd(idx, GmfVertices, aHybridID/*+solSize*/);
+//   for (int i=0;i<aHybridID;i++)
 //     GmfSetLin(idx, GmfVertices, VerTab[i][0], VerTab[i][1], VerTab[i][2], dummyint);
 // //   for (int i=0;i<solSize;i++) {
 // //     std::cout << ReqVerTab[i][0] <<" "<< ReqVerTab[i][1] << " "<< ReqVerTab[i][2] << std::endl;
@@ -2509,10 +2509,10 @@ static bool writeGMFFile(const char*                                     theMesh
 // //         itOnSubFace = aFace->nodesIterator();
 // //         aqt.clear();
 // //         while ( itOnSubFace->more() ) {
-// //           // find GHS3D ID
+// //           // find HYBRID ID
 // //           aSmdsID = itOnSubFace->next()->GetID();
-// //           itOnMap = theSmdsToGhs3dIdMap.find( aSmdsID );
-// //           ASSERT( itOnMap != theSmdsToGhs3dIdMap.end() );
+// //           itOnMap = theSmdsToHybridIdMap.find( aSmdsID );
+// //           ASSERT( itOnMap != theSmdsToHybridIdMap.end() );
 // //           aqt.push_back((*itOnMap).second);
 // //         }
 // //         qt.push_back(aqt);
@@ -2564,10 +2564,10 @@ static bool writeGMFFile(const char*                                     theMesh
 static bool writeFaces (ofstream &              theFile,
                         const SMESH_ProxyMesh&  theMesh,
                         const TopoDS_Shape&     theShape,
-                        const map <int,int> &   theSmdsToGhs3dIdMap,
-                        const map <int,int> &   theEnforcedNodeIdToGhs3dIdMap,
-                        GHS3DPlugin_Hypothesis::TIDSortedElemGroupMap & theEnforcedEdges,
-                        GHS3DPlugin_Hypothesis::TIDSortedElemGroupMap & theEnforcedTriangles)
+                        const map <int,int> &   theSmdsToHybridIdMap,
+                        const map <int,int> &   theEnforcedNodeIdToHybridIdMap,
+                        HYBRIDPlugin_Hypothesis::TIDSortedElemGroupMap & theEnforcedEdges,
+                        HYBRIDPlugin_Hypothesis::TIDSortedElemGroupMap & theEnforcedTriangles)
 {
   // record structure:
   //
@@ -2639,14 +2639,14 @@ static bool writeFaces (ofstream &              theFile,
 
       itOnSubFace = aFace->nodesIterator();
       for ( int j = 0; j < 3; ++j ) {
-        // find GHS3D ID
+        // find HYBRID ID
         aSmdsID = itOnSubFace->next()->GetID();
-        itOnMap = theSmdsToGhs3dIdMap.find( aSmdsID );
-        // if ( itOnMap == theSmdsToGhs3dIdMap.end() ) {
+        itOnMap = theSmdsToHybridIdMap.find( aSmdsID );
+        // if ( itOnMap == theSmdsToHybridIdMap.end() ) {
         //   cout << "not found node: " << aSmdsID << endl;
         //   return false;
         // }
-        ASSERT( itOnMap != theSmdsToGhs3dIdMap.end() );
+        ASSERT( itOnMap != theSmdsToHybridIdMap.end() );
 
         localStream << (*itOnMap).second << space ;
       }
@@ -2681,8 +2681,8 @@ static bool writeFaces (ofstream &              theFile,
 //     aStream << "2" << space ;
 //     for ( int j = 0; j < 2; ++j ) {
 //       aSmdsID = itOnSubFace->next()->GetID();
-//       itOnMap = theEnforcedNodeIdToGhs3dIdMap.find(aSmdsID);
-//       if (itOnMap != theEnforcedNodeIdToGhs3dIdMap.end())
+//       itOnMap = theEnforcedNodeIdToHybridIdMap.find(aSmdsID);
+//       if (itOnMap != theEnforcedNodeIdToHybridIdMap.end())
 //         aStream << (*itOnMap).second << space;
 //       else {
 //         isOK = false;
@@ -2722,8 +2722,8 @@ static bool writeFaces (ofstream &              theFile,
 //     aStream << nbNodes << space ;
 //     for ( int j = 0; j < 3; ++j ) {
 //       aSmdsID = itOnSubFace->next()->GetID();
-//       itOnMap = theEnforcedNodeIdToGhs3dIdMap.find(aSmdsID);
-//       if (itOnMap != theEnforcedNodeIdToGhs3dIdMap.end())
+//       itOnMap = theEnforcedNodeIdToHybridIdMap.find(aSmdsID);
+//       if (itOnMap != theEnforcedNodeIdToHybridIdMap.end())
 //         aStream << (*itOnMap).second << space;
 //       else {
 //         isOK = false;
@@ -2762,14 +2762,14 @@ static bool writeFaces (ofstream &              theFile,
 
 static bool writePoints (ofstream &                       theFile,
                          SMESH_MesherHelper&              theHelper,
-                         map <int,int> &                  theSmdsToGhs3dIdMap,
-                         map <int,int> &                  theEnforcedNodeIdToGhs3dIdMap,
-                         map <int,const SMDS_MeshNode*> & theGhs3dIdToNodeMap,
-                         GHS3DPlugin_Hypothesis::TID2SizeMap & theNodeIDToSizeMap,
-                         GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertexCoordsValues & theEnforcedVertices,
-                         GHS3DPlugin_Hypothesis::TIDSortedNodeGroupMap & theEnforcedNodes,
-                         GHS3DPlugin_Hypothesis::TIDSortedElemGroupMap & theEnforcedEdges,
-                         GHS3DPlugin_Hypothesis::TIDSortedElemGroupMap & theEnforcedTriangles)
+                         map <int,int> &                  theSmdsToHybridIdMap,
+                         map <int,int> &                  theEnforcedNodeIdToHybridIdMap,
+                         map <int,const SMDS_MeshNode*> & theHybridIdToNodeMap,
+                         HYBRIDPlugin_Hypothesis::TID2SizeMap & theNodeIDToSizeMap,
+                         HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertexCoordsValues & theEnforcedVertices,
+                         HYBRIDPlugin_Hypothesis::TIDSortedNodeGroupMap & theEnforcedNodes,
+                         HYBRIDPlugin_Hypothesis::TIDSortedElemGroupMap & theEnforcedEdges,
+                         HYBRIDPlugin_Hypothesis::TIDSortedElemGroupMap & theEnforcedTriangles)
 {
   // record structure:
   //
@@ -2787,11 +2787,11 @@ static bool writePoints (ofstream &                       theFile,
   
   const TopoDS_Shape shapeToMesh = theMeshDS->ShapeToMesh();
   
-  int aGhs3dID = 1;
+  int aHybridID = 1;
   SMDS_NodeIteratorPtr nodeIt = theMeshDS->nodesIterator();
   const SMDS_MeshNode* node;
 
-  // Issue 020674: EDF 870 SMESH: Mesh generated by Netgen not usable by GHS3D
+  // Issue 020674: EDF 870 SMESH: Mesh generated by Netgen not usable by HYBRID
   // The problem is in nodes on degenerated edges, we need to skip nodes which are free
   // and replace not-free nodes on degenerated edges by the node on vertex
   TNodeNodeMap n2nDegen; // map a node on degenerated edge to a node on vertex
@@ -2867,9 +2867,9 @@ static bool writePoints (ofstream &                       theFile,
     if ( n2nDegen.count( node ) ) // Issue 0020674
       continue;
 
-    theSmdsToGhs3dIdMap.insert( make_pair( node->GetID(), aGhs3dID ));
-    theGhs3dIdToNodeMap.insert( make_pair( aGhs3dID, node ));
-    aGhs3dID++;
+    theSmdsToHybridIdMap.insert( make_pair( node->GetID(), aHybridID ));
+    theHybridIdToNodeMap.insert( make_pair( aHybridID, node ));
+    aHybridID++;
 
     // X Y Z DUMMY_INT
     theFile
@@ -2885,7 +2885,7 @@ static bool writePoints (ofstream &                       theFile,
   // Iterate over the enforced nodes
   std::map<int,double> enfVertexIndexSizeMap;
   if (nbEnforcedNodes) {
-    GHS3DPlugin_Hypothesis::TIDSortedNodeGroupMap::const_iterator nodeIt = theEnforcedNodes.begin();
+    HYBRIDPlugin_Hypothesis::TIDSortedNodeGroupMap::const_iterator nodeIt = theEnforcedNodes.begin();
     for( ; nodeIt != theEnforcedNodes.end() ; ++nodeIt) {
       double x = nodeIt->first->X();
       double y = nodeIt->first->Y();
@@ -2905,7 +2905,7 @@ static bool writePoints (ofstream &                       theFile,
         continue;
         
 //      double size = theNodeIDToSizeMap.find(nodeIt->first->GetID())->second;
-  //       theGhs3dIdToNodeMap.insert( make_pair( nbNodes + i, (*nodeIt) ));
+  //       theHybridIdToNodeMap.insert( make_pair( nbNodes + i, (*nodeIt) ));
   //       MESSAGE("Adding enforced node (" << x << "," << y <<"," << z << ")");
       // X Y Z PHY_SIZE DUMMY_INT
       theFile
@@ -2915,9 +2915,9 @@ static bool writePoints (ofstream &                       theFile,
       << -1 << space
       << dummyint << space;
       theFile << std::endl;
-      theEnforcedNodeIdToGhs3dIdMap.insert( make_pair( nodeIt->first->GetID(), aGhs3dID ));
-      enfVertexIndexSizeMap[aGhs3dID] = -1;
-      aGhs3dID++;
+      theEnforcedNodeIdToHybridIdMap.insert( make_pair( nodeIt->first->GetID(), aHybridID ));
+      enfVertexIndexSizeMap[aHybridID] = -1;
+      aHybridID++;
   //     else
   //         MESSAGE("Enforced vertex (" << x << "," << y <<"," << z << ") is not inside the geometry: it was not added ");
     }
@@ -2925,7 +2925,7 @@ static bool writePoints (ofstream &                       theFile,
   
   if (nbEnforcedVertices) {
     // Iterate over the enforced vertices
-    GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertexCoordsValues::const_iterator vertexIt = theEnforcedVertices.begin();
+    HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertexCoordsValues::const_iterator vertexIt = theEnforcedVertices.begin();
     for( ; vertexIt != theEnforcedVertices.end() ; ++vertexIt) {
       double x = vertexIt->first[0];
       double y = vertexIt->first[1];
@@ -2946,8 +2946,8 @@ static bool writePoints (ofstream &                       theFile,
       << vertexIt->second << space 
       << dummyint << space;
       theFile << std::endl;
-      enfVertexIndexSizeMap[aGhs3dID] = vertexIt->second;
-      aGhs3dID++;
+      enfVertexIndexSizeMap[aHybridID] = vertexIt->second;
+      aHybridID++;
     }
   }
   
@@ -2967,21 +2967,21 @@ static bool readResultFile(const int                       fileOpen,
 #ifdef WIN32
                            const char*                     fileName,
 #endif
-                           GHS3DPlugin_GHS3D*              theAlgo,
+                           HYBRIDPlugin_HYBRID*              theAlgo,
                            SMESH_MesherHelper&             theHelper,
                            TopoDS_Shape                    tabShape[],
                            double**                        tabBox,
                            const int                       nbShape,
-                           map <int,const SMDS_MeshNode*>& theGhs3dIdToNodeMap,
+                           map <int,const SMDS_MeshNode*>& theHybridIdToNodeMap,
                            std::map <int,int> &            theNodeId2NodeIndexMap,
                            bool                            toMeshHoles,
                            int                             nbEnforcedVertices,
                            int                             nbEnforcedNodes,
-                           GHS3DPlugin_Hypothesis::TIDSortedElemGroupMap & theEnforcedEdges,
-                           GHS3DPlugin_Hypothesis::TIDSortedElemGroupMap & theEnforcedTriangles,
+                           HYBRIDPlugin_Hypothesis::TIDSortedElemGroupMap & theEnforcedEdges,
+                           HYBRIDPlugin_Hypothesis::TIDSortedElemGroupMap & theEnforcedTriangles,
                            bool                            toMakeGroupsOfDomains)
 {
-  MESSAGE("GHS3DPlugin_GHS3D::readResultFile()");
+  MESSAGE("HYBRIDPlugin_HYBRID::readResultFile()");
   Kernel_Utils::Localizer loc;
   struct stat status;
   size_t      length;
@@ -2996,7 +2996,7 @@ static bool readResultFile(const int                       fileOpen,
 
   int nbElems, nbNodes, nbInputNodes;
   int nbTriangle;
-  int ID, shapeID, ghs3dShapeID;
+  int ID, shapeID, hybridShapeID;
   int IdShapeRef = 1;
   int compoundID =
     nbShape ? theMeshDS->ShapeToIndex( tabShape[0] ) : theMeshDS->ShapeToIndex( theMeshDS->ShapeToMesh() );
@@ -3064,10 +3064,10 @@ static bool readResultFile(const int                       fileOpen,
       // Creating SMESH nodes
       // - for enforced vertices
       // - for vertices of forced edges
-      // - for ghs3d nodes
+      // - for hybrid nodes
       nodeAssigne[ iNode ] = 0;
       aNewNode = theMeshDS->AddNode( coord[0],coord[1],coord[2] );
-      theGhs3dIdToNodeMap.insert(theGhs3dIdToNodeMap.end(), make_pair( iNode, aNewNode ));
+      theHybridIdToNodeMap.insert(theHybridIdToNodeMap.end(), make_pair( iNode, aNewNode ));
     }
   }
 
@@ -3079,16 +3079,16 @@ static bool readResultFile(const int                       fileOpen,
     if(theAlgo->computeCanceled())
       return false;
     tabID[i] = 0;
-    // find the solid corresponding to GHS3D sub-domain following
-    // the technique proposed in GHS3D manual in chapter
+    // find the solid corresponding to HYBRID sub-domain following
+    // the technique proposed in HYBRID manual in chapter
     // "B.4 Subdomain (sub-region) assignment"
     int nodeId1 = strtol(ptr, &ptr, 10);
     int nodeId2 = strtol(ptr, &ptr, 10);
     int nodeId3 = strtol(ptr, &ptr, 10);
     if ( nbTriangle > 1 ) {
-      const SMDS_MeshNode* n1 = theGhs3dIdToNodeMap[ nodeId1 ];
-      const SMDS_MeshNode* n2 = theGhs3dIdToNodeMap[ nodeId2 ];
-      const SMDS_MeshNode* n3 = theGhs3dIdToNodeMap[ nodeId3 ];
+      const SMDS_MeshNode* n1 = theHybridIdToNodeMap[ nodeId1 ];
+      const SMDS_MeshNode* n2 = theHybridIdToNodeMap[ nodeId2 ];
+      const SMDS_MeshNode* n3 = theHybridIdToNodeMap[ nodeId3 ];
       if (!n1 || !n2 || !n3) {
         tabID[i] = HOLE_ID;
         continue;
@@ -3097,7 +3097,7 @@ static bool readResultFile(const int                       fileOpen,
         OCC_CATCH_SIGNALS;
 //         tabID[i] = findShapeID( theHelper, n1, n2, n3, toMeshHoles );
         tabID[i] = findShapeID( *theHelper.GetMesh(), n1, n2, n3, toMeshHoles );
-        // -- 0020330: Pb with ghs3d as a submesh
+        // -- 0020330: Pb with hybrid as a submesh
         // check that found shape is to be meshed
         if ( tabID[i] > 0 ) {
           const TopoDS_Shape& foundShape = theMeshDS->IndexToShape( tabID[i] );
@@ -3107,7 +3107,7 @@ static bool readResultFile(const int                       fileOpen,
           if ( !isToBeMeshed )
             tabID[i] = HOLE_ID;
         }
-        // END -- 0020330: Pb with ghs3d as a submesh
+        // END -- 0020330: Pb with hybrid as a submesh
 #ifdef _DEBUG_
         std::cout << i+1 << " subdomain: findShapeID() returns " << tabID[i] << std::endl;
 #endif
@@ -3141,27 +3141,27 @@ static bool readResultFile(const int                       fileOpen,
       return false;
     for (int iNode = 0; iNode < 4; iNode++) {
       ID = strtol(tetraPtr, &tetraPtr, 10);
-      itOnNode = theGhs3dIdToNodeMap.find(ID);
+      itOnNode = theHybridIdToNodeMap.find(ID);
       node[ iNode ] = itOnNode->second;
       nodeID[ iNode ] = ID;
     }
-    // We always run GHS3D with "to mesh holes"==TRUE but we must not create
+    // We always run HYBRID with "to mesh holes"==TRUE but we must not create
     // tetras within holes depending on hypo option,
     // so we first check if aTet is inside a hole and then create it 
     //aTet = theMeshDS->AddVolume( node[1], node[0], node[2], node[3] );
-    ghs3dShapeID = 0; // domain ID
+    hybridShapeID = 0; // domain ID
     if ( nbTriangle > 1 ) {
       shapeID = HOLE_ID; // negative shapeID means not to create tetras if !toMeshHoles
-      ghs3dShapeID = strtol(shapePtr, &shapePtr, 10) - IdShapeRef;
-      if ( tabID[ ghs3dShapeID ] == 0 ) {
+      hybridShapeID = strtol(shapePtr, &shapePtr, 10) - IdShapeRef;
+      if ( tabID[ hybridShapeID ] == 0 ) {
         TopAbs_State state;
         aSolid = findShape(node, aSolid, tabShape, tabBox, nbShape, &state);
         if ( toMeshHoles || state == TopAbs_IN )
           shapeID = theMeshDS->ShapeToIndex( aSolid );
-        tabID[ ghs3dShapeID ] = shapeID;
+        tabID[ hybridShapeID ] = shapeID;
       }
       else
-        shapeID = tabID[ ghs3dShapeID ];
+        shapeID = tabID[ hybridShapeID ];
     }
     else if ( nbShape > 1 ) {
       // Case where nbTriangle == 1 while nbShape == 2 encountered
@@ -3196,9 +3196,9 @@ static bool readResultFile(const int                       fileOpen,
       theMeshDS->SetMeshElementOnShape( aTet, shapeID );
       if ( toMakeGroupsOfDomains )
       {
-        if ( int( elemsOfDomain.size() ) < ghs3dShapeID+1 )
-          elemsOfDomain.resize( ghs3dShapeID+1 );
-        elemsOfDomain[ ghs3dShapeID ].push_back( aTet );
+        if ( int( elemsOfDomain.size() ) < hybridShapeID+1 )
+          elemsOfDomain.resize( hybridShapeID+1 );
+        elemsOfDomain[ hybridShapeID ].push_back( aTet );
       }
     }
 #ifdef _DEBUG_
@@ -3209,7 +3209,7 @@ static bool readResultFile(const int                       fileOpen,
     makeDomainGroups( elemsOfDomain, &theHelper );
   
   // Add enforced elements
-  GHS3DPlugin_Hypothesis::TIDSortedElemGroupMap::const_iterator elemIt;
+  HYBRIDPlugin_Hypothesis::TIDSortedElemGroupMap::const_iterator elemIt;
   const SMDS_MeshElement* anElem;
   SMDS_ElemIteratorPtr itOnEnfElem;
   map<int,int>::const_iterator itOnMap;
@@ -3228,8 +3228,8 @@ static bool readResultFile(const int                       fileOpen,
         int aNodeID = itOnEnfElem->next()->GetID();
         itOnMap = theNodeId2NodeIndexMap.find(aNodeID);
         if (itOnMap != theNodeId2NodeIndexMap.end()) {
-          itOnNode = theGhs3dIdToNodeMap.find((*itOnMap).second);
-          if (itOnNode != theGhs3dIdToNodeMap.end()) {
+          itOnNode = theHybridIdToNodeMap.find((*itOnMap).second);
+          if (itOnNode != theHybridIdToNodeMap.end()) {
             node.push_back((*itOnNode).second);
 //             shapeID =(*itOnNode).second->getshapeId();
           }
@@ -3259,8 +3259,8 @@ static bool readResultFile(const int                       fileOpen,
         int aNodeID = itOnEnfElem->next()->GetID();
         itOnMap = theNodeId2NodeIndexMap.find(aNodeID);
         if (itOnMap != theNodeId2NodeIndexMap.end()) {
-          itOnNode = theGhs3dIdToNodeMap.find((*itOnMap).second);
-          if (itOnNode != theGhs3dIdToNodeMap.end()) {
+          itOnNode = theHybridIdToNodeMap.find((*itOnMap).second);
+          if (itOnNode != theHybridIdToNodeMap.end()) {
             node.push_back((*itOnNode).second);
 //             shapeID =(*itOnNode).second->getshapeId();
           }
@@ -3279,8 +3279,8 @@ static bool readResultFile(const int                       fileOpen,
 
   // Remove nodes of tetras inside holes if !toMeshHoles
   if ( !toMeshHoles ) {
-    itOnNode = theGhs3dIdToNodeMap.find( nbInputNodes );
-    for ( ; itOnNode != theGhs3dIdToNodeMap.end(); ++itOnNode) {
+    itOnNode = theHybridIdToNodeMap.find( nbInputNodes );
+    for ( ; itOnNode != theHybridIdToNodeMap.end(); ++itOnNode) {
       ID = itOnNode->first;
       if ( nodeAssigne[ ID ] == HOLE_ID )
         theMeshDS->RemoveFreeNode( itOnNode->second, 0 );
@@ -3329,18 +3329,18 @@ static bool readResultFile(const int                       fileOpen,
 
 //=============================================================================
 /*!
- *Here we are going to use the GHS3D mesher with geometry
+ *Here we are going to use the HYBRID mesher with geometry
  */
 //=============================================================================
 
-bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
+bool HYBRIDPlugin_HYBRID::Compute(SMESH_Mesh&         theMesh,
                                 const TopoDS_Shape& theShape)
 {
   bool Ok(false);
   //SMESHDS_Mesh* meshDS = theMesh.GetMeshDS();
 
   // we count the number of shapes
-  // _nbShape = countShape( meshDS, TopAbs_SOLID ); -- 0020330: Pb with ghs3d as a submesh
+  // _nbShape = countShape( meshDS, TopAbs_SOLID ); -- 0020330: Pb with hybrid as a submesh
   // _nbShape = 0;
   TopExp_Explorer expBox ( theShape, TopAbs_SOLID );
   // for ( ; expBox.More(); expBox.Next() )
@@ -3370,7 +3370,7 @@ bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
 
   // a unique working file name
   // to avoid access to the same files by eg different users
-  _genericName = GHS3DPlugin_Hypothesis::GetFileName(_hyp);
+  _genericName = HYBRIDPlugin_Hypothesis::GetFileName(_hyp);
   TCollection_AsciiString aGenericName((char*) _genericName.c_str() );
   TCollection_AsciiString aGenericNameRequired = aGenericName + "_required";
 
@@ -3391,24 +3391,24 @@ bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
 //  aSolFileName    = aGenericNameRequired + ".solb"; // GMF solution file
 //#endif
   
-  std::map <int,int> aNodeId2NodeIndexMap, aSmdsToGhs3dIdMap, anEnforcedNodeIdToGhs3dIdMap;
-  //std::map <int,const SMDS_MeshNode*> aGhs3dIdToNodeMap;
+  std::map <int,int> aNodeId2NodeIndexMap, aSmdsToHybridIdMap, anEnforcedNodeIdToHybridIdMap;
+  //std::map <int,const SMDS_MeshNode*> aHybridIdToNodeMap;
   std::map <int, int> nodeID2nodeIndexMap;
   std::map<std::vector<double>, std::string> enfVerticesWithGroup;
-  GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertexCoordsValues coordsSizeMap = GHS3DPlugin_Hypothesis::GetEnforcedVerticesCoordsSize(_hyp);
-  GHS3DPlugin_Hypothesis::TIDSortedNodeGroupMap enforcedNodes = GHS3DPlugin_Hypothesis::GetEnforcedNodes(_hyp);
-  GHS3DPlugin_Hypothesis::TIDSortedElemGroupMap enforcedEdges = GHS3DPlugin_Hypothesis::GetEnforcedEdges(_hyp);
-  GHS3DPlugin_Hypothesis::TIDSortedElemGroupMap enforcedTriangles = GHS3DPlugin_Hypothesis::GetEnforcedTriangles(_hyp);
-//   TIDSortedElemSet enforcedQuadrangles = GHS3DPlugin_Hypothesis::GetEnforcedQuadrangles(_hyp);
-  GHS3DPlugin_Hypothesis::TID2SizeMap nodeIDToSizeMap = GHS3DPlugin_Hypothesis::GetNodeIDToSizeMap(_hyp);
+  HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertexCoordsValues coordsSizeMap = HYBRIDPlugin_Hypothesis::GetEnforcedVerticesCoordsSize(_hyp);
+  HYBRIDPlugin_Hypothesis::TIDSortedNodeGroupMap enforcedNodes = HYBRIDPlugin_Hypothesis::GetEnforcedNodes(_hyp);
+  HYBRIDPlugin_Hypothesis::TIDSortedElemGroupMap enforcedEdges = HYBRIDPlugin_Hypothesis::GetEnforcedEdges(_hyp);
+  HYBRIDPlugin_Hypothesis::TIDSortedElemGroupMap enforcedTriangles = HYBRIDPlugin_Hypothesis::GetEnforcedTriangles(_hyp);
+//   TIDSortedElemSet enforcedQuadrangles = HYBRIDPlugin_Hypothesis::GetEnforcedQuadrangles(_hyp);
+  HYBRIDPlugin_Hypothesis::TID2SizeMap nodeIDToSizeMap = HYBRIDPlugin_Hypothesis::GetNodeIDToSizeMap(_hyp);
 
-  GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertexList enfVertices = GHS3DPlugin_Hypothesis::GetEnforcedVertices(_hyp);
-  GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertexList::const_iterator enfVerIt = enfVertices.begin();
+  HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertexList enfVertices = HYBRIDPlugin_Hypothesis::GetEnforcedVertices(_hyp);
+  HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertexList::const_iterator enfVerIt = enfVertices.begin();
   std::vector<double> coords;
 
   for ( ; enfVerIt != enfVertices.end() ; ++enfVerIt)
   {
-    GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertex* enfVertex = (*enfVerIt);
+    HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertex* enfVertex = (*enfVerIt);
 //     if (enfVertex->geomEntry.empty() && enfVertex->coords.size()) {
     if (enfVertex->coords.size()) {
       coordsSizeMap.insert(make_pair(enfVertex->coords,enfVertex->size));
@@ -3465,10 +3465,10 @@ bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
   SMESH_MesherHelper helper( theMesh );
   helper.SetSubShape( theShape );
 
-  std::vector <const SMDS_MeshNode*> aNodeByGhs3dId, anEnforcedNodeByGhs3dId;
-  std::vector <const SMDS_MeshElement*> aFaceByGhs3dId;
-  std::map<const SMDS_MeshNode*,int> aNodeToGhs3dIdMap;
-  std::vector<std::string> aNodeGroupByGhs3dId, anEdgeGroupByGhs3dId, aFaceGroupByGhs3dId;
+  std::vector <const SMDS_MeshNode*> aNodeByHybridId, anEnforcedNodeByHybridId;
+  std::vector <const SMDS_MeshElement*> aFaceByHybridId;
+  std::map<const SMDS_MeshNode*,int> aNodeToHybridIdMap;
+  std::vector<std::string> aNodeGroupByHybridId, anEdgeGroupByHybridId, aFaceGroupByHybridId;
   {
     SMESH_ProxyMesh::Ptr proxyMesh( new SMESH_ProxyMesh( theMesh ));
 
@@ -3499,34 +3499,34 @@ bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
     }
 
     // Ok = (writePoints( aPointsFile, helper, 
-    //                    aSmdsToGhs3dIdMap, anEnforcedNodeIdToGhs3dIdMap, aGhs3dIdToNodeMap, 
+    //                    aSmdsToHybridIdMap, anEnforcedNodeIdToHybridIdMap, aHybridIdToNodeMap, 
     //                    nodeIDToSizeMap,
     //                    coordsSizeMap, enforcedNodes, enforcedEdges, enforcedTriangles)
     //       &&
     //       writeFaces ( aFacesFile, *proxyMesh, theShape, 
-    //                    aSmdsToGhs3dIdMap, anEnforcedNodeIdToGhs3dIdMap,
+    //                    aSmdsToHybridIdMap, anEnforcedNodeIdToHybridIdMap,
     //                    enforcedEdges, enforcedTriangles ));
     Ok = writeGMFFile(aGMFFileName.ToCString(), aRequiredVerticesFileName.ToCString(), aSolFileName.ToCString(),
                       *proxyMesh, helper,
-                      aNodeByGhs3dId, aFaceByGhs3dId, aNodeToGhs3dIdMap,
-                      aNodeGroupByGhs3dId, anEdgeGroupByGhs3dId, aFaceGroupByGhs3dId,
+                      aNodeByHybridId, aFaceByHybridId, aNodeToHybridIdMap,
+                      aNodeGroupByHybridId, anEdgeGroupByHybridId, aFaceGroupByHybridId,
                       enforcedNodes, enforcedEdges, enforcedTriangles, /*enforcedQuadrangles,*/
                       enfVerticesWithGroup, coordsSizeMap);
   }
 
-  // Write aSmdsToGhs3dIdMap to temp file
-  TCollection_AsciiString aSmdsToGhs3dIdMapFileName;
-  aSmdsToGhs3dIdMapFileName = aGenericName + ".ids";  // ids relation
-  ofstream aIdsFile  ( aSmdsToGhs3dIdMapFileName.ToCString()  , ios::out);
+  // Write aSmdsToHybridIdMap to temp file
+  TCollection_AsciiString aSmdsToHybridIdMapFileName;
+  aSmdsToHybridIdMapFileName = aGenericName + ".ids";  // ids relation
+  ofstream aIdsFile  ( aSmdsToHybridIdMapFileName.ToCString()  , ios::out);
   Ok = aIdsFile.rdbuf()->is_open();
   if (!Ok) {
-    INFOS( "Can't write into " << aSmdsToGhs3dIdMapFileName);
-    return error(SMESH_Comment("Can't write into ") << aSmdsToGhs3dIdMapFileName);
+    INFOS( "Can't write into " << aSmdsToHybridIdMapFileName);
+    return error(SMESH_Comment("Can't write into ") << aSmdsToHybridIdMapFileName);
   }
-  INFOS( "Writing ids relation into " << aSmdsToGhs3dIdMapFileName);
-  aIdsFile << "Smds Ghs3d" << std::endl;
+  INFOS( "Writing ids relation into " << aSmdsToHybridIdMapFileName);
+  aIdsFile << "Smds Hybrid" << std::endl;
   map <int,int>::const_iterator myit;
-  for (myit=aSmdsToGhs3dIdMap.begin() ; myit != aSmdsToGhs3dIdMap.end() ; ++myit) {
+  for (myit=aSmdsToHybridIdMap.begin() ; myit != aSmdsToHybridIdMap.end() ; ++myit) {
     aIdsFile << myit->first << " " << myit->second << std::endl;
   }
 
@@ -3537,17 +3537,17 @@ bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
       removeFile( aGMFFileName );
       removeFile( aRequiredVerticesFileName );
       removeFile( aSolFileName );
-      removeFile( aSmdsToGhs3dIdMapFileName );
+      removeFile( aSmdsToHybridIdMapFileName );
     }
     return error(COMPERR_BAD_INPUT_MESH);
   }
   removeFile( aResultFileName ); // needed for boundary recovery module usage
 
   // -----------------
-  // run ghs3d mesher
+  // run hybrid mesher
   // -----------------
 
-  TCollection_AsciiString cmd( (char*)GHS3DPlugin_Hypothesis::CommandToRun( _hyp ).c_str() );
+  TCollection_AsciiString cmd( (char*)HYBRIDPlugin_Hypothesis::CommandToRun( _hyp ).c_str() );
   
   cmd += TCollection_AsciiString(" --in ") + aGMFFileName;
   if ( nbEnforcedVertices + nbEnforcedNodes)
@@ -3557,7 +3557,7 @@ bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
     cmd += TCollection_AsciiString(" 1>" ) + aLogFileName;  // dump into file
 
   std::cout << std::endl;
-  std::cout << "Ghs3d execution..." << std::endl;
+  std::cout << "Hybrid execution..." << std::endl;
   std::cout << cmd << std::endl;
 
   _compute_canceled = false;
@@ -3565,7 +3565,7 @@ bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
   system( cmd.ToCString() ); // run
 
   std::cout << std::endl;
-  std::cout << "End of Ghs3d execution !" << std::endl;
+  std::cout << "End of Hybrid execution !" << std::endl;
 
   // --------------
   // read a result
@@ -3577,15 +3577,15 @@ bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
   // fileOpen = open( aResultFileName.ToCString(), O_RDONLY);
   // if ( fileOpen < 0 ) {
   //   std::cout << std::endl;
-  //   std::cout << "Can't open the " << aResultFileName.ToCString() << " GHS3D output file" << std::endl;
+  //   std::cout << "Can't open the " << aResultFileName.ToCString() << " HYBRID output file" << std::endl;
   //   std::cout << "Log: " << aLogFileName << std::endl;
   //   Ok = false;
   // }
   // else {
-    GHS3DPlugin_Hypothesis::TSetStrings groupsToRemove = GHS3DPlugin_Hypothesis::GetGroupsToRemove(_hyp);
+    HYBRIDPlugin_Hypothesis::TSetStrings groupsToRemove = HYBRIDPlugin_Hypothesis::GetGroupsToRemove(_hyp);
     bool toMeshHoles =
-      _hyp ? _hyp->GetToMeshHoles(true) : GHS3DPlugin_Hypothesis::DefaultMeshHoles();
-    const bool toMakeGroupsOfDomains = GHS3DPlugin_Hypothesis::GetToMakeGroupsOfDomains( _hyp );
+      _hyp ? _hyp->GetToMeshHoles(true) : HYBRIDPlugin_Hypothesis::DefaultMeshHoles();
+    const bool toMakeGroupsOfDomains = HYBRIDPlugin_Hypothesis::GetToMakeGroupsOfDomains( _hyp );
 
     helper.IsQuadraticSubMesh( theShape );
     helper.SetElementsOnShape( false );
@@ -3596,7 +3596,7 @@ bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
 // #endif
 //                          this,
 //                          /*theMesh, */helper, tabShape, tabBox, _nbShape, 
-//                          aGhs3dIdToNodeMap, aNodeId2NodeIndexMap,
+//                          aHybridIdToNodeMap, aNodeId2NodeIndexMap,
 //                          toMeshHoles, 
 //                          nbEnforcedVertices, nbEnforcedNodes, 
 //                          enforcedEdges, enforcedTriangles,
@@ -3604,8 +3604,8 @@ bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
                          
     Ok = readGMFFile(aResultFileName.ToCString(),
                      this,
-                     &helper, aNodeByGhs3dId, aFaceByGhs3dId, aNodeToGhs3dIdMap,
-                     aNodeGroupByGhs3dId, anEdgeGroupByGhs3dId, aFaceGroupByGhs3dId,
+                     &helper, aNodeByHybridId, aFaceByHybridId, aNodeToHybridIdMap,
+                     aNodeGroupByHybridId, anEdgeGroupByHybridId, aFaceGroupByHybridId,
                      groupsToRemove, toMakeGroupsOfDomains, toMeshHoles);
 
     removeEmptyGroupsOfDomains( helper.GetMesh(), /*notEmptyAsWell =*/ !toMakeGroupsOfDomains );
@@ -3629,15 +3629,15 @@ bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
   else if ( OSD_File( aLogFileName ).Size() > 0 )
   {
     // get problem description from the log file
-    _Ghs2smdsConvertor conv( aNodeByGhs3dId );
+    _Ghs2smdsConvertor conv( aNodeByHybridId );
     storeErrorDescription( aLogFileName, conv );
   }
   else
   {
     // the log file is empty
     removeFile( aLogFileName );
-    INFOS( "GHS3D Error, command '" << cmd.ToCString() << "' failed" );
-    error(COMPERR_ALGO_FAILED, "ghs3d: command not found" );
+    INFOS( "HYBRID Error, command '" << cmd.ToCString() << "' failed" );
+    error(COMPERR_ALGO_FAILED, "hybrid: command not found" );
   }
 
   if ( !_keepFiles ) {
@@ -3648,9 +3648,9 @@ bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
     removeFile( aSolFileName );
     removeFile( aResSolFileName );
     removeFile( aResultFileName );
-    removeFile( aSmdsToGhs3dIdMapFileName );
+    removeFile( aSmdsToHybridIdMapFileName );
   }
-  std::cout << "<" << aResultFileName.ToCString() << "> GHS3D output file ";
+  std::cout << "<" << aResultFileName.ToCString() << "> HYBRID output file ";
   if ( !Ok )
     std::cout << "not ";
   std::cout << "treated !" << std::endl;
@@ -3665,19 +3665,19 @@ bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
 
 //=============================================================================
 /*!
- *Here we are going to use the GHS3D mesher w/o geometry
+ *Here we are going to use the HYBRID mesher w/o geometry
  */
 //=============================================================================
-bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
+bool HYBRIDPlugin_HYBRID::Compute(SMESH_Mesh&         theMesh,
                                 SMESH_MesherHelper* theHelper)
 {
-  MESSAGE("GHS3DPlugin_GHS3D::Compute()");
+  MESSAGE("HYBRIDPlugin_HYBRID::Compute()");
 
   theHelper->IsQuadraticSubMesh( theHelper->GetSubShape() );
 
   // a unique working file name
   // to avoid access to the same files by eg different users
-  _genericName = GHS3DPlugin_Hypothesis::GetFileName(_hyp);
+  _genericName = HYBRIDPlugin_Hypothesis::GetFileName(_hyp);
   TCollection_AsciiString aGenericName((char*) _genericName.c_str() );
   TCollection_AsciiString aGenericNameRequired = aGenericName + "_required";
 
@@ -3701,15 +3701,15 @@ bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
 
   std::map <int, int> nodeID2nodeIndexMap;
   std::map<std::vector<double>, std::string> enfVerticesWithGroup;
-  GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertexCoordsValues coordsSizeMap;
+  HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertexCoordsValues coordsSizeMap;
   TopoDS_Shape GeomShape;
 //   TopAbs_ShapeEnum GeomType;
   std::vector<double> coords;
   gp_Pnt aPnt;
-  GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertex* enfVertex;
+  HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertex* enfVertex;
 
-  GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertexList enfVertices = GHS3DPlugin_Hypothesis::GetEnforcedVertices(_hyp);
-  GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertexList::const_iterator enfVerIt = enfVertices.begin();
+  HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertexList enfVertices = HYBRIDPlugin_Hypothesis::GetEnforcedVertices(_hyp);
+  HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertexList::const_iterator enfVerIt = enfVertices.begin();
 
   for ( ; enfVerIt != enfVertices.end() ; ++enfVerIt)
   {
@@ -3760,8 +3760,8 @@ bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
   }
 
 //   const SMDS_MeshNode* enfNode;
-  GHS3DPlugin_Hypothesis::TIDSortedNodeGroupMap enforcedNodes = GHS3DPlugin_Hypothesis::GetEnforcedNodes(_hyp);
-//   GHS3DPlugin_Hypothesis::TIDSortedNodeGroupMap::const_iterator enfNodeIt = enforcedNodes.begin();
+  HYBRIDPlugin_Hypothesis::TIDSortedNodeGroupMap enforcedNodes = HYBRIDPlugin_Hypothesis::GetEnforcedNodes(_hyp);
+//   HYBRIDPlugin_Hypothesis::TIDSortedNodeGroupMap::const_iterator enfNodeIt = enforcedNodes.begin();
 //   for ( ; enfNodeIt != enforcedNodes.end() ; ++enfNodeIt)
 //   {
 //     enfNode = enfNodeIt->first;
@@ -3774,10 +3774,10 @@ bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
 //   }
 
 
-  GHS3DPlugin_Hypothesis::TIDSortedElemGroupMap enforcedEdges = GHS3DPlugin_Hypothesis::GetEnforcedEdges(_hyp);
-  GHS3DPlugin_Hypothesis::TIDSortedElemGroupMap enforcedTriangles = GHS3DPlugin_Hypothesis::GetEnforcedTriangles(_hyp);
-//   TIDSortedElemSet enforcedQuadrangles = GHS3DPlugin_Hypothesis::GetEnforcedQuadrangles(_hyp);
-  GHS3DPlugin_Hypothesis::TID2SizeMap nodeIDToSizeMap = GHS3DPlugin_Hypothesis::GetNodeIDToSizeMap(_hyp);
+  HYBRIDPlugin_Hypothesis::TIDSortedElemGroupMap enforcedEdges = HYBRIDPlugin_Hypothesis::GetEnforcedEdges(_hyp);
+  HYBRIDPlugin_Hypothesis::TIDSortedElemGroupMap enforcedTriangles = HYBRIDPlugin_Hypothesis::GetEnforcedTriangles(_hyp);
+//   TIDSortedElemSet enforcedQuadrangles = HYBRIDPlugin_Hypothesis::GetEnforcedQuadrangles(_hyp);
+  HYBRIDPlugin_Hypothesis::TID2SizeMap nodeIDToSizeMap = HYBRIDPlugin_Hypothesis::GetNodeIDToSizeMap(_hyp);
 
   std::string tmpStr;
 
@@ -3788,10 +3788,10 @@ bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
   (nbEnforcedVertices <= 1) ? tmpStr = "vertex" : tmpStr = "vertices";
   std::cout << nbEnforcedVertices << " enforced " << tmpStr << " from hypo" << std::endl;
 
-  std::vector <const SMDS_MeshNode*> aNodeByGhs3dId, anEnforcedNodeByGhs3dId;
-  std::vector <const SMDS_MeshElement*> aFaceByGhs3dId;
-  std::map<const SMDS_MeshNode*,int> aNodeToGhs3dIdMap;
-  std::vector<std::string> aNodeGroupByGhs3dId, anEdgeGroupByGhs3dId, aFaceGroupByGhs3dId;
+  std::vector <const SMDS_MeshNode*> aNodeByHybridId, anEnforcedNodeByHybridId;
+  std::vector <const SMDS_MeshElement*> aFaceByHybridId;
+  std::map<const SMDS_MeshNode*,int> aNodeToHybridIdMap;
+  std::vector<std::string> aNodeGroupByHybridId, anEdgeGroupByHybridId, aFaceGroupByHybridId;
   {
     SMESH_ProxyMesh::Ptr proxyMesh( new SMESH_ProxyMesh( theMesh ));
     if ( theMesh.NbQuadrangles() > 0 )
@@ -3803,17 +3803,17 @@ bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
 
     Ok = writeGMFFile(aGMFFileName.ToCString(), aRequiredVerticesFileName.ToCString(), aSolFileName.ToCString(),
                       *proxyMesh, *theHelper,
-                      aNodeByGhs3dId, aFaceByGhs3dId, aNodeToGhs3dIdMap,
-                      aNodeGroupByGhs3dId, anEdgeGroupByGhs3dId, aFaceGroupByGhs3dId,
+                      aNodeByHybridId, aFaceByHybridId, aNodeToHybridIdMap,
+                      aNodeGroupByHybridId, anEdgeGroupByHybridId, aFaceGroupByHybridId,
                       enforcedNodes, enforcedEdges, enforcedTriangles,
                       enfVerticesWithGroup, coordsSizeMap);
   }
 
   // -----------------
-  // run ghs3d mesher
+  // run hybrid mesher
   // -----------------
 
-  TCollection_AsciiString cmd = TCollection_AsciiString((char*)GHS3DPlugin_Hypothesis::CommandToRun( _hyp, false ).c_str());
+  TCollection_AsciiString cmd = TCollection_AsciiString((char*)HYBRIDPlugin_Hypothesis::CommandToRun( _hyp, false ).c_str());
 
   cmd += TCollection_AsciiString(" --in ") + aGMFFileName;
   if ( nbEnforcedVertices + nbEnforcedNodes)
@@ -3823,7 +3823,7 @@ bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
     cmd += TCollection_AsciiString(" 1>" ) + aLogFileName;  // dump into file
 
   std::cout << std::endl;
-  std::cout << "Ghs3d execution..." << std::endl;
+  std::cout << "Hybrid execution..." << std::endl;
   std::cout << cmd << std::endl;
 
   _compute_canceled = false;
@@ -3831,25 +3831,25 @@ bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
   system( cmd.ToCString() ); // run
 
   std::cout << std::endl;
-  std::cout << "End of Ghs3d execution !" << std::endl;
+  std::cout << "End of Hybrid execution !" << std::endl;
 
   // --------------
   // read a result
   // --------------
-  GHS3DPlugin_Hypothesis::TSetStrings groupsToRemove = GHS3DPlugin_Hypothesis::GetGroupsToRemove(_hyp);
-  const bool toMakeGroupsOfDomains = GHS3DPlugin_Hypothesis::GetToMakeGroupsOfDomains( _hyp );
+  HYBRIDPlugin_Hypothesis::TSetStrings groupsToRemove = HYBRIDPlugin_Hypothesis::GetGroupsToRemove(_hyp);
+  const bool toMakeGroupsOfDomains = HYBRIDPlugin_Hypothesis::GetToMakeGroupsOfDomains( _hyp );
 
   Ok = readGMFFile(aResultFileName.ToCString(),
                    this,
-                   theHelper, aNodeByGhs3dId, aFaceByGhs3dId, aNodeToGhs3dIdMap,
-                   aNodeGroupByGhs3dId, anEdgeGroupByGhs3dId, aFaceGroupByGhs3dId,
+                   theHelper, aNodeByHybridId, aFaceByHybridId, aNodeToHybridIdMap,
+                   aNodeGroupByHybridId, anEdgeGroupByHybridId, aFaceGroupByHybridId,
                    groupsToRemove, toMakeGroupsOfDomains);
 
   updateMeshGroups(theHelper->GetMesh(), groupsToRemove);
   removeEmptyGroupsOfDomains( theHelper->GetMesh(), /*notEmptyAsWell =*/ !toMakeGroupsOfDomains );
 
   if ( Ok ) {
-    GHS3DPlugin_Hypothesis* that = (GHS3DPlugin_Hypothesis*)this->_hyp;
+    HYBRIDPlugin_Hypothesis* that = (HYBRIDPlugin_Hypothesis*)this->_hyp;
     if (that)
       that->ClearGroupsToRemove();
   }
@@ -3868,14 +3868,14 @@ bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
   else if ( OSD_File( aLogFileName ).Size() > 0 )
   {
     // get problem description from the log file
-    _Ghs2smdsConvertor conv( aNodeByGhs3dId );
+    _Ghs2smdsConvertor conv( aNodeByHybridId );
     storeErrorDescription( aLogFileName, conv );
   }
   else {
     // the log file is empty
     removeFile( aLogFileName );
-    INFOS( "GHS3D Error, command '" << cmd.ToCString() << "' failed" );
-    error(COMPERR_ALGO_FAILED, "ghs3d: command not found" );
+    INFOS( "HYBRID Error, command '" << cmd.ToCString() << "' failed" );
+    error(COMPERR_ALGO_FAILED, "hybrid: command not found" );
   }
 
   if ( !_keepFiles )
@@ -3891,13 +3891,13 @@ bool GHS3DPlugin_GHS3D::Compute(SMESH_Mesh&         theMesh,
   return Ok;
 }
 
-void GHS3DPlugin_GHS3D::CancelCompute()
+void HYBRIDPlugin_HYBRID::CancelCompute()
 {
   _compute_canceled = true;
 #ifdef WIN32
 #else
   std::string cmd = "ps xo pid,args | grep " + _genericName;
-  //cmd += " | grep -e \"^ *[0-9]\\+ \\+" + GHS3DPlugin_Hypothesis::GetExeName() + "\"";
+  //cmd += " | grep -e \"^ *[0-9]\\+ \\+" + HYBRIDPlugin_Hypothesis::GetExeName() + "\"";
   cmd += " | awk '{print $1}' | xargs kill -9 > /dev/null 2>&1";
   system( cmd.c_str() );
 #endif
@@ -3905,7 +3905,7 @@ void GHS3DPlugin_GHS3D::CancelCompute()
 
 //================================================================================
 /*!
- * \brief Provide human readable text by error code reported by ghs3d
+ * \brief Provide human readable text by error code reported by hybrid
  */
 //================================================================================
 
@@ -4225,7 +4225,7 @@ static char* getIds( char* ptr, int nbIds, vector<int>& ids )
  */
 //================================================================================
 
-bool GHS3DPlugin_GHS3D::storeErrorDescription(const TCollection_AsciiString& logFile,
+bool HYBRIDPlugin_HYBRID::storeErrorDescription(const TCollection_AsciiString& logFile,
                                               const _Ghs2smdsConvertor &     toSmdsConvertor )
 {
   if(_compute_canceled)
@@ -4483,7 +4483,7 @@ bool GHS3DPlugin_GHS3D::storeErrorDescription(const TCollection_AsciiString& log
     {
       char msg2[] = "SEGMENTATION FAULT";
       if ( search( &buf[0], bufEnd, msg2, msg2 + strlen(msg2)) != bufEnd )
-        errDescription << "ghs3d: SEGMENTATION FAULT. ";
+        errDescription << "hybrid: SEGMENTATION FAULT. ";
     }
   }
 
@@ -4519,7 +4519,7 @@ _Ghs2smdsConvertor::_Ghs2smdsConvertor( const vector <const SMDS_MeshNode*> &  n
 
 //================================================================================
 /*!
- * \brief Return SMDS element by ids of GHS3D nodes
+ * \brief Return SMDS element by ids of HYBRID nodes
  */
 //================================================================================
 
@@ -4568,7 +4568,7 @@ const SMDS_MeshElement* _Ghs2smdsConvertor::getElement(const vector<int>& ghsNod
  *
  */
 //=============================================================================
-bool GHS3DPlugin_GHS3D::Evaluate(SMESH_Mesh& aMesh,
+bool HYBRIDPlugin_HYBRID::Evaluate(SMESH_Mesh& aMesh,
                                  const TopoDS_Shape& aShape,
                                  MapShapeNbElems& aResMap)
 {
@@ -4643,11 +4643,11 @@ bool GHS3DPlugin_GHS3D::Evaluate(SMESH_Mesh& aMesh,
   return true;
 }
 
-bool GHS3DPlugin_GHS3D::importGMFMesh(const char* theGMFFileName, SMESH_Mesh& theMesh)
+bool HYBRIDPlugin_HYBRID::importGMFMesh(const char* theGMFFileName, SMESH_Mesh& theMesh)
 {
   SMESH_MesherHelper* helper  = new SMESH_MesherHelper(theMesh );
   std::vector <const SMDS_MeshNode*> dummyNodeVector;
-  std::vector <const SMDS_MeshElement*> aFaceByGhs3dId;
+  std::vector <const SMDS_MeshElement*> aFaceByHybridId;
   std::map<const SMDS_MeshNode*,int> dummyNodeMap;
   std::map<std::vector<double>, std::string> dummyEnfVertGroup;
   std::vector<std::string> dummyElemGroup;
@@ -4655,7 +4655,7 @@ bool GHS3DPlugin_GHS3D::importGMFMesh(const char* theGMFFileName, SMESH_Mesh& th
 
   bool ok = readGMFFile(theGMFFileName,
                         this,
-                        helper, dummyNodeVector, aFaceByGhs3dId, dummyNodeMap, dummyElemGroup, dummyElemGroup, dummyElemGroup, dummyGroupsToRemove);
+                        helper, dummyNodeVector, aFaceByHybridId, dummyNodeMap, dummyElemGroup, dummyElemGroup, dummyElemGroup, dummyGroupsToRemove);
   theMesh.GetMeshDS()->Modified();
   return ok;
 }
@@ -4677,7 +4677,7 @@ namespace
     /*!
      * \brief Returns an ID of listener
      */
-    static const char* Name() { return "GHS3DPlugin_GHS3D::_EnforcedMeshRestorer"; }
+    static const char* Name() { return "HYBRIDPlugin_HYBRID::_EnforcedMeshRestorer"; }
 
     //================================================================================
     /*!
@@ -4695,18 +4695,18 @@ namespace
            !data->mySubMeshes.empty() )
       {
         // An enforced mesh (subMesh->_father) has been loaded from hdf file
-        if ( GHS3DPlugin_Hypothesis* hyp = GetGHSHypothesis( data->mySubMeshes.front() ))
+        if ( HYBRIDPlugin_Hypothesis* hyp = GetGHSHypothesis( data->mySubMeshes.front() ))
           hyp->RestoreEnfElemsByMeshes();
       }
     }
     //================================================================================
     /*!
-     * \brief Returns GHS3DPlugin_Hypothesis used to compute a subMesh
+     * \brief Returns HYBRIDPlugin_Hypothesis used to compute a subMesh
      */
-    static GHS3DPlugin_Hypothesis* GetGHSHypothesis( SMESH_subMesh* subMesh )
+    static HYBRIDPlugin_Hypothesis* GetGHSHypothesis( SMESH_subMesh* subMesh )
     {
-      SMESH_HypoFilter ghsHypFilter( SMESH_HypoFilter::HasName( "GHS3D_Parameters" ));
-      return (GHS3DPlugin_Hypothesis* )
+      SMESH_HypoFilter ghsHypFilter( SMESH_HypoFilter::HasName( "HYBRID_Parameters" ));
+      return (HYBRIDPlugin_Hypothesis* )
         subMesh->GetFather()->GetHypothesis( subMesh->GetSubShape(),
                                              ghsHypFilter,
                                              /*visitAncestors=*/true);
@@ -4722,7 +4722,7 @@ namespace
   {
     _GroupsOfDomainsRemover():
       SMESH_subMeshEventListener( /*isDeletable = */true,
-                                  "GHS3DPlugin_GHS3D::_GroupsOfDomainsRemover" ) {}
+                                  "HYBRIDPlugin_HYBRID::_GroupsOfDomainsRemover" ) {}
     /*!
      * \brief Treat events of the subMesh
      */
@@ -4748,14 +4748,14 @@ namespace
  */
 //================================================================================
 
-void GHS3DPlugin_GHS3D::SubmeshRestored(SMESH_subMesh* subMesh)
+void HYBRIDPlugin_HYBRID::SubmeshRestored(SMESH_subMesh* subMesh)
 {
-  if ( GHS3DPlugin_Hypothesis* hyp = _EnforcedMeshRestorer::GetGHSHypothesis( subMesh ))
+  if ( HYBRIDPlugin_Hypothesis* hyp = _EnforcedMeshRestorer::GetGHSHypothesis( subMesh ))
   {
-    GHS3DPlugin_Hypothesis::TGHS3DEnforcedMeshList enfMeshes = hyp->_GetEnforcedMeshes();
-    GHS3DPlugin_Hypothesis::TGHS3DEnforcedMeshList::iterator it = enfMeshes.begin();
+    HYBRIDPlugin_Hypothesis::THYBRIDEnforcedMeshList enfMeshes = hyp->_GetEnforcedMeshes();
+    HYBRIDPlugin_Hypothesis::THYBRIDEnforcedMeshList::iterator it = enfMeshes.begin();
     for(;it != enfMeshes.end();++it) {
-      GHS3DPlugin_Hypothesis::TGHS3DEnforcedMesh* enfMesh = *it;
+      HYBRIDPlugin_Hypothesis::THYBRIDEnforcedMesh* enfMesh = *it;
       if ( SMESH_Mesh* mesh = GetMeshByPersistentID( enfMesh->persistID ))
       {
         SMESH_subMesh* smToListen = mesh->GetSubMesh( mesh->GetShapeToMesh() );
@@ -4779,7 +4779,7 @@ void GHS3DPlugin_GHS3D::SubmeshRestored(SMESH_subMesh* subMesh)
  */
 //================================================================================
 
-void GHS3DPlugin_GHS3D::SetEventListener(SMESH_subMesh* subMesh)
+void HYBRIDPlugin_HYBRID::SetEventListener(SMESH_subMesh* subMesh)
 {
   subMesh->SetEventListener( new _GroupsOfDomainsRemover(), 0, subMesh );
 }

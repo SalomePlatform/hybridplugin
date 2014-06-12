@@ -1,20 +1,20 @@
 /*!
 
-\page ghs3d_hypo_page GHS3D Parameters hypothesis
+\page hybrid_hypo_page HYBRID Parameters hypothesis
 
-\anchor ghs3d_top
-GHS3D Parameters hypothesis works only with <b>Tetrahedron (GHS3D)</b> 
+\anchor hybrid_top
+HYBRID Parameters hypothesis works only with <b>Tetrahedron (HYBRID)</b> 
 algorithm. This algorithm is a commercial software.
 
 To get a licence, visit http://www.distene.com/en/corp/eval-distene.html
 
 \tableofcontents
 
-\section ghs3d_general_parameters General parameters
+\section hybrid_general_parameters General parameters
 
-\image html ghs3d_parameters_basic.png
+\image html hybrid_parameters_basic.png
 
-- <b>Name</b> - allows to define the name of the hypothesis (GHS3D 
+- <b>Name</b> - allows to define the name of the hypothesis (HYBRID 
 Parameters by default).
 
 - <b>Mesh holes</b> - if checked, the algorithm will 
@@ -40,26 +40,26 @@ but can be time-consuming):
 
   - strong
 
-\ref ghs3d_top "Back to top"
+\ref hybrid_top "Back to top"
 
-\section ghs3d_advanced_parameters Advanced parameters
+\section hybrid_advanced_parameters Advanced parameters
 
-\image html ghs3d_parameters_advanced.png
+\image html hybrid_parameters_advanced.png
 
 \subsection memory_settings Memory settings
 
-- <b>Maximum memory size</b> - launches ghs3d software with
+- <b>Maximum memory size</b> - launches hybrid software with
 work space limited to the specified amount of RAM, in Mbytes. If this option is
 checked off, the software will be launched with 7O% of the total RAM space.
 
-- <b>Initial memory size</b> - starts ghs3d software with
+- <b>Initial memory size</b> - starts hybrid software with
 the specified amount of work space, in Mbytes. If this option is checked off, the
 software will be started with 100 Megabytes of working space.
 
 \subsection log Logs and debug
 
 - <b>Working directory</b> - allows defining the folder for input and output
-files of ghs3d software, which are the files starting with "GHS3D_" prefix.
+files of hybrid software, which are the files starting with "HYBRID_" prefix.
 
 - <b>Verbose level</b> - to choose verbosity level in the range from
 0 to 10.
@@ -83,15 +83,15 @@ is enabled (there must be a log file to delete it) and <b>Keep all working files
 (in this case the log file is always kept). 
 
 - <b>Keep all working files</b> - allows checking input and output files
-of ghs3d software, while usually these files are removed after the
+of hybrid software, while usually these files are removed after the
 launch of the mesher. The log file (if any) is also kept if this option is checked.
 
 \subsection advanced_meshing_options Advanced meshing options
 
-- <b>Create new nodes</b> - if this option is checked off, ghs3d
+- <b>Create new nodes</b> - if this option is checked off, hybrid
 tries to create tetrahedrons using only the nodes of the 2D mesh.
 
-- <b>Remove the initial central point</b> TetMesh-GHS3D adds an internal point 
+- <b>Remove the initial central point</b> TetMesh-HYBRID adds an internal point 
 at the gravity centre of the bounding box to speed up and to simplify 
 the meshing process. However, it is possible to refrain from creating 
 this point by using the command line option -no initial central point. This can be
@@ -118,7 +118,7 @@ positive volume).
 replacing overconstrained elements where it is possible. At first the process 
 slices the overconstrained edges and at second the overconstrained 
 facets. This ensures that there are no edges with two boundary
-vertices and that there are no facets with three boundary vertices. TetMesh-GHS3D gives the initial 
+vertices and that there are no facets with three boundary vertices. TetMesh-HYBRID gives the initial 
 and final overconstrained edges and facets. It also gives the facets
 which have three edges on the boundary.
 Note: when using this option, the speed of the meshing process may 
@@ -129,15 +129,15 @@ By default, the FEM correction is not used.
 WARNING: Changing the default value of this parameter may dramatically decrease the quality of the resulting mesh.
 
 - <b>Option as text</b> - allows to input in the command line any text
-for ghs3d, for example, advanced options.
+for hybrid, for example, advanced options.
 
-\ref ghs3d_top "Back to top"
+\ref hybrid_top "Back to top"
 
-\section ghs3d_enforced_vertices Enforced vertices
+\section hybrid_enforced_vertices Enforced vertices
 
-\image html ghs3d_enforced_vertices.png
+\image html hybrid_enforced_vertices.png
 
-GHS3D algorithm can locally make the mesh finer. It is possible to
+HYBRID algorithm can locally make the mesh finer. It is possible to
 define enforced vertices in the volume where the mesh will be detailed.
 A node will be created at the enforced vertex coordinates.
 
@@ -150,13 +150,13 @@ An enforced vertex is defined by:
 - If a group name is given, the created node will be added to the
 group. If the group does not exist, it is created.
 
-\ref ghs3d_top "Back to top"
+\ref hybrid_top "Back to top"
 
-\section ghs3d_enforced_meshes Enforced Meshes
+\section hybrid_enforced_meshes Enforced Meshes
 
-\image html ghs3d_enforced_meshes.png
+\image html hybrid_enforced_meshes.png
 
-GHS3D algorithm can be forced by other meshes, sub-meshes or
+HYBRID algorithm can be forced by other meshes, sub-meshes or
 groups. The constraint elements should be contained
 entirely into the solid mesh.
 - The constraint element types are:
@@ -166,8 +166,8 @@ entirely into the solid mesh.
 - If a group name is given, the enforced elements will be added to
 the group. If the group does not exist, it is created.
 
-<br><b>See Also</b> a sample TUI Script of the \ref tui_ghs3d "creation of a Ghs3D hypothesis", including enforced vertices and meshes.
+<br><b>See Also</b> a sample TUI Script of the \ref tui_hybrid "creation of a Ghs3D hypothesis", including enforced vertices and meshes.
 
-\ref ghs3d_top "Back to top"
+\ref hybrid_top "Back to top"
 
 */

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>GHS3DPluginGUI_AdvWidget_QTD</class>
- <widget class="QWidget" name="GHS3DPluginGUI_AdvWidget_QTD">
+ <class>HYBRIDPluginGUI_AdvWidget_QTD</class>
+ <widget class="QWidget" name="HYBRIDPluginGUI_AdvWidget_QTD">
   <property name="geometry">
    <rect>
     <x>0</x>

@@ -17,38 +17,38 @@
 // See http://www.salome-platform.org/ or email : webmaster.salome@opencascade.com
 //
 
-//  File   : GHS3DPlugin_GHS3D_i.hxx
+//  File   : HYBRIDPlugin_HYBRID_i.hxx
 //  Author : Edward AGAPOV
-//  Module : GHS3DPlugin
+//  Module : HYBRIDPlugin
 //  $Header$
 //
-#ifndef _GHS3DPlugin_GHS3D_I_HXX_
-#define _GHS3DPlugin_GHS3D_I_HXX_
+#ifndef _HYBRIDPlugin_HYBRID_I_HXX_
+#define _HYBRIDPlugin_HYBRID_I_HXX_
 
 #include <SALOMEconfig.h>
-#include CORBA_SERVER_HEADER(GHS3DPlugin_Algorithm)
+#include CORBA_SERVER_HEADER(HYBRIDPlugin_Algorithm)
 #include CORBA_SERVER_HEADER(SALOME_Exception)
 
 #include "SMESH_3D_Algo_i.hxx"
-#include "GHS3DPlugin_GHS3D.hxx"
+#include "HYBRIDPlugin_HYBRID.hxx"
 
 // ======================================================
-// GHS3D 3d algorithm
+// HYBRID 3d algorithm
 // ======================================================
-class GHS3DPlugin_GHS3D_i:
-  public virtual POA_GHS3DPlugin::GHS3DPlugin_GHS3D,
+class HYBRIDPlugin_HYBRID_i:
+  public virtual POA_HYBRIDPlugin::HYBRIDPlugin_HYBRID,
   public virtual SMESH_3D_Algo_i
 {
 public:
   // Constructor
-  GHS3DPlugin_GHS3D_i (PortableServer::POA_ptr thePOA,
+  HYBRIDPlugin_HYBRID_i (PortableServer::POA_ptr thePOA,
                        int                     theStudyId,
                        ::SMESH_Gen*            theGenImpl );
   // Destructor
-  virtual ~GHS3DPlugin_GHS3D_i();
+  virtual ~HYBRIDPlugin_HYBRID_i();
  
   // Get implementation
-  ::GHS3DPlugin_GHS3D* GetImpl();
+  ::HYBRIDPlugin_HYBRID* GetImpl();
 
   virtual SMESH::SMESH_Mesh_ptr importGMFMesh(const char* theGMFFileName);
 };

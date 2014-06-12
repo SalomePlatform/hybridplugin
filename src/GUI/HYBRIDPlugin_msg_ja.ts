@@ -4,35 +4,35 @@
   <context>
     <name>@default</name>
     <message>
-      <source>GHS3D_ADV_ARGS</source>
+      <source>HYBRID_ADV_ARGS</source>
       <translation>高度な</translation>
     </message>
     <message>
-      <source>GHS3D_HYPOTHESIS</source>
-      <translation>GHS3D</translation>
+      <source>HYBRID_HYPOTHESIS</source>
+      <translation>HYBRID</translation>
     </message>
     <message>
-      <source>GHS3D_OPTIMIZATIOL_LEVEL</source>
+      <source>HYBRID_OPTIMIZATIOL_LEVEL</source>
       <translation>最適化のレベル</translation>
     </message>
     <message>
-      <source>GHS3D_PERMISSION_DENIED</source>
+      <source>HYBRID_PERMISSION_DENIED</source>
       <translation>ディレクトリを作成することはできません。</translation>
     </message>
     <message>
-      <source>GHS3D_STD_ARGS</source>
+      <source>HYBRID_STD_ARGS</source>
       <translation>パラメーター</translation>
     </message>
     <message>
-      <source>GHS3D_TITLE</source>
+      <source>HYBRID_TITLE</source>
       <translation>仮説の構築</translation>
     </message>
     <message>
-      <source>GHS3D_TO_MESH_HOLES</source>
+      <source>HYBRID_TO_MESH_HOLES</source>
       <translation>メッシュの穴</translation>
     </message>
     <message>
-      <source>GHS3D_TO_MAKE_DOMAIN_GROUPS</source>
+      <source>HYBRID_TO_MAKE_DOMAIN_GROUPS</source>
       <translation>ドメインのグループを確認するには</translation>
     </message>
     <message>
@@ -100,7 +100,7 @@
       <translation>GEF 補正を使用してください。</translation>
     </message>
     <message>
-      <source>GHS3D_GRADATION</source>
+      <source>HYBRID_GRADATION</source>
       <translation>ボリュームのグラデーション</translation>
     </message>
     <message>
@@ -128,107 +128,107 @@
       <translation>作業ディレクトリ</translation>
     </message>
     <message>
-      <source>GHS3D_ENFORCED_VERTICES</source>
+      <source>HYBRID_ENFORCED_VERTICES</source>
       <translation>交差点</translation>
     </message>
     <message>
-      <source>GHS3D_ENFORCED_MESHES</source>
+      <source>HYBRID_ENFORCED_MESHES</source>
       <translation>制約メッシュ</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_NAME_COLUMN</source>
+      <source>HYBRID_ENF_NAME_COLUMN</source>
       <translation>名前</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_VER_X_COLUMN</source>
+      <source>HYBRID_ENF_VER_X_COLUMN</source>
       <translation>X</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_VER_Y_COLUMN</source>
+      <source>HYBRID_ENF_VER_Y_COLUMN</source>
       <translation>そこ</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_VER_Z_COLUMN</source>
+      <source>HYBRID_ENF_VER_Z_COLUMN</source>
       <translation>Z</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_SIZE_COLUMN</source>
+      <source>HYBRID_ENF_SIZE_COLUMN</source>
       <translation>サイズ</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_ENTRY_COLUMN</source>
+      <source>HYBRID_ENF_ENTRY_COLUMN</source>
       <translation>ポイント ID</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_MESH_CONSTRAINT_COLUMN</source>
+      <source>HYBRID_ENF_MESH_CONSTRAINT_COLUMN</source>
       <translation>制約</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_VER_COMPOUND_COLUMN</source>
+      <source>HYBRID_ENF_VER_COMPOUND_COLUMN</source>
       <translation>複合</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_GROUP_COLUMN</source>
+      <source>HYBRID_ENF_GROUP_COLUMN</source>
       <translation>グループ</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_SELECT_VERTEX</source>
+      <source>HYBRID_ENF_SELECT_VERTEX</source>
       <translation>・ ポイント (s) の選択</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_SELECT_MESH</source>
+      <source>HYBRID_ENF_SELECT_MESH</source>
       <translation>1 つを選択/メッシュ (s)</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_VER_X_LABEL</source>
+      <source>HYBRID_ENF_VER_X_LABEL</source>
       <translation>X:</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_VER_Y_LABEL</source>
+      <source>HYBRID_ENF_VER_Y_LABEL</source>
       <translation>Y:</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_VER_Z_LABEL</source>
+      <source>HYBRID_ENF_VER_Z_LABEL</source>
       <translation>Z:</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_MESH_CONSTRAINT_LABEL</source>
+      <source>HYBRID_ENF_MESH_CONSTRAINT_LABEL</source>
       <translation>制約:</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_MESH_CONSTRAINT_NODE</source>
+      <source>HYBRID_ENF_MESH_CONSTRAINT_NODE</source>
       <translation>節点</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_MESH_CONSTRAINT_EDGE</source>
+      <source>HYBRID_ENF_MESH_CONSTRAINT_EDGE</source>
       <translation>セグメント</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_MESH_CONSTRAINT_FACE</source>
+      <source>HYBRID_ENF_MESH_CONSTRAINT_FACE</source>
       <translation>Faces</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_SIZE_LABEL</source>
+      <source>HYBRID_ENF_SIZE_LABEL</source>
       <translation>サイズ:</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_GROUP_LABEL</source>
+      <source>HYBRID_ENF_GROUP_LABEL</source>
       <translation>グループ:</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_ADD</source>
+      <source>HYBRID_ENF_ADD</source>
       <translation>追加</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_REMOVE</source>
+      <source>HYBRID_ENF_REMOVE</source>
       <translation>削除</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_VER_INFO</source>
+      <source>HYBRID_ENF_VER_INFO</source>
       <translation>&lt;b&gt;注意&lt;/b&gt;: 交差ポイント関連ジオメトリなしメッシュが考慮されます。</translation>
     </message>
     <message>
-      <source>GHS3D_ENF_MESH_INFO</source>
+      <source>HYBRID_ENF_MESH_INFO</source>
       <translation>&lt;b&gt;注意&lt;/b&gt;: 要素制約の関連付けられたジオメトリなしメッシュ考慮されます。</translation>
     </message>
   </context>

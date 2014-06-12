@@ -18,12 +18,12 @@
 //
 
 // ---
-// File    : GHS3DPluginGUI_Dlg.cxx
+// File    : HYBRIDPluginGUI_Dlg.cxx
 // Authors : Renaud NEDELEC (OCC)
 // ---
 //
 
-#include "GHS3DPluginGUI_Dlg.h"
+#include "HYBRIDPluginGUI_Dlg.h"
 
 #include <QFileDialog>
 
@@ -31,15 +31,15 @@
 
 
 //////////////////////////////////////////
-// GHS3DPluginGUI_AdvWidget
+// HYBRIDPluginGUI_AdvWidget
 //////////////////////////////////////////
 
-GHS3DPluginGUI_AdvWidget::GHS3DPluginGUI_AdvWidget( QWidget* parent, Qt::WindowFlags f )
+HYBRIDPluginGUI_AdvWidget::HYBRIDPluginGUI_AdvWidget( QWidget* parent, Qt::WindowFlags f )
 : QWidget( parent, f )
 {
   setupUi( this );
 }
 
-GHS3DPluginGUI_AdvWidget::~GHS3DPluginGUI_AdvWidget()
+HYBRIDPluginGUI_AdvWidget::~HYBRIDPluginGUI_AdvWidget()
 {
 }

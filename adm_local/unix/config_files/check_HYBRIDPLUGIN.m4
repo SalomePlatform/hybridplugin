@@ -17,62 +17,62 @@ dnl
 dnl See http://www.salome-platform.org/ or email : webmaster.salome@opencascade.com
 dnl
 
-#  Check availability of GHS3DPLUGIN binary distribution
+#  Check availability of HYBRIDPLUGIN binary distribution
 #
 #  Author : Marc Tajchman (CEA, 2002)
 #------------------------------------------------------------
 
-AC_DEFUN([CHECK_GHS3DPLUGIN],[
+AC_DEFUN([CHECK_HYBRIDPLUGIN],[
 
-GHS3DPLUGIN_LDFLAGS=""
-GHS3DPLUGIN_CXXFLAGS=""
+HYBRIDPLUGIN_LDFLAGS=""
+HYBRIDPLUGIN_CXXFLAGS=""
 
 AC_CHECKING(for GHS3dPlugin)
 
 GHS3dPlugin_ok=no
 
 AC_ARG_WITH(ghs,
-	    --with-ghs3dPlugin=DIR  root directory path of GHS3DPLUGIN build or installation,
-	    GHS3DPLUGIN_DIR="$withval",GHS3DPLUGIN_DIR="")
+	    --with-hybridPlugin=DIR  root directory path of HYBRIDPLUGIN build or installation,
+	    HYBRIDPLUGIN_DIR="$withval",HYBRIDPLUGIN_DIR="")
 
-if test "x$GHS3DPLUGIN_DIR" = "x" ; then
+if test "x$HYBRIDPLUGIN_DIR" = "x" ; then
 
 # no --with-gui-dir option used
 
-  if test "x$GHS3DPLUGIN_ROOT_DIR" != "x" ; then
+  if test "x$HYBRIDPLUGIN_ROOT_DIR" != "x" ; then
 
     # SALOME_ROOT_DIR environment variable defined
-    GHS3DPLUGIN_DIR=$GHS3DPLUGIN_ROOT_DIR
+    HYBRIDPLUGIN_DIR=$HYBRIDPLUGIN_ROOT_DIR
 
   else
 
     # search Salome binaries in PATH variable
-    AC_PATH_PROG(TEMP, libGHS3DEngine.so)
+    AC_PATH_PROG(TEMP, libHYBRIDEngine.so)
     if test "x$TEMP" != "x" ; then
-      GHS3DPLUGIN_DIR=`dirname $TEMP`
+      HYBRIDPLUGIN_DIR=`dirname $TEMP`
     fi
 
   fi
 
 fi
 
-if test -f ${GHS3DPLUGIN_DIR}/lib/salome/libGHS3DEngine.so  ; then
+if test -f ${HYBRIDPLUGIN_DIR}/lib/salome/libHYBRIDEngine.so  ; then
   GHS3dPlugin_ok=yes
-  AC_MSG_RESULT(Using GHS3DPLUGIN module distribution in ${GHS3DPLUGIN_DIR})
+  AC_MSG_RESULT(Using HYBRIDPLUGIN module distribution in ${HYBRIDPLUGIN_DIR})
 
-  if test "x$GHS3DPLUGIN_ROOT_DIR" == "x" ; then
-    GHS3DPLUGIN_ROOT_DIR=${GHS3DPLUGIN_DIR}
+  if test "x$HYBRIDPLUGIN_ROOT_DIR" == "x" ; then
+    HYBRIDPLUGIN_ROOT_DIR=${HYBRIDPLUGIN_DIR}
   fi
-  GHS3DPLUGIN_CXXFLAGS+=-I${GHS3DPLUGIN_ROOT_DIR}/include/salome
-  GHS3DPLUGIN_LDFLAGS+=-L${GHS3DPLUGIN_ROOT_DIR}/lib${LIB_LOCATION_SUFFIX}/salome
-  AC_SUBST(GHS3DPLUGIN_ROOT_DIR)
-  AC_SUBST(GHS3DPLUGIN_LDFLAGS)
-  AC_SUBST(GHS3DPLUGIN_CXXFLAGS)
+  HYBRIDPLUGIN_CXXFLAGS+=-I${HYBRIDPLUGIN_ROOT_DIR}/include/salome
+  HYBRIDPLUGIN_LDFLAGS+=-L${HYBRIDPLUGIN_ROOT_DIR}/lib${LIB_LOCATION_SUFFIX}/salome
+  AC_SUBST(HYBRIDPLUGIN_ROOT_DIR)
+  AC_SUBST(HYBRIDPLUGIN_LDFLAGS)
+  AC_SUBST(HYBRIDPLUGIN_CXXFLAGS)
 else
-  AC_MSG_WARN("Cannot find compiled GHS3DPLUGIN module distribution")
+  AC_MSG_WARN("Cannot find compiled HYBRIDPLUGIN module distribution")
 fi
   
-AC_MSG_RESULT(for GHS3DPLUGIN: $GHS3dPlugin_ok)
+AC_MSG_RESULT(for HYBRIDPLUGIN: $GHS3dPlugin_ok)
  
 ])dnl
  

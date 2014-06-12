@@ -17,11 +17,11 @@
 // See http://www.salome-platform.org/ or email : webmaster.salome@opencascade.com
 //
 
-// File      : GHS3DPlugin_Hypothesis_i.cxx
+// File      : HYBRIDPlugin_Hypothesis_i.cxx
 // Created   : Wed Apr  2 13:53:01 2008
 // Author    : Edward AGAPOV (eap)
 //
-#include "GHS3DPlugin_Hypothesis_i.hxx"
+#include "HYBRIDPlugin_Hypothesis_i.hxx"
 
 #include "SMESH_Gen.hxx"
 #include "SMESH_PythonDump.hxx"
@@ -45,35 +45,35 @@
 // #include CORBA_SERVER_HEADER(SALOMEDS)
 
 //=======================================================================
-//function : GHS3DPlugin_Hypothesis_i
+//function : HYBRIDPlugin_Hypothesis_i
 //=======================================================================
 
-GHS3DPlugin_Hypothesis_i::GHS3DPlugin_Hypothesis_i (PortableServer::POA_ptr thePOA,
+HYBRIDPlugin_Hypothesis_i::HYBRIDPlugin_Hypothesis_i (PortableServer::POA_ptr thePOA,
                                                     int                     theStudyId,
                                                     ::SMESH_Gen*            theGenImpl)
   : SALOME::GenericObj_i( thePOA ), 
     SMESH_Hypothesis_i( thePOA )
 {
-  MESSAGE( "GHS3DPlugin_Hypothesis_i::GHS3DPlugin_Hypothesis_i" );
-  myBaseImpl = new ::GHS3DPlugin_Hypothesis (theGenImpl->GetANewId(),
+  MESSAGE( "HYBRIDPlugin_Hypothesis_i::HYBRIDPlugin_Hypothesis_i" );
+  myBaseImpl = new ::HYBRIDPlugin_Hypothesis (theGenImpl->GetANewId(),
                                               theStudyId,
                                               theGenImpl);
 }
 
 //=======================================================================
-//function : ~GHS3DPlugin_Hypothesis_i
+//function : ~HYBRIDPlugin_Hypothesis_i
 //=======================================================================
 
-GHS3DPlugin_Hypothesis_i::~GHS3DPlugin_Hypothesis_i()
+HYBRIDPlugin_Hypothesis_i::~HYBRIDPlugin_Hypothesis_i()
 {
-  MESSAGE( "GHS3DPlugin_Hypothesis_i::~GHS3DPlugin_Hypothesis_i" );
+  MESSAGE( "HYBRIDPlugin_Hypothesis_i::~HYBRIDPlugin_Hypothesis_i" );
 }
 
 //=======================================================================
 //function : SetToMeshHoles
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis_i::SetToMeshHoles(CORBA::Boolean toMesh)
+void HYBRIDPlugin_Hypothesis_i::SetToMeshHoles(CORBA::Boolean toMesh)
 {
   ASSERT(myBaseImpl);
   this->GetImpl()->SetToMeshHoles(toMesh);
@@ -84,7 +84,7 @@ void GHS3DPlugin_Hypothesis_i::SetToMeshHoles(CORBA::Boolean toMesh)
 //function : GetToMeshHoles
 //=======================================================================
 
-CORBA::Boolean GHS3DPlugin_Hypothesis_i::GetToMeshHoles()
+CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetToMeshHoles()
 {
   ASSERT(myBaseImpl);
   return this->GetImpl()->GetToMeshHoles();
@@ -94,7 +94,7 @@ CORBA::Boolean GHS3DPlugin_Hypothesis_i::GetToMeshHoles()
 //function : SetToMakeGroupsOfDomains
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis_i::SetToMakeGroupsOfDomains(CORBA::Boolean toMakeGroups)
+void HYBRIDPlugin_Hypothesis_i::SetToMakeGroupsOfDomains(CORBA::Boolean toMakeGroups)
 {
   ASSERT(myBaseImpl);
   this->GetImpl()->SetToMakeGroupsOfDomains(toMakeGroups);
@@ -105,7 +105,7 @@ void GHS3DPlugin_Hypothesis_i::SetToMakeGroupsOfDomains(CORBA::Boolean toMakeGro
 //function : GetToMakeGroupsOfDomains
 //=======================================================================
 
-CORBA::Boolean GHS3DPlugin_Hypothesis_i::GetToMakeGroupsOfDomains()
+CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetToMakeGroupsOfDomains()
 {
   ASSERT(myBaseImpl);
   return this->GetImpl()->GetToMakeGroupsOfDomains();
@@ -115,7 +115,7 @@ CORBA::Boolean GHS3DPlugin_Hypothesis_i::GetToMakeGroupsOfDomains()
 //function : SetMaximumMemory
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis_i::SetMaximumMemory(CORBA::Double MB)
+void HYBRIDPlugin_Hypothesis_i::SetMaximumMemory(CORBA::Double MB)
    throw ( SALOME::SALOME_Exception )
 {
   if ( MB == 0 )
@@ -129,7 +129,7 @@ void GHS3DPlugin_Hypothesis_i::SetMaximumMemory(CORBA::Double MB)
 //function : GetMaximumMemory
 //=======================================================================
 
-CORBA::Double GHS3DPlugin_Hypothesis_i::GetMaximumMemory()
+CORBA::Double HYBRIDPlugin_Hypothesis_i::GetMaximumMemory()
 {
   ASSERT(myBaseImpl);
   return this->GetImpl()->GetMaximumMemory();
@@ -139,7 +139,7 @@ CORBA::Double GHS3DPlugin_Hypothesis_i::GetMaximumMemory()
 //function : SetInitialMemory
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis_i::SetInitialMemory(CORBA::Double MB)
+void HYBRIDPlugin_Hypothesis_i::SetInitialMemory(CORBA::Double MB)
   throw ( SALOME::SALOME_Exception )
 {
   if ( MB == 0 )
@@ -153,7 +153,7 @@ void GHS3DPlugin_Hypothesis_i::SetInitialMemory(CORBA::Double MB)
 //function : GetInitialMemory
 //=======================================================================
 
-CORBA::Double GHS3DPlugin_Hypothesis_i::GetInitialMemory()
+CORBA::Double HYBRIDPlugin_Hypothesis_i::GetInitialMemory()
 {
   ASSERT(myBaseImpl);
   return this->GetImpl()->GetInitialMemory();
@@ -163,13 +163,13 @@ CORBA::Double GHS3DPlugin_Hypothesis_i::GetInitialMemory()
 //function : SetOptimizationLevel
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis_i::SetOptimizationLevel(CORBA::Short level)
+void HYBRIDPlugin_Hypothesis_i::SetOptimizationLevel(CORBA::Short level)
   throw ( SALOME::SALOME_Exception )
 {
-  ::GHS3DPlugin_Hypothesis::OptimizationLevel l =
-      (::GHS3DPlugin_Hypothesis::OptimizationLevel) level;
-  if ( l < ::GHS3DPlugin_Hypothesis::None ||
-       l > ::GHS3DPlugin_Hypothesis::Strong )
+  ::HYBRIDPlugin_Hypothesis::OptimizationLevel l =
+      (::HYBRIDPlugin_Hypothesis::OptimizationLevel) level;
+  if ( l < ::HYBRIDPlugin_Hypothesis::None ||
+       l > ::HYBRIDPlugin_Hypothesis::Strong )
     THROW_SALOME_CORBA_EXCEPTION( "Invalid optimization level",SALOME::BAD_PARAM );
     
   ASSERT(myBaseImpl);
@@ -181,7 +181,7 @@ void GHS3DPlugin_Hypothesis_i::SetOptimizationLevel(CORBA::Short level)
 //function : GetOptimizationLevel
 //=======================================================================
 
-CORBA::Short GHS3DPlugin_Hypothesis_i::GetOptimizationLevel()
+CORBA::Short HYBRIDPlugin_Hypothesis_i::GetOptimizationLevel()
 {
   ASSERT(myBaseImpl);
   return this->GetImpl()->GetOptimizationLevel();
@@ -191,7 +191,7 @@ CORBA::Short GHS3DPlugin_Hypothesis_i::GetOptimizationLevel()
 //function : SetWorkingDirectory
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis_i::SetWorkingDirectory(const char* path) throw ( SALOME::SALOME_Exception )
+void HYBRIDPlugin_Hypothesis_i::SetWorkingDirectory(const char* path) throw ( SALOME::SALOME_Exception )
 {
   if (!path )
     THROW_SALOME_CORBA_EXCEPTION( "Null working directory",SALOME::BAD_PARAM );
@@ -203,7 +203,7 @@ void GHS3DPlugin_Hypothesis_i::SetWorkingDirectory(const char* path) throw ( SAL
 #else
   if ( lastChar != '/' ) file += '/';
 #endif
-  file += "GHS3D.log";
+  file += "HYBRID.log";
   SMESH_Mesh_i::PrepareForWriting (file.c_str());
 
   ASSERT(myBaseImpl);
@@ -215,7 +215,7 @@ void GHS3DPlugin_Hypothesis_i::SetWorkingDirectory(const char* path) throw ( SAL
 //function : GetWorkingDirectory
 //=======================================================================
 
-char* GHS3DPlugin_Hypothesis_i::GetWorkingDirectory()
+char* HYBRIDPlugin_Hypothesis_i::GetWorkingDirectory()
 {
   ASSERT(myBaseImpl);
   return CORBA::string_dup( this->GetImpl()->GetWorkingDirectory().c_str() );
@@ -225,7 +225,7 @@ char* GHS3DPlugin_Hypothesis_i::GetWorkingDirectory()
 //function : SetKeepFiles
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis_i::SetKeepFiles(CORBA::Boolean toKeep)
+void HYBRIDPlugin_Hypothesis_i::SetKeepFiles(CORBA::Boolean toKeep)
 {
   ASSERT(myBaseImpl);
   this->GetImpl()->SetKeepFiles(toKeep);
@@ -236,7 +236,7 @@ void GHS3DPlugin_Hypothesis_i::SetKeepFiles(CORBA::Boolean toKeep)
 //function : GetKeepFiles
 //=======================================================================
 
-CORBA::Boolean GHS3DPlugin_Hypothesis_i::GetKeepFiles()
+CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetKeepFiles()
 {
   ASSERT(myBaseImpl);
   return this->GetImpl()->GetKeepFiles();
@@ -246,7 +246,7 @@ CORBA::Boolean GHS3DPlugin_Hypothesis_i::GetKeepFiles()
 //function : SetVerboseLevel
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis_i::SetVerboseLevel(CORBA::Short level)
+void HYBRIDPlugin_Hypothesis_i::SetVerboseLevel(CORBA::Short level)
   throw ( SALOME::SALOME_Exception )
 {
   if (level < 0 || level > 10 )
@@ -261,7 +261,7 @@ void GHS3DPlugin_Hypothesis_i::SetVerboseLevel(CORBA::Short level)
 //function : GetVerboseLevel
 //=======================================================================
 
-CORBA::Short GHS3DPlugin_Hypothesis_i::GetVerboseLevel()
+CORBA::Short HYBRIDPlugin_Hypothesis_i::GetVerboseLevel()
 {
   ASSERT(myBaseImpl);
   return this->GetImpl()->GetVerboseLevel();
@@ -271,7 +271,7 @@ CORBA::Short GHS3DPlugin_Hypothesis_i::GetVerboseLevel()
 //function : SetToCreateNewNodes
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis_i::SetToCreateNewNodes(CORBA::Boolean toCreate)
+void HYBRIDPlugin_Hypothesis_i::SetToCreateNewNodes(CORBA::Boolean toCreate)
 {
   ASSERT(myBaseImpl);
   this->GetImpl()->SetToCreateNewNodes(toCreate);
@@ -282,7 +282,7 @@ void GHS3DPlugin_Hypothesis_i::SetToCreateNewNodes(CORBA::Boolean toCreate)
 //function : GetToCreateNewNodes
 //=======================================================================
 
-CORBA::Boolean GHS3DPlugin_Hypothesis_i::GetToCreateNewNodes()
+CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetToCreateNewNodes()
 {
   ASSERT(myBaseImpl);
   return this->GetImpl()->GetToCreateNewNodes();
@@ -292,7 +292,7 @@ CORBA::Boolean GHS3DPlugin_Hypothesis_i::GetToCreateNewNodes()
 //function : SetToUseBoundaryRecoveryVersion
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis_i::SetToUseBoundaryRecoveryVersion(CORBA::Boolean toUse)
+void HYBRIDPlugin_Hypothesis_i::SetToUseBoundaryRecoveryVersion(CORBA::Boolean toUse)
 {
   ASSERT(myBaseImpl);
   this->GetImpl()->SetToUseBoundaryRecoveryVersion(toUse);
@@ -303,7 +303,7 @@ void GHS3DPlugin_Hypothesis_i::SetToUseBoundaryRecoveryVersion(CORBA::Boolean to
 //function : GetToUseBoundaryRecoveryVersion
 //=======================================================================
 
-CORBA::Boolean GHS3DPlugin_Hypothesis_i::GetToUseBoundaryRecoveryVersion()
+CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetToUseBoundaryRecoveryVersion()
 {
   ASSERT(myBaseImpl);
   return this->GetImpl()->GetToUseBoundaryRecoveryVersion();
@@ -313,7 +313,7 @@ CORBA::Boolean GHS3DPlugin_Hypothesis_i::GetToUseBoundaryRecoveryVersion()
 //function : SetFEMCorrection
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis_i::SetFEMCorrection(CORBA::Boolean toUseFem)
+void HYBRIDPlugin_Hypothesis_i::SetFEMCorrection(CORBA::Boolean toUseFem)
 {
   ASSERT(myBaseImpl);
   this->GetImpl()->SetFEMCorrection(toUseFem);
@@ -324,7 +324,7 @@ void GHS3DPlugin_Hypothesis_i::SetFEMCorrection(CORBA::Boolean toUseFem)
 //function : GetFEMCorrection
 //=======================================================================
 
-CORBA::Boolean GHS3DPlugin_Hypothesis_i::GetFEMCorrection()
+CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetFEMCorrection()
 {
   ASSERT(myBaseImpl);
   return this->GetImpl()->GetFEMCorrection();
@@ -334,7 +334,7 @@ CORBA::Boolean GHS3DPlugin_Hypothesis_i::GetFEMCorrection()
 //function : SetToRemoveCentralPoint
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis_i::SetToRemoveCentralPoint(CORBA::Boolean toRemove)
+void HYBRIDPlugin_Hypothesis_i::SetToRemoveCentralPoint(CORBA::Boolean toRemove)
 {
   ASSERT(myBaseImpl);
   this->GetImpl()->SetToRemoveCentralPoint(toRemove);
@@ -345,7 +345,7 @@ void GHS3DPlugin_Hypothesis_i::SetToRemoveCentralPoint(CORBA::Boolean toRemove)
 //function : GetToRemoveCentralPoint
 //=======================================================================
 
-CORBA::Boolean GHS3DPlugin_Hypothesis_i::GetToRemoveCentralPoint()
+CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetToRemoveCentralPoint()
 {
   ASSERT(myBaseImpl);
   return this->GetImpl()->GetToRemoveCentralPoint();
@@ -355,7 +355,7 @@ CORBA::Boolean GHS3DPlugin_Hypothesis_i::GetToRemoveCentralPoint()
 //function : SetTextOption
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis_i::SetTextOption(const char* option)
+void HYBRIDPlugin_Hypothesis_i::SetTextOption(const char* option)
 {
   ASSERT(myBaseImpl);
   this->GetImpl()->SetTextOption(option);
@@ -366,7 +366,7 @@ void GHS3DPlugin_Hypothesis_i::SetTextOption(const char* option)
 //function : GetTextOption
 //=======================================================================
 
-char* GHS3DPlugin_Hypothesis_i::GetTextOption()
+char* HYBRIDPlugin_Hypothesis_i::GetTextOption()
 {
   ASSERT(myBaseImpl);
   return CORBA::string_dup( this->GetImpl()->GetTextOption().c_str() );
@@ -376,7 +376,7 @@ char* GHS3DPlugin_Hypothesis_i::GetTextOption()
 //function : SetToRemoveCentralPoint
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis_i::SetGradation(CORBA::Double gradation)
+void HYBRIDPlugin_Hypothesis_i::SetGradation(CORBA::Double gradation)
 {
   if (gradation <= 1)
     THROW_SALOME_CORBA_EXCEPTION( "The volumic gradation must be > 1",SALOME::BAD_PARAM );
@@ -391,7 +391,7 @@ void GHS3DPlugin_Hypothesis_i::SetGradation(CORBA::Double gradation)
 //function : GetToRemoveCentralPoint
 //=======================================================================
 
-CORBA::Double GHS3DPlugin_Hypothesis_i::GetGradation()
+CORBA::Double HYBRIDPlugin_Hypothesis_i::GetGradation()
 {
   ASSERT(myBaseImpl);
   return this->GetImpl()->GetGradation();
@@ -401,7 +401,7 @@ CORBA::Double GHS3DPlugin_Hypothesis_i::GetGradation()
 //function : SetStandardOutputLog
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis_i::SetStandardOutputLog(CORBA::Boolean logInStandardOutput)
+void HYBRIDPlugin_Hypothesis_i::SetStandardOutputLog(CORBA::Boolean logInStandardOutput)
 {
   ASSERT(myBaseImpl);
   this->GetImpl()->SetStandardOutputLog(logInStandardOutput);
@@ -412,7 +412,7 @@ void GHS3DPlugin_Hypothesis_i::SetStandardOutputLog(CORBA::Boolean logInStandard
 //function : GetStandardOutputLog
 //=======================================================================
 
-CORBA::Boolean GHS3DPlugin_Hypothesis_i::GetStandardOutputLog()
+CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetStandardOutputLog()
 {
   ASSERT(myBaseImpl);
   return this->GetImpl()->GetStandardOutputLog();
@@ -422,7 +422,7 @@ CORBA::Boolean GHS3DPlugin_Hypothesis_i::GetStandardOutputLog()
 //function : SetRemoveLogOnSuccess
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis_i::SetRemoveLogOnSuccess(CORBA::Boolean removeLogOnSuccess)
+void HYBRIDPlugin_Hypothesis_i::SetRemoveLogOnSuccess(CORBA::Boolean removeLogOnSuccess)
 {
   ASSERT(myBaseImpl);
   this->GetImpl()->SetRemoveLogOnSuccess(removeLogOnSuccess);
@@ -433,7 +433,7 @@ void GHS3DPlugin_Hypothesis_i::SetRemoveLogOnSuccess(CORBA::Boolean removeLogOnS
 //function : GetRemoveLogOnSuccess
 //=======================================================================
 
-CORBA::Boolean GHS3DPlugin_Hypothesis_i::GetRemoveLogOnSuccess()
+CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetRemoveLogOnSuccess()
 {
   ASSERT(myBaseImpl);
   return this->GetImpl()->GetRemoveLogOnSuccess();
@@ -443,35 +443,35 @@ CORBA::Boolean GHS3DPlugin_Hypothesis_i::GetRemoveLogOnSuccess()
 //function : SetEnforcedVertex
 //=======================================================================
 
-bool GHS3DPlugin_Hypothesis_i::SetEnforcedVertex(CORBA::Double x, CORBA::Double y, CORBA::Double z, CORBA::Double size)
+bool HYBRIDPlugin_Hypothesis_i::SetEnforcedVertex(CORBA::Double x, CORBA::Double y, CORBA::Double z, CORBA::Double size)
     throw (SALOME::SALOME_Exception) {
   ASSERT(myBaseImpl);
   MESSAGE("IDL : SetEnforcedVertex( "<< x << ", " << y << ", " << z << ", " << size << ")");
   return p_SetEnforcedVertex(size, x, y, z);
 }
 
-bool GHS3DPlugin_Hypothesis_i::SetEnforcedVertexNamed(CORBA::Double x, CORBA::Double y, CORBA::Double z, CORBA::Double size, const char* theVertexName)
+bool HYBRIDPlugin_Hypothesis_i::SetEnforcedVertexNamed(CORBA::Double x, CORBA::Double y, CORBA::Double z, CORBA::Double size, const char* theVertexName)
     throw (SALOME::SALOME_Exception) {
   ASSERT(myBaseImpl);
   MESSAGE("IDL : SetEnforcedVertexNamed( "<< x << ", " << y << ", " << z << ", " << size << ", " << theVertexName << ")");
   return p_SetEnforcedVertex(size, x, y, z, theVertexName, "", "");
 }
 
-bool GHS3DPlugin_Hypothesis_i::SetEnforcedVertexWithGroup(CORBA::Double x, CORBA::Double y, CORBA::Double z, CORBA::Double size, const char* theGroupName)
+bool HYBRIDPlugin_Hypothesis_i::SetEnforcedVertexWithGroup(CORBA::Double x, CORBA::Double y, CORBA::Double z, CORBA::Double size, const char* theGroupName)
     throw (SALOME::SALOME_Exception) {
   ASSERT(myBaseImpl);
   MESSAGE("IDL : SetEnforcedVertexWithGroup( "<< x << ", " << y << ", " << z << ", " << size << ", " << theGroupName << ")");
   return p_SetEnforcedVertex(size, x, y, z, "", "", theGroupName);
 }
 
-bool GHS3DPlugin_Hypothesis_i::SetEnforcedVertexNamedWithGroup(CORBA::Double x, CORBA::Double y, CORBA::Double z, CORBA::Double size, const char* theVertexName, const char* theGroupName)
+bool HYBRIDPlugin_Hypothesis_i::SetEnforcedVertexNamedWithGroup(CORBA::Double x, CORBA::Double y, CORBA::Double z, CORBA::Double size, const char* theVertexName, const char* theGroupName)
     throw (SALOME::SALOME_Exception) {
   ASSERT(myBaseImpl);
   MESSAGE("IDL : SetEnforcedVertexNamedWithGroup( "<< x << ", " << y << ", " << z << ", " << size << ", " << theVertexName << ", " << theGroupName << ")");
   return p_SetEnforcedVertex(size, x, y, z, theVertexName, "", theGroupName);
 }
 
-bool GHS3DPlugin_Hypothesis_i::SetEnforcedVertexGeom(GEOM::GEOM_Object_ptr theVertex, CORBA::Double size)
+bool HYBRIDPlugin_Hypothesis_i::SetEnforcedVertexGeom(GEOM::GEOM_Object_ptr theVertex, CORBA::Double size)
     throw (SALOME::SALOME_Exception) {
   ASSERT(myBaseImpl);
   
@@ -517,7 +517,7 @@ bool GHS3DPlugin_Hypothesis_i::SetEnforcedVertexGeom(GEOM::GEOM_Object_ptr theVe
   return p_SetEnforcedVertex(size, x, y, z, theVertexName.c_str(), theVertexEntry.c_str(), "", isCompound);
 }
 
-bool GHS3DPlugin_Hypothesis_i::SetEnforcedVertexGeomWithGroup(GEOM::GEOM_Object_ptr theVertex, CORBA::Double size, const char* theGroupName)
+bool HYBRIDPlugin_Hypothesis_i::SetEnforcedVertexGeomWithGroup(GEOM::GEOM_Object_ptr theVertex, CORBA::Double size, const char* theGroupName)
     throw (SALOME::SALOME_Exception) {
   ASSERT(myBaseImpl);
   
@@ -563,7 +563,7 @@ bool GHS3DPlugin_Hypothesis_i::SetEnforcedVertexGeomWithGroup(GEOM::GEOM_Object_
   return p_SetEnforcedVertex(size, x, y, z, theVertexName.c_str(), theVertexEntry.c_str(), theGroupName, isCompound);
 }
 
-bool GHS3DPlugin_Hypothesis_i:: p_SetEnforcedVertex(CORBA::Double size, CORBA::Double x, CORBA::Double y, CORBA::Double z,
+bool HYBRIDPlugin_Hypothesis_i:: p_SetEnforcedVertex(CORBA::Double size, CORBA::Double x, CORBA::Double y, CORBA::Double z,
                                                    const char* theVertexName, const char* theVertexEntry, const char* theGroupName,
                                                    CORBA::Boolean isCompound)
     throw (SALOME::SALOME_Exception) {
@@ -571,8 +571,8 @@ bool GHS3DPlugin_Hypothesis_i:: p_SetEnforcedVertex(CORBA::Double size, CORBA::D
   MESSAGE("IDL : p_SetEnforcedVertex(" << size << ", " << x << ", " << y << ", " << z << ", \"" << theVertexName << "\", \"" << theVertexEntry << "\", \"" << theGroupName << "\", " << isCompound<< ")");
   bool newValue = false;
 
-  ::GHS3DPlugin_Hypothesis::TCoordsGHS3DEnforcedVertexMap coordsList;
-  ::GHS3DPlugin_Hypothesis::TGeomEntryGHS3DEnforcedVertexMap enfVertexEntryList;
+  ::HYBRIDPlugin_Hypothesis::TCoordsHYBRIDEnforcedVertexMap coordsList;
+  ::HYBRIDPlugin_Hypothesis::TGeomEntryHYBRIDEnforcedVertexMap enfVertexEntryList;
   if (string(theVertexEntry).empty()) {
     coordsList = this->GetImpl()->_GetEnforcedVerticesByCoords();
     std::vector<double> coords;
@@ -585,7 +585,7 @@ bool GHS3DPlugin_Hypothesis_i:: p_SetEnforcedVertex(CORBA::Double size, CORBA::D
     }
     else {
       MESSAGE("Coords already found, compare names");
-      ::GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertex *enfVertex = this->GetImpl()->GetEnforcedVertex(x, y, z);
+      ::HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertex *enfVertex = this->GetImpl()->GetEnforcedVertex(x, y, z);
       if ((enfVertex->name != theVertexName) || (enfVertex->groupName != theGroupName) || (enfVertex->size != size)) {
         MESSAGE("The names or size are different: update");
 //          this->GetImpl()->ClearEnforcedVertex(theFaceEntry, x, y, z);
@@ -614,14 +614,14 @@ bool GHS3DPlugin_Hypothesis_i:: p_SetEnforcedVertex(CORBA::Double size, CORBA::D
   else {
 //   if (isCompound || (!isCompound && !string(theVertexEntry).empty())) {
     enfVertexEntryList = this->GetImpl()->_GetEnforcedVerticesByEntry();
-//     ::BLSURFPlugin_Hypothesis::TGeomEntryGHS3DEnforcedVertexMap::const_iterator it = enfVertexEntryList.find(theVertexEntry);
+//     ::BLSURFPlugin_Hypothesis::TGeomEntryHYBRIDEnforcedVertexMap::const_iterator it = enfVertexEntryList.find(theVertexEntry);
     if ( enfVertexEntryList.find(theVertexEntry) == enfVertexEntryList.end()) {
       MESSAGE("Geom entry not found: add it in enfVertexEntryList");
       newValue = true;
     }
     else {
       MESSAGE("Geom entry already found, compare names");
-      ::GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertex *enfVertex = this->GetImpl()->GetEnforcedVertex(theVertexEntry);
+      ::HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertex *enfVertex = this->GetImpl()->GetEnforcedVertex(theVertexEntry);
       if ((enfVertex->name != theVertexName) || (enfVertex->groupName != theGroupName) || (enfVertex->size != size)) {
         MESSAGE("The names or size are different: update");
 //          this->GetImpl()->ClearEnforcedVertex(theFaceEntry, x, y, z);
@@ -651,7 +651,7 @@ bool GHS3DPlugin_Hypothesis_i:: p_SetEnforcedVertex(CORBA::Double size, CORBA::D
 //function : GetEnforcedVertex
 //=======================================================================
 
-CORBA::Double GHS3DPlugin_Hypothesis_i::GetEnforcedVertex(CORBA::Double x, CORBA::Double y, CORBA::Double z)
+CORBA::Double HYBRIDPlugin_Hypothesis_i::GetEnforcedVertex(CORBA::Double x, CORBA::Double y, CORBA::Double z)
   throw (SALOME::SALOME_Exception)
 {
   ASSERT(myBaseImpl);
@@ -664,7 +664,7 @@ CORBA::Double GHS3DPlugin_Hypothesis_i::GetEnforcedVertex(CORBA::Double x, CORBA
     SALOME::ExceptionStruct ExDescription;
     ExDescription.text = ex.what();
     ExDescription.type = SALOME::BAD_PARAM;
-    ExDescription.sourceFile = "GHS3DPlugin_Hypothesis_i.cxx";
+    ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
     ExDescription.lineNumber = 513;
     throw SALOME::SALOME_Exception(ExDescription);
   }
@@ -677,7 +677,7 @@ CORBA::Double GHS3DPlugin_Hypothesis_i::GetEnforcedVertex(CORBA::Double x, CORBA
 //function : GetEnforcedVertex
 //=======================================================================
 
-CORBA::Double GHS3DPlugin_Hypothesis_i::GetEnforcedVertexGeom(GEOM::GEOM_Object_ptr theVertex)
+CORBA::Double HYBRIDPlugin_Hypothesis_i::GetEnforcedVertexGeom(GEOM::GEOM_Object_ptr theVertex)
   throw (SALOME::SALOME_Exception)
 {
   ASSERT(myBaseImpl);
@@ -715,7 +715,7 @@ CORBA::Double GHS3DPlugin_Hypothesis_i::GetEnforcedVertexGeom(GEOM::GEOM_Object_
     SALOME::ExceptionStruct ExDescription;
     ExDescription.text = ex.what();
     ExDescription.type = SALOME::BAD_PARAM;
-    ExDescription.sourceFile = "GHS3DPlugin_Hypothesis_i.cxx";
+    ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
     ExDescription.lineNumber = 538;
     throw SALOME::SALOME_Exception(ExDescription);
   }
@@ -728,25 +728,25 @@ CORBA::Double GHS3DPlugin_Hypothesis_i::GetEnforcedVertexGeom(GEOM::GEOM_Object_
 //function : GetEnforcedVertices
 //=======================================================================
 
-GHS3DPlugin::GHS3DEnforcedVertexList* GHS3DPlugin_Hypothesis_i::GetEnforcedVertices()
+HYBRIDPlugin::HYBRIDEnforcedVertexList* HYBRIDPlugin_Hypothesis_i::GetEnforcedVertices()
 {
   ASSERT(myBaseImpl);
-  GHS3DPlugin::GHS3DEnforcedVertexList_var result = new GHS3DPlugin::GHS3DEnforcedVertexList();
+  HYBRIDPlugin::HYBRIDEnforcedVertexList_var result = new HYBRIDPlugin::HYBRIDEnforcedVertexList();
 
-  const ::GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertexList enfVertexList = this->GetImpl()->_GetEnforcedVertices();
+  const ::HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertexList enfVertexList = this->GetImpl()->_GetEnforcedVertices();
   result->length( enfVertexList.size() );
 
-  ::GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertexList::const_iterator it = enfVertexList.begin();
+  ::HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertexList::const_iterator it = enfVertexList.begin();
 
   for (int i = 0 ; it != enfVertexList.end(); ++it, ++i ) {
-    ::GHS3DPlugin_Hypothesis::TGHS3DEnforcedVertex* currentVertex = (*it);
-    GHS3DPlugin::GHS3DEnforcedVertex_var enfVertex = new GHS3DPlugin::GHS3DEnforcedVertex();
+    ::HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertex* currentVertex = (*it);
+    HYBRIDPlugin::HYBRIDEnforcedVertex_var enfVertex = new HYBRIDPlugin::HYBRIDEnforcedVertex();
     // Name
     enfVertex->name = CORBA::string_dup(currentVertex->name.c_str());
     // Geom Vertex Entry
     enfVertex->geomEntry = CORBA::string_dup(currentVertex->geomEntry.c_str());
     // Coords
-    GHS3DPlugin::TCoords_var coords = new GHS3DPlugin::TCoords();
+    HYBRIDPlugin::TCoords_var coords = new HYBRIDPlugin::TCoords();
     coords->length(currentVertex->coords.size());
     for (int ind = 0; ind < currentVertex->coords.size(); ind++)
       coords[ind] = currentVertex->coords[ind];
@@ -770,7 +770,7 @@ GHS3DPlugin::GHS3DEnforcedVertexList* GHS3DPlugin_Hypothesis_i::GetEnforcedVerti
 //function : RemoveEnforcedVertex
 //=======================================================================
 
-bool GHS3DPlugin_Hypothesis_i::RemoveEnforcedVertex(CORBA::Double x, CORBA::Double y, CORBA::Double z)
+bool HYBRIDPlugin_Hypothesis_i::RemoveEnforcedVertex(CORBA::Double x, CORBA::Double y, CORBA::Double z)
   throw (SALOME::SALOME_Exception)
 {
   ASSERT(myBaseImpl);
@@ -783,7 +783,7 @@ bool GHS3DPlugin_Hypothesis_i::RemoveEnforcedVertex(CORBA::Double x, CORBA::Doub
     SALOME::ExceptionStruct ExDescription;
     ExDescription.text = ex.what();
     ExDescription.type = SALOME::BAD_PARAM;
-    ExDescription.sourceFile = "GHS3DPlugin_Hypothesis_i.cxx";
+    ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
     ExDescription.lineNumber = 625;
     throw SALOME::SALOME_Exception(ExDescription);
   }
@@ -792,7 +792,7 @@ bool GHS3DPlugin_Hypothesis_i::RemoveEnforcedVertex(CORBA::Double x, CORBA::Doub
   }
 }
 
-bool GHS3DPlugin_Hypothesis_i::RemoveEnforcedVertexGeom(GEOM::GEOM_Object_ptr theVertex)
+bool HYBRIDPlugin_Hypothesis_i::RemoveEnforcedVertexGeom(GEOM::GEOM_Object_ptr theVertex)
   throw (SALOME::SALOME_Exception)
 {
   ASSERT(myBaseImpl);
@@ -828,7 +828,7 @@ bool GHS3DPlugin_Hypothesis_i::RemoveEnforcedVertexGeom(GEOM::GEOM_Object_ptr th
     SALOME::ExceptionStruct ExDescription;
     ExDescription.text = ex.what();
     ExDescription.type = SALOME::BAD_PARAM;
-    ExDescription.sourceFile = "GHS3DPlugin_Hypothesis_i.cxx";
+    ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
     ExDescription.lineNumber = 648;
     throw SALOME::SALOME_Exception(ExDescription);
   }
@@ -841,7 +841,7 @@ bool GHS3DPlugin_Hypothesis_i::RemoveEnforcedVertexGeom(GEOM::GEOM_Object_ptr th
 //function : ClearEnforcedVertices
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis_i::ClearEnforcedVertices()
+void HYBRIDPlugin_Hypothesis_i::ClearEnforcedVertices()
 {
   ASSERT(myBaseImpl);
   this->GetImpl()->ClearEnforcedVertices();
@@ -852,7 +852,7 @@ void GHS3DPlugin_Hypothesis_i::ClearEnforcedVertices()
 //function : ClearEnforcedMeshes
 //=======================================================================
 
-void GHS3DPlugin_Hypothesis_i::ClearEnforcedMeshes()
+void HYBRIDPlugin_Hypothesis_i::ClearEnforcedMeshes()
 {
   ASSERT(myBaseImpl);
   this->GetImpl()->ClearEnforcedMeshes();
@@ -863,19 +863,19 @@ void GHS3DPlugin_Hypothesis_i::ClearEnforcedMeshes()
 //function : GetEnforcedMeshes
 //=======================================================================
 
-GHS3DPlugin::GHS3DEnforcedMeshList* GHS3DPlugin_Hypothesis_i::GetEnforcedMeshes()
+HYBRIDPlugin::HYBRIDEnforcedMeshList* HYBRIDPlugin_Hypothesis_i::GetEnforcedMeshes()
 {
   ASSERT(myBaseImpl);
-  GHS3DPlugin::GHS3DEnforcedMeshList_var result = new GHS3DPlugin::GHS3DEnforcedMeshList();
+  HYBRIDPlugin::HYBRIDEnforcedMeshList_var result = new HYBRIDPlugin::HYBRIDEnforcedMeshList();
 
-  const ::GHS3DPlugin_Hypothesis::TGHS3DEnforcedMeshList enfMeshList = this->GetImpl()->_GetEnforcedMeshes();
+  const ::HYBRIDPlugin_Hypothesis::THYBRIDEnforcedMeshList enfMeshList = this->GetImpl()->_GetEnforcedMeshes();
   result->length( enfMeshList.size() );
 
-  ::GHS3DPlugin_Hypothesis::TGHS3DEnforcedMeshList::const_iterator it = enfMeshList.begin();
+  ::HYBRIDPlugin_Hypothesis::THYBRIDEnforcedMeshList::const_iterator it = enfMeshList.begin();
 
   for (int i = 0 ; it != enfMeshList.end(); ++it, ++i ) {
-    ::GHS3DPlugin_Hypothesis::TGHS3DEnforcedMesh* currentMesh = (*it);
-    GHS3DPlugin::GHS3DEnforcedMesh_var enfMesh = new GHS3DPlugin::GHS3DEnforcedMesh();
+    ::HYBRIDPlugin_Hypothesis::THYBRIDEnforcedMesh* currentMesh = (*it);
+    HYBRIDPlugin::HYBRIDEnforcedMesh_var enfMesh = new HYBRIDPlugin::HYBRIDEnforcedMesh();
     // Name
     enfMesh->name = CORBA::string_dup(currentMesh->name.c_str());
     // Mesh Entry
@@ -896,16 +896,16 @@ GHS3DPlugin::GHS3DEnforcedMeshList* GHS3DPlugin_Hypothesis_i::GetEnforcedMeshes(
 /*!
  * \brief Adds enforced elements of type elementType using another mesh/sub-mesh/mesh group theSource. The elements will be grouped in theGroupName.
  */
-bool GHS3DPlugin_Hypothesis_i::SetEnforcedMeshWithGroup(SMESH::SMESH_IDSource_ptr theSource, SMESH::ElementType theType, const char* theGroupName)
+bool HYBRIDPlugin_Hypothesis_i::SetEnforcedMeshWithGroup(SMESH::SMESH_IDSource_ptr theSource, SMESH::ElementType theType, const char* theGroupName)
   throw (SALOME::SALOME_Exception)
 {
-// #if GHS3D_VERSION >= 42
+// #if HYBRID_VERSION >= 42
   return p_SetEnforcedMesh(theSource, theType, "", theGroupName);
 // #else
 //   SALOME::ExceptionStruct ExDescription;
-//   ExDescription.text = "Bad version of GHS3D. It must >= 4.2.";
+//   ExDescription.text = "Bad version of HYBRID. It must >= 4.2.";
 //   ExDescription.type = SALOME::BAD_PARAM;
-//   ExDescription.sourceFile = "GHS3DPlugin_Hypothesis_i.cxx";
+//   ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
 //   ExDescription.lineNumber = 719;
 //   throw SALOME::SALOME_Exception(ExDescription);
 // #endif
@@ -914,17 +914,17 @@ bool GHS3DPlugin_Hypothesis_i::SetEnforcedMeshWithGroup(SMESH::SMESH_IDSource_pt
 /*!
  * \brief Adds enforced elements of type elementType using another mesh/sub-mesh/mesh group theSource.
  */
-bool GHS3DPlugin_Hypothesis_i::SetEnforcedMesh(SMESH::SMESH_IDSource_ptr theSource, SMESH::ElementType theType)
+bool HYBRIDPlugin_Hypothesis_i::SetEnforcedMesh(SMESH::SMESH_IDSource_ptr theSource, SMESH::ElementType theType)
   throw (SALOME::SALOME_Exception)
 {
-//   MESSAGE("GHS3DPlugin_Hypothesis_i::SetEnforcedMesh");
-// #if GHS3D_VERSION >= 42
+//   MESSAGE("HYBRIDPlugin_Hypothesis_i::SetEnforcedMesh");
+// #if HYBRID_VERSION >= 42
   return p_SetEnforcedMesh(theSource, theType);
 // #else
 //   SALOME::ExceptionStruct ExDescription;
-//   ExDescription.text = "Bad version of GHS3D. It must >= 4.2.";
+//   ExDescription.text = "Bad version of HYBRID. It must >= 4.2.";
 //   ExDescription.type = SALOME::BAD_PARAM;
-//   ExDescription.sourceFile = "GHS3DPlugin_Hypothesis_i.cxx";
+//   ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
 //   ExDescription.lineNumber = 750;
 //   throw SALOME::SALOME_Exception(ExDescription);
 // #endif
@@ -933,16 +933,16 @@ bool GHS3DPlugin_Hypothesis_i::SetEnforcedMesh(SMESH::SMESH_IDSource_ptr theSour
 /*!
  * \brief OBSOLETE FUNCTION - Adds enforced elements of type elementType using another mesh/sub-mesh/mesh group theSource and a size. The elements will be grouped in theGroupName.
  */
-bool GHS3DPlugin_Hypothesis_i::SetEnforcedMeshSizeWithGroup(SMESH::SMESH_IDSource_ptr theSource, SMESH::ElementType theType, double theSize, const char* theGroupName)
+bool HYBRIDPlugin_Hypothesis_i::SetEnforcedMeshSizeWithGroup(SMESH::SMESH_IDSource_ptr theSource, SMESH::ElementType theType, double theSize, const char* theGroupName)
   throw (SALOME::SALOME_Exception)
 {
-// #if GHS3D_VERSION >= 42
+// #if HYBRID_VERSION >= 42
   return p_SetEnforcedMesh(theSource, theType, "", theGroupName);
 // #else
 //   SALOME::ExceptionStruct ExDescription;
-//   ExDescription.text = "Bad version of GHS3D. It must >= 4.2.";
+//   ExDescription.text = "Bad version of HYBRID. It must >= 4.2.";
 //   ExDescription.type = SALOME::BAD_PARAM;
-//   ExDescription.sourceFile = "GHS3DPlugin_Hypothesis_i.cxx";
+//   ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
 //   ExDescription.lineNumber = 750;
 //   throw SALOME::SALOME_Exception(ExDescription);
 // #endif
@@ -951,25 +951,25 @@ bool GHS3DPlugin_Hypothesis_i::SetEnforcedMeshSizeWithGroup(SMESH::SMESH_IDSourc
 /*!
  * \brief OBSOLETE FUNCTION - Adds enforced elements of type elementType using another mesh/sub-mesh/mesh group theSource and a size.
  */
-bool GHS3DPlugin_Hypothesis_i::SetEnforcedMeshSize(SMESH::SMESH_IDSource_ptr theSource, SMESH::ElementType theType, double theSize)
+bool HYBRIDPlugin_Hypothesis_i::SetEnforcedMeshSize(SMESH::SMESH_IDSource_ptr theSource, SMESH::ElementType theType, double theSize)
   throw (SALOME::SALOME_Exception)
 {
-// #if GHS3D_VERSION >= 42
+// #if HYBRID_VERSION >= 42
   return p_SetEnforcedMesh(theSource, theType);
 // #else
 //   SALOME::ExceptionStruct ExDescription;
-//   ExDescription.text = "Bad version of GHS3D. It must >= 4.2.";
+//   ExDescription.text = "Bad version of HYBRID. It must >= 4.2.";
 //   ExDescription.type = SALOME::BAD_PARAM;
-//   ExDescription.sourceFile = "GHS3DPlugin_Hypothesis_i.cxx";
+//   ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
 //   ExDescription.lineNumber = 750;
 //   throw SALOME::SALOME_Exception(ExDescription);
 // #endif
 }
 
-bool GHS3DPlugin_Hypothesis_i::p_SetEnforcedMesh(SMESH::SMESH_IDSource_ptr theSource, SMESH::ElementType theType, const char* theName, const char* theGroupName)
+bool HYBRIDPlugin_Hypothesis_i::p_SetEnforcedMesh(SMESH::SMESH_IDSource_ptr theSource, SMESH::ElementType theType, const char* theName, const char* theGroupName)
   throw (SALOME::SALOME_Exception)
 {
-  MESSAGE("GHS3DPlugin_Hypothesis_i::p_SetEnforcedMesh");
+  MESSAGE("HYBRIDPlugin_Hypothesis_i::p_SetEnforcedMesh");
   ASSERT(myBaseImpl);
   
   if (CORBA::is_nil( theSource ))
@@ -977,7 +977,7 @@ bool GHS3DPlugin_Hypothesis_i::p_SetEnforcedMesh(SMESH::SMESH_IDSource_ptr theSo
     SALOME::ExceptionStruct ExDescription;
     ExDescription.text = "The source mesh CORBA object is NULL";
     ExDescription.type = SALOME::BAD_PARAM;
-    ExDescription.sourceFile = "GHS3DPlugin_Hypothesis_i.cxx";
+    ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
     ExDescription.lineNumber = 840;
     throw SALOME::SALOME_Exception(ExDescription);
   }
@@ -1007,7 +1007,7 @@ bool GHS3DPlugin_Hypothesis_i::p_SetEnforcedMesh(SMESH::SMESH_IDSource_ptr theSo
 //     SALOME::ExceptionStruct ExDescription;
 //     ExDescription.text = "The source mesh has bad type";
 //     ExDescription.type = SALOME::BAD_PARAM;
-//     ExDescription.sourceFile = "GHS3DPlugin_Hypothesis_i.cxx";
+//     ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
 //     ExDescription.lineNumber = 840;
 //     throw SALOME::SALOME_Exception(ExDescription);
   }
@@ -1043,7 +1043,7 @@ bool GHS3DPlugin_Hypothesis_i::p_SetEnforcedMesh(SMESH::SMESH_IDSource_ptr theSo
       SALOME::ExceptionStruct ExDescription;
       ExDescription.text = ex.what();
       ExDescription.type = SALOME::BAD_PARAM;
-      ExDescription.sourceFile = "GHS3DPlugin_Hypothesis_i.cxx";
+      ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
       ExDescription.lineNumber = 840;
       throw SALOME::SALOME_Exception(ExDescription);
     }
@@ -1070,7 +1070,7 @@ bool GHS3DPlugin_Hypothesis_i::p_SetEnforcedMesh(SMESH::SMESH_IDSource_ptr theSo
       SALOME::ExceptionStruct ExDescription;
       ExDescription.text = ex.what();
       ExDescription.type = SALOME::BAD_PARAM;
-      ExDescription.sourceFile = "GHS3DPlugin_Hypothesis_i.cxx";
+      ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
       ExDescription.lineNumber = 840;
       throw SALOME::SALOME_Exception(ExDescription);
     }
@@ -1097,7 +1097,7 @@ bool GHS3DPlugin_Hypothesis_i::p_SetEnforcedMesh(SMESH::SMESH_IDSource_ptr theSo
       SALOME::ExceptionStruct ExDescription;
       ExDescription.text = ex.what();
       ExDescription.type = SALOME::BAD_PARAM;
-      ExDescription.sourceFile = "GHS3DPlugin_Hypothesis_i.cxx";
+      ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
       ExDescription.lineNumber = 840;
       throw SALOME::SALOME_Exception(ExDescription);
     }
@@ -1113,9 +1113,9 @@ bool GHS3DPlugin_Hypothesis_i::p_SetEnforcedMesh(SMESH::SMESH_IDSource_ptr theSo
  */
 //=============================================================================
 
-::GHS3DPlugin_Hypothesis* GHS3DPlugin_Hypothesis_i::GetImpl()
+::HYBRIDPlugin_Hypothesis* HYBRIDPlugin_Hypothesis_i::GetImpl()
 {
-  return (::GHS3DPlugin_Hypothesis*)myBaseImpl;
+  return (::HYBRIDPlugin_Hypothesis*)myBaseImpl;
 }
 
 //================================================================================
@@ -1124,7 +1124,7 @@ bool GHS3DPlugin_Hypothesis_i::p_SetEnforcedMesh(SMESH::SMESH_IDSource_ptr theSo
  */
 //================================================================================  
 
-CORBA::Boolean GHS3DPlugin_Hypothesis_i::IsDimSupported( SMESH::Dimension type )
+CORBA::Boolean HYBRIDPlugin_Hypothesis_i::IsDimSupported( SMESH::Dimension type )
 {
   return type == SMESH::DIM_3D;
 }

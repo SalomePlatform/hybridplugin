@@ -21,7 +21,7 @@
 # Common packages
 ##
 SET(SUBDIRS_COMMON
-  GHS3DPlugin
+  HYBRIDPlugin
 )
 
 IF(SALOME_BUILD_GUI)

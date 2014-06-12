@@ -32,7 +32,7 @@ INCLUDE_DIRECTORIES(
   ${OMNIORB_INCLUDE_DIR}
   ${CMAKE_CURRENT_BINARY_DIR}
   ${PROJECT_BINARY_DIR}/idl
-  ${PROJECT_SOURCE_DIR}/src/GHS3DPlugin
+  ${PROJECT_SOURCE_DIR}/src/HYBRIDPlugin
 )
 
 # additional preprocessor / compiler flags
@@ -56,23 +56,23 @@ SET(_link_LIBRARIES
   ${GUI_qtx}
   ${GUI_SalomeApp}
   ${CAS_KERNEL}
-  SalomeIDLGHS3DPLUGIN
+  SalomeIDLHYBRIDPLUGIN
 )
 
 # --- headers ---
 
 # header files / to be processed by moc
 SET(_moc_HEADERS
-  GHS3DPluginGUI_HypothesisCreator.h
-  GHS3DPluginGUI_Dlg.h
+  HYBRIDPluginGUI_HypothesisCreator.h
+  HYBRIDPluginGUI_Dlg.h
 )
 
 # header files / no moc processed
 SET(_other_HEADERS
-  GHS3DPluginGUI_Enums.h
+  HYBRIDPluginGUI_Enums.h
 )
 
-SET(GHS3DPluginGUI_HEADERS ${_moc_HEADERS} ${_other_HEADERS})
+SET(HYBRIDPluginGUI_HEADERS ${_moc_HEADERS} ${_other_HEADERS})
 
 # --- sources ---
 
@@ -81,37 +81,37 @@ QT4_WRAP_CPP(_moc_SOURCES ${_moc_HEADERS})
 
 # sources / static
 SET(_other_SOURCES
-  GHS3DPluginGUI.cxx
-  GHS3DPluginGUI_HypothesisCreator.cxx
-  GHS3DPluginGUI_AdvWidget.cxx
+  HYBRIDPluginGUI.cxx
+  HYBRIDPluginGUI_HypothesisCreator.cxx
+  HYBRIDPluginGUI_AdvWidget.cxx
 )
 
 # --- resources ---
 
 # resource files / to be processed by lrelease
 SET(_ts_RESOURCES
-  GHS3DPlugin_images.ts
-  GHS3DPlugin_msg_en.ts
-  GHS3DPlugin_msg_fr.ts
-  GHS3DPlugin_msg_ja.ts
+  HYBRIDPlugin_images.ts
+  HYBRIDPlugin_msg_en.ts
+  HYBRIDPlugin_msg_fr.ts
+  HYBRIDPlugin_msg_ja.ts
 )
 
 # resource files / to be processed by uic
 SET(_uic_files
-  GHS3DPluginGUI_AdvWidget_QTD.ui
+  HYBRIDPluginGUI_AdvWidget_QTD.ui
 )
 
 # header files / uic wrappings
 QT4_WRAP_UI(_uic_HEADERS ${_uic_files})
 
 # sources / to compile
-SET(GHS3DPluginGUI_SOURCES ${_other_SOURCES} ${_moc_SOURCES} ${_uic_HEADERS})
+SET(HYBRIDPluginGUI_SOURCES ${_other_SOURCES} ${_moc_SOURCES} ${_uic_HEADERS})
 
 # --- rules ---
 
-ADD_LIBRARY(GHS3DPluginGUI ${GHS3DPluginGUI_SOURCES})
-TARGET_LINK_LIBRARIES(GHS3DPluginGUI ${_link_LIBRARIES} )
-INSTALL(TARGETS GHS3DPluginGUI EXPORT ${PROJECT_NAME}TargetGroup DESTINATION ${SALOME_INSTALL_LIBS})
+ADD_LIBRARY(HYBRIDPluginGUI ${HYBRIDPluginGUI_SOURCES})
+TARGET_LINK_LIBRARIES(HYBRIDPluginGUI ${_link_LIBRARIES} )
+INSTALL(TARGETS HYBRIDPluginGUI EXPORT ${PROJECT_NAME}TargetGroup DESTINATION ${SALOME_INSTALL_LIBS})
 
-INSTALL(FILES ${GHS3DPluginGUI_HEADERS} DESTINATION ${SALOME_INSTALL_HEADERS})
-QT4_INSTALL_TS_RESOURCES("${_ts_RESOURCES}" "${SALOME_GHS3DPLUGIN_INSTALL_RES_DATA}")
+INSTALL(FILES ${HYBRIDPluginGUI_HEADERS} DESTINATION ${SALOME_INSTALL_HEADERS})
+QT4_INSTALL_TS_RESOURCES("${_ts_RESOURCES}" "${SALOME_HYBRIDPLUGIN_INSTALL_RES_DATA}")

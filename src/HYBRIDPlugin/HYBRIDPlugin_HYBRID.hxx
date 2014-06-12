@@ -18,13 +18,13 @@
 //
 
 //=============================================================================
-// File      : GHS3DPlugin_GHS3D.hxx
+// File      : HYBRIDPlugin_HYBRID.hxx
 // Author    : Edward AGAPOV, modified by Lioka RAZAFINDRAZAKA (CEA) 09/02/2007
 // Project   : SALOME
 //=============================================================================
 //
-#ifndef _GHS3DPlugin_GHS3D_HXX_
-#define _GHS3DPlugin_GHS3D_HXX_
+#ifndef _HYBRIDPlugin_HYBRID_HXX_
+#define _HYBRIDPlugin_HYBRID_HXX_
 
 #include "SMESH_Algo.hxx"
 #include "SMESH_Gen.hxx"
@@ -43,7 +43,7 @@ extern "C"
 #endif
 #define GMFDIMENSION 3
 
-class GHS3DPlugin_Hypothesis;
+class HYBRIDPlugin_Hypothesis;
 class SMDS_MeshNode;
 class SMESH_Mesh;
 class StdMeshers_ViscousLayers;
@@ -51,11 +51,11 @@ class TCollection_AsciiString;
 class _Ghs2smdsConvertor;
 class TopoDS_Shape;
 
-class GHS3DPlugin_GHS3D: public SMESH_3D_Algo
+class HYBRIDPlugin_HYBRID: public SMESH_3D_Algo
 {
 public:
-  GHS3DPlugin_GHS3D(int hypId, int studyId, SMESH_Gen* gen);
-  virtual ~GHS3DPlugin_GHS3D();
+  HYBRIDPlugin_HYBRID(int hypId, int studyId, SMESH_Gen* gen);
+  virtual ~HYBRIDPlugin_HYBRID();
 
   virtual bool CheckHypothesis(SMESH_Mesh&         aMesh,
                                const TopoDS_Shape& aShape,
@@ -79,10 +79,10 @@ public:
 
   bool         importGMFMesh(const char* aGMFFileName, SMESH_Mesh& aMesh);
 
-  static const char* Name() { return "GHS3D_3D"; }
+  static const char* Name() { return "HYBRID_3D"; }
 
 protected:
-  const GHS3DPlugin_Hypothesis*   _hyp;
+  const HYBRIDPlugin_Hypothesis*   _hyp;
   const StdMeshers_ViscousLayers* _viscousLayersHyp;
   std::string                     _genericName;
    
@@ -104,7 +104,7 @@ private:
 };
 
 /*!
- * \brief Convertor of GHS3D elements to SMDS ones
+ * \brief Convertor of HYBRID elements to SMDS ones
  */
 class _Ghs2smdsConvertor
 {

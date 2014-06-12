@@ -17,38 +17,38 @@
 // See http://www.salome-platform.org/ or email : webmaster.salome@opencascade.com
 //
 
-//  GHS3DPlugin : C++ implementation
-// File      : GHS3DPlugin_Hypothesis_i.hxx
+//  HYBRIDPlugin : C++ implementation
+// File      : HYBRIDPlugin_Hypothesis_i.hxx
 // Date      : 03/04/2006
 // Project   : SALOME
 //
-#ifndef _GHS3DPlugin_Hypothesis_i_HXX_
-#define _GHS3DPlugin_Hypothesis_i_HXX_
+#ifndef _HYBRIDPlugin_Hypothesis_i_HXX_
+#define _HYBRIDPlugin_Hypothesis_i_HXX_
 
-#include "GHS3DPlugin_Defs.hxx"
+#include "HYBRIDPlugin_Defs.hxx"
 
 #include <SALOMEconfig.h>
-#include CORBA_SERVER_HEADER(GHS3DPlugin_Algorithm)
+#include CORBA_SERVER_HEADER(HYBRIDPlugin_Algorithm)
 
 #include "SMESH_Hypothesis_i.hxx"
 #include "SMESH_Mesh_i.hxx"
-#include "GHS3DPlugin_Hypothesis.hxx"
+#include "HYBRIDPlugin_Hypothesis.hxx"
 
 class SMESH_Gen;
 
-// GHS3DPlugin parameters hypothesis
+// HYBRIDPlugin parameters hypothesis
 
-class GHS3DPLUGIN_EXPORT GHS3DPlugin_Hypothesis_i:
-  public virtual POA_GHS3DPlugin::GHS3DPlugin_Hypothesis,
+class HYBRIDPLUGIN_EXPORT HYBRIDPlugin_Hypothesis_i:
+  public virtual POA_HYBRIDPlugin::HYBRIDPlugin_Hypothesis,
   public virtual SMESH_Hypothesis_i
 {
  public:
   // Constructor
-  GHS3DPlugin_Hypothesis_i (PortableServer::POA_ptr thePOA,
+  HYBRIDPlugin_Hypothesis_i (PortableServer::POA_ptr thePOA,
                             int                     theStudyId,
                             ::SMESH_Gen*            theGenImpl);
   // Destructor
-  virtual ~GHS3DPlugin_Hypothesis_i();
+  virtual ~HYBRIDPlugin_Hypothesis_i();
 
   /*!
    * To mesh "holes" in a solid or not. Default is to mesh.
@@ -161,7 +161,7 @@ class GHS3DPLUGIN_EXPORT GHS3DPlugin_Hypothesis_i:
   CORBA::Double GetEnforcedVertexGeom(GEOM::GEOM_Object_ptr theVertex) throw (SALOME::SALOME_Exception);
   bool RemoveEnforcedVertex(CORBA::Double x, CORBA::Double y, CORBA::Double z) throw (SALOME::SALOME_Exception);
   bool RemoveEnforcedVertexGeom(GEOM::GEOM_Object_ptr theVertex) throw (SALOME::SALOME_Exception);
-  GHS3DPlugin::GHS3DEnforcedVertexList* GetEnforcedVertices();
+  HYBRIDPlugin::HYBRIDEnforcedVertexList* GetEnforcedVertices();
   void ClearEnforcedVertices();
   /*!
    * To set an enforced mesh
@@ -175,11 +175,11 @@ class GHS3DPLUGIN_EXPORT GHS3DPlugin_Hypothesis_i:
   bool SetEnforcedMeshSizeWithGroup(SMESH::SMESH_IDSource_ptr theSource, SMESH::ElementType elementType, double size, const char* theGroupName) throw (SALOME::SALOME_Exception);
   /* OBSOLETE FUNCTIONS */
 
-  GHS3DPlugin::GHS3DEnforcedMeshList* GetEnforcedMeshes();
+  HYBRIDPlugin::HYBRIDEnforcedMeshList* GetEnforcedMeshes();
   void ClearEnforcedMeshes();
 
   // Get implementation
-  ::GHS3DPlugin_Hypothesis* GetImpl();
+  ::HYBRIDPlugin_Hypothesis* GetImpl();
   
   // Verify whether hypothesis supports given entity type 
   CORBA::Boolean IsDimSupported( SMESH::Dimension type );
