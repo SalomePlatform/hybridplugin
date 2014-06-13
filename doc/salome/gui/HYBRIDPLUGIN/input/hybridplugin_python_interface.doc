@@ -14,7 +14,7 @@ Below you can see an example of usage of the HYBRIDPluginBuilder Python API for 
 -# \ref tui_hybrid_enforced_vertices
 -# \ref tui_hybrid_enforced_meshes
 
-\section tui_hybrid_basic Construction of Mesh using Ghs3D algorithm
+\section tui_hybrid_basic Construction of Mesh using MG-Hybrid algorithm
 
 \anchor example_BLSURFPlugin
 <h2>Example of mesh generation with HYBRID algorithm:</h2>

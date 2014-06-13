@@ -25,16 +25,16 @@ smesh =  smeshBuilder.New(salome.myStudy)
 box = geompy.MakeBoxDXDYDZ(200., 200., 200.)
 geompy.addToStudy(box, "box")
 # create a mesh on the box
-hybridMesh = smesh.Mesh(box,"box: Ghs3D and BLSurf mesh")
+hybridMesh = smesh.Mesh(box,"box: MG-Hybrid and BLSurf mesh")
 # create a BLSurf algorithm for faces
 hybridMesh.Triangle(algo=smeshBuilder.BLSURF)
 # compute the mesh
 hybridMesh.Compute()
 
 # Make a copy of the 2D mesh
-hybridMesh_wo_geometry = smesh.CopyMesh( hybridMesh, 'Ghs3D wo geometry', 0, 0)
+hybridMesh_wo_geometry = smesh.CopyMesh( hybridMesh, 'MG-Hybrid wo geometry', 0, 0)
 
-# create a Ghs3D algorithm and hypothesis and assign them to the mesh
+# create a MG-Hybrid algorithm and hypothesis and assign them to the mesh
 HYBRID = smesh.CreateHypothesis('HYBRID_3D', 'HYBRIDEngine')
 HYBRID_Parameters = smesh.CreateHypothesis('HYBRID_Parameters', 'HYBRIDEngine')
 hybridMesh.AddHypothesis( HYBRID )

@@ -14,7 +14,7 @@ box = geompy.MakeBoxDXDYDZ(200., 200., 200.)
 geompy.addToStudy(box, "box")
 
 # create a mesh on the box
-hybridMesh = smesh.Mesh(box,"box: Ghs3D and BLSurf mesh")
+hybridMesh = smesh.Mesh(box,"box: MG-Hybrid and BLSurf mesh")
 
 # create a BLSurf algorithm for faces
 BLSURF = hybridMesh.Triangle(algo=smeshBuilder.BLSURF)

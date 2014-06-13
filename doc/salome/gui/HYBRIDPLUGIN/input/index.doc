@@ -3,10 +3,10 @@
 \mainpage Introduction to HYBRIDPLUGIN
 
 \b HYBRIDPLUGIN plugin is destined for:
-- Meshing 3D geometric entities: volumes are split into tetrahedral (pyramidal) elements.
+- Meshing 3D geometric entities: volumes are split into tetrahedral and hexaheral elements.
 - Generating 3D meshes from 2D meshes (triangles and quadrangles), working without geometrical objects.
 
-\note HYBRIDPLUGIN plugin used HYBRID commercial mesher and require a
+\note HYBRIDPLUGIN plugin used MeshGems-Hybrid commercial mesher and require a
 license to be used within the Mesh module.
 
 To manage parameters of the HYBRIDPLUGIN use \subpage hybrid_hypo_page and \subpage additional_hypo_page

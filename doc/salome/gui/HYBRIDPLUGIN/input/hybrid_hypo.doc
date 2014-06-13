@@ -3,7 +3,7 @@
 \page hybrid_hypo_page HYBRID Parameters hypothesis
 
 \anchor hybrid_top
-HYBRID Parameters hypothesis works only with <b>Tetrahedron (HYBRID)</b> 
+HYBRID Parameters hypothesis works only with <b>MeshGems-Hybrid</b> 
 algorithm. This algorithm is a commercial software.
 
 To get a licence, visit http://www.distene.com/en/corp/eval-distene.html
@@ -16,6 +16,8 @@ To get a licence, visit http://www.distene.com/en/corp/eval-distene.html
 
 - <b>Name</b> - allows to define the name of the hypothesis (HYBRID 
 Parameters by default).
+
+<b>This section is obsolete... TODO!!!...</b>
 
 - <b>Mesh holes</b> - if checked, the algorithm will 
 create mesh in the holes inside a solid shape, else only the outermost
@@ -166,7 +168,7 @@ entirely into the solid mesh.
 - If a group name is given, the enforced elements will be added to
 the group. If the group does not exist, it is created.
 
-<br><b>See Also</b> a sample TUI Script of the \ref tui_hybrid "creation of a Ghs3D hypothesis", including enforced vertices and meshes.
+<br><b>See Also</b> a sample TUI Script of the \ref tui_hybrid "creation of a MG-Hybrid hypothesis", including enforced vertices and meshes.
 
 \ref hybrid_top "Back to top"
 

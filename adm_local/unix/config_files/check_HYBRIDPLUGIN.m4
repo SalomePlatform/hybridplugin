@@ -27,9 +27,9 @@ AC_DEFUN([CHECK_HYBRIDPLUGIN],[
 HYBRIDPLUGIN_LDFLAGS=""
 HYBRIDPLUGIN_CXXFLAGS=""
 
-AC_CHECKING(for GHS3dPlugin)
+AC_CHECKING(for HYBRIDPlugin)
 
-GHS3dPlugin_ok=no
+HYBRIDPlugin_ok=no
 
 AC_ARG_WITH(ghs,
 	    --with-hybridPlugin=DIR  root directory path of HYBRIDPLUGIN build or installation,
@@ -57,7 +57,7 @@ if test "x$HYBRIDPLUGIN_DIR" = "x" ; then
 fi
 
 if test -f ${HYBRIDPLUGIN_DIR}/lib/salome/libHYBRIDEngine.so  ; then
-  GHS3dPlugin_ok=yes
+  HYBRIDPlugin_ok=yes
   AC_MSG_RESULT(Using HYBRIDPLUGIN module distribution in ${HYBRIDPLUGIN_DIR})
 
   if test "x$HYBRIDPLUGIN_ROOT_DIR" == "x" ; then
@@ -72,7 +72,7 @@ else
   AC_MSG_WARN("Cannot find compiled HYBRIDPLUGIN module distribution")
 fi
   
-AC_MSG_RESULT(for HYBRIDPLUGIN: $GHS3dPlugin_ok)
+AC_MSG_RESULT(for HYBRIDPLUGIN: $HYBRIDPlugin_ok)
  
 ])dnl
  
