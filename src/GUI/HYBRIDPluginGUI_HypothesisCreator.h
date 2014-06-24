@@ -150,6 +150,14 @@ typedef struct
   short   myVerboseLevel;
   TEnfVertexList myEnforcedVertices;
   TEnfMeshList myEnforcedMeshes;
+  bool    myBoundaryLayersInward,
+          myElemGenTetraDominant,
+          myAddMultinormals,
+          mySmoothNormals;
+  double  myHeightFirstLayer,
+          myBoundaryLayersProgression,
+          myMultinormalsAngle;
+  short   myNbOfBoundaryLayers;
 } HYBRIDHypothesisData;
 
 /*!
@@ -215,8 +223,11 @@ private:
   QCheckBox*          myToMeshHolesCheck;
   QCheckBox*          myToMakeGroupsOfDomains;
   QComboBox*          myOptimizationLevelCombo;
-
-  QWidget*                  myAdvGroup;
+  QCheckBox*          myBoundaryLayersInwardCheck;
+  QCheckBox*          myElemGenTetraDominantCheck;
+  QCheckBox*          myAddMultinormalsCheck;
+  QCheckBox*          mySmoothNormals;
+  QWidget*            myAdvGroup;
   HYBRIDPluginGUI_AdvWidget* myAdvWidget;
   
   QWidget*            myEnfGroup;
@@ -245,9 +256,14 @@ private:
   QPushButton*        addEnfMeshButton;
   QPushButton*        removeEnfMeshButton;
   
-  GeomSelectionTools*     GeomToolSelected;
-//   SVTK_Selector*          mySelector;
-//   LightApp_SelectionMgr*  mySelectionMgr; /* User shape selection */
+  GeomSelectionTools* GeomToolSelected;
+  
+  SMESHGUI_SpinBox*   myHeightFirstLayerSpin;
+  QSpinBox*           myNbOfBoundaryLayersSpin;
+  SMESHGUI_SpinBox*   myBoundaryLayersProgressionSpin;
+  SMESHGUI_SpinBox*   myMultinormalsAngleSpin;
+  QCheckBox*          mySmoothNormalsCheck;
+
 };
 
 class EnforcedVertexTableWidgetDelegate : public QItemDelegate

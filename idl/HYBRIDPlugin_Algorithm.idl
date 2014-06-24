@@ -96,6 +96,58 @@ module HYBRIDPlugin
      */
     void SetOptimizationLevel(in short level) raises (SALOME::SALOME_Exception);
     short GetOptimizationLevel();
+
+
+    /*!
+     * To mesh Boundary Layers growing inward or outward.
+     * Default is inward.
+     */
+    void SetBoundaryLayersInward(in boolean toBoundaryLayersInward);
+    boolean GetBoundaryLayersInward();
+    /*!
+     * To mesh with element type Tetra Dominant or hexa Dominant in the boundary layers. 
+     * Default is Tetra Dominant.
+     */
+    void SetElemGenTetraDominant(in boolean toElemGenTetraDominant);
+    boolean GetElemGenTetraDominant();
+    /*!
+     * To mesh adding extra normals at opening ridges and corners.
+     * Default is no.
+     */
+    void SetAddMultinormals(in boolean toAddMultinormals);
+    boolean GetAddMultinormals();
+    /*!
+     * To mesh smoothing normals at closed ridges and corners.
+     * Default is no.
+     */
+    void SetSmoothNormals(in boolean toSmoothNormals);
+    boolean GetSmoothNormals();
+    /*!
+     * To set height of the first layer.
+     */
+    void SetHeightFirstLayer(in double HFL) raises (SALOME::SALOME_Exception);
+    double GetHeightFirstLayer();
+    /*!
+     * To set boundary layers coefficient of geometric progression.
+     * Default is 1.0
+     */
+    void SetBoundaryLayersProgression(in double BLP) raises (SALOME::SALOME_Exception);
+    double GetBoundaryLayersProgression();
+    /*!
+     * To set multinormals angle threshold at opening ridges.
+     * Default is 30.0
+     */
+    void SetMultinormalsAngle(in double MNA) raises (SALOME::SALOME_Exception);
+    double GetMultinormalsAngle();
+    /*!
+     * To set number of boundary layers.
+     * Default is 1
+     */
+    void SetNbOfBoundaryLayers(in short NBL) raises (SALOME::SALOME_Exception);
+    short GetNbOfBoundaryLayers();
+    
+ 
+
     /*!
      * Path to working directory
      */
@@ -181,8 +233,8 @@ module HYBRIDPlugin
     * Set/get/unset an enforced vertex (private method for GUI)
     */
     boolean p_SetEnforcedVertex(in double size, in double x, in double y, in double z,
-                             in string theVertexName, in string theVertexEntry, in string groupName,
-                             in boolean isCompound) raises (SALOME::SALOME_Exception);
+                                in string theVertexName, in string theVertexEntry, in string groupName,
+                                in boolean isCompound) raises (SALOME::SALOME_Exception);
     
     boolean SetEnforcedMesh(in SMESH::SMESH_IDSource theSource, in SMESH::ElementType elementType) raises (SALOME::SALOME_Exception);
     boolean SetEnforcedMeshWithGroup(in SMESH::SMESH_IDSource theSource, in SMESH::ElementType elementType, in string groupName) raises (SALOME::SALOME_Exception);

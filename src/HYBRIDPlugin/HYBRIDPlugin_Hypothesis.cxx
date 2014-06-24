@@ -46,6 +46,14 @@ HYBRIDPlugin_Hypothesis::HYBRIDPlugin_Hypothesis(int hypId, int studyId, SMESH_G
   myMaximumMemory(-1),
   myInitialMemory(-1),
   myOptimizationLevel(DefaultOptimizationLevel()),
+  myBoundaryLayersInward(DefaultBoundaryLayersInward()),
+  myElemGenTetraDominant(DefaultElemGenTetraDominant()),
+  myAddMultinormals(DefaultAddMultinormals()),
+  mySmoothNormals(DefaultSmoothNormals()),
+  myHeightFirstLayer(DefaultHeightFirstLayer()),
+  myBoundaryLayersProgression(DefaultBoundaryLayersProgression()),
+  myMultinormalsAngle(DefaultMultinormalsAngle()),
+  myNbOfBoundaryLayers(DefaultNbOfBoundaryLayers()),
   myWorkingDirectory(DefaultWorkingDirectory()),
   myKeepFiles(DefaultKeepFiles()),
   myVerboseLevel(DefaultVerboseLevel()),
@@ -195,6 +203,179 @@ HYBRIDPlugin_Hypothesis::OptimizationLevel HYBRIDPlugin_Hypothesis::GetOptimizat
 {
   return (OptimizationLevel) myOptimizationLevel;
 }
+
+
+//=======================================================================
+//function : SetBoundaryLayersInward
+//=======================================================================
+
+void HYBRIDPlugin_Hypothesis::SetBoundaryLayersInward(bool toBoundaryLayersInward)
+{
+  if ( myBoundaryLayersInward != toBoundaryLayersInward ) {
+    myBoundaryLayersInward = toBoundaryLayersInward;
+    NotifySubMeshesHypothesisModification();
+  }
+}
+
+//=======================================================================
+//function : GetBoundaryLayersInward
+//=======================================================================
+
+bool HYBRIDPlugin_Hypothesis::GetBoundaryLayersInward() const
+{
+  return myBoundaryLayersInward;
+}
+
+//=======================================================================
+//function : SetElemGenTetraDominant
+//=======================================================================
+
+void HYBRIDPlugin_Hypothesis::SetElemGenTetraDominant(bool toElemGenTetraDominant)
+{
+  if ( myElemGenTetraDominant != toElemGenTetraDominant ) {
+    myElemGenTetraDominant = toElemGenTetraDominant;
+    NotifySubMeshesHypothesisModification();
+  }
+}
+
+//=======================================================================
+//function : GetElemGenTetraDominant
+//=======================================================================
+
+bool HYBRIDPlugin_Hypothesis::GetElemGenTetraDominant() const
+{
+  return myElemGenTetraDominant;
+}
+
+//=======================================================================
+//function : SetAddMultinormals
+//=======================================================================
+
+void HYBRIDPlugin_Hypothesis::SetAddMultinormals(bool toAddMultinormals)
+{
+  if ( myAddMultinormals != toAddMultinormals ) {
+    myAddMultinormals = toAddMultinormals;
+    NotifySubMeshesHypothesisModification();
+  }
+}
+
+//=======================================================================
+//function : GetAddMultinormals
+//=======================================================================
+
+bool HYBRIDPlugin_Hypothesis::GetAddMultinormals() const
+{
+  return myAddMultinormals;
+}
+
+//=======================================================================
+//function : SetSmoothNormals
+//=======================================================================
+
+void HYBRIDPlugin_Hypothesis::SetSmoothNormals(bool toSmoothNormals)
+{
+  if ( mySmoothNormals != toSmoothNormals ) {
+    mySmoothNormals = toSmoothNormals;
+    NotifySubMeshesHypothesisModification();
+  }
+}
+
+//=======================================================================
+//function : GetSmoothNormals
+//=======================================================================
+
+bool HYBRIDPlugin_Hypothesis::GetSmoothNormals() const
+{
+  return mySmoothNormals;
+}
+
+//=======================================================================
+//function : SetHeightFirstLayer
+//=======================================================================
+
+void HYBRIDPlugin_Hypothesis::SetHeightFirstLayer(double toHeightFirstLayer)
+{
+  if ( myHeightFirstLayer != toHeightFirstLayer ) {
+    myHeightFirstLayer = toHeightFirstLayer;
+    NotifySubMeshesHypothesisModification();
+  }
+}
+
+//=======================================================================
+//function : GetHeightFirstLayer
+//=======================================================================
+
+double HYBRIDPlugin_Hypothesis::GetHeightFirstLayer() const
+{
+  return myHeightFirstLayer;
+}
+
+//=======================================================================
+//function : SetBoundaryLayersProgression
+//=======================================================================
+
+void HYBRIDPlugin_Hypothesis::SetBoundaryLayersProgression(double toBoundaryLayersProgression)
+{
+  if ( myBoundaryLayersProgression != toBoundaryLayersProgression ) {
+    myBoundaryLayersProgression = toBoundaryLayersProgression;
+    NotifySubMeshesHypothesisModification();
+  }
+}
+
+//=======================================================================
+//function : GetBoundaryLayersProgression
+//=======================================================================
+
+double HYBRIDPlugin_Hypothesis::GetBoundaryLayersProgression() const
+{
+  return myBoundaryLayersProgression;
+}
+
+//=======================================================================
+//function : SetMultinormalsAngle
+//=======================================================================
+
+void HYBRIDPlugin_Hypothesis::SetMultinormalsAngle(double toMultinormalsAngle)
+{
+  if ( myMultinormalsAngle != toMultinormalsAngle ) {
+    myMultinormalsAngle = toMultinormalsAngle;
+    NotifySubMeshesHypothesisModification();
+  }
+}
+
+//=======================================================================
+//function : GetMultinormalsAngle
+//=======================================================================
+
+double HYBRIDPlugin_Hypothesis::GetMultinormalsAngle() const
+{
+  return myMultinormalsAngle;
+}
+
+//=======================================================================
+//function : SetNbOfBoundaryLayers
+//=======================================================================
+
+void HYBRIDPlugin_Hypothesis::SetNbOfBoundaryLayers(short toNbOfBoundaryLayers)
+{
+  if ( myNbOfBoundaryLayers != toNbOfBoundaryLayers ) {
+    myNbOfBoundaryLayers = toNbOfBoundaryLayers;
+    NotifySubMeshesHypothesisModification();
+  }
+}
+
+//=======================================================================
+//function : GetMultinormalsAngle
+//=======================================================================
+
+short HYBRIDPlugin_Hypothesis::GetNbOfBoundaryLayers() const
+{
+  return myNbOfBoundaryLayers;
+}
+
+
+/////////////////////////////////////////////////////////////////////////
+
 
 //=======================================================================
 //function : SetWorkingDirectory
@@ -1008,6 +1189,69 @@ bool HYBRIDPlugin_Hypothesis::DefaultStandardOutputLog()
 //   return HYBRIDPlugin_Hypothesis::TID2SizeMap();
 // }
 
+//=======================================================================
+//function : DefaultBoundaryLayersInward
+//=======================================================================
+bool HYBRIDPlugin_Hypothesis::DefaultBoundaryLayersInward()
+{
+  return true;
+}
+
+//=======================================================================
+//function : DefaultElemGenTetraDominant
+//=======================================================================
+bool HYBRIDPlugin_Hypothesis::DefaultElemGenTetraDominant()
+{
+  return true;
+}
+
+//=======================================================================
+//function : DefaultAddMultinormals
+//=======================================================================
+bool HYBRIDPlugin_Hypothesis::DefaultAddMultinormals()
+{
+  return false;
+}
+
+//=======================================================================
+//function : DefaultSmoothNormals
+//=======================================================================
+bool HYBRIDPlugin_Hypothesis::DefaultSmoothNormals()
+{
+  return false;
+}
+
+//=======================================================================
+//function : DefaultHeightFirstLayer
+//=======================================================================
+double HYBRIDPlugin_Hypothesis::DefaultHeightFirstLayer()
+{
+  return 0.0; //or epsilon?
+}
+
+//=======================================================================
+//function : DefaultBoundaryLayersProgression
+//=======================================================================
+double HYBRIDPlugin_Hypothesis::DefaultBoundaryLayersProgression()
+{
+  return 1.0;
+}
+
+//=======================================================================
+//function : DefaultMultinormalsAngle
+//=======================================================================
+double HYBRIDPlugin_Hypothesis::DefaultMultinormalsAngle()
+{
+  return 30.0;
+}
+
+//=======================================================================
+//function : DefaultNbOfBoundaryLayers
+//=======================================================================
+short HYBRIDPlugin_Hypothesis::DefaultNbOfBoundaryLayers()
+{
+  return 1;
+}
 
 //=======================================================================
 //function : SaveTo
@@ -1015,22 +1259,22 @@ bool HYBRIDPlugin_Hypothesis::DefaultStandardOutputLog()
 
 std::ostream & HYBRIDPlugin_Hypothesis::SaveTo(std::ostream & save)
 {
-  save << (int) myToMeshHoles                 << " ";
-  save << myMaximumMemory                     << " ";
-  save << myInitialMemory                     << " ";
-  save << myOptimizationLevel                 << " ";
-  save << myWorkingDirectory                  << " ";
-  save << (int)myKeepFiles                    << " ";
-  save << myVerboseLevel                      << " ";
-  save << (int)myToCreateNewNodes             << " ";
-  save << (int)myToUseBoundaryRecoveryVersion << " ";
-  save << (int)myToUseFemCorrection           << " ";
-  save << (int)myToRemoveCentralPoint         << " ";
-  save << myGradation                         << " ";
-  save << myToMakeGroupsOfDomains             << " ";
+  save << (int) myBoundaryLayersInward << " ";
+  save << (int) myElemGenTetraDominant << " ";
+  save << (int) myAddMultinormals << " ";
+  save << (int) mySmoothNormals << " ";
+
+  save << myNbOfBoundaryLayers << " ";
+  save << myHeightFirstLayer << " ";
+  save << myBoundaryLayersProgression << " ";
+  save << myMultinormalsAngle << " ";
+
+  save << (int) myKeepFiles << " ";
+  save << myWorkingDirectory << " ";
+  save << myVerboseLevel << " ";
   if (!myTextOption.empty()) {
     save << "__OPTIONS_BEGIN__ ";
-    save << myTextOption                      << " ";
+    save << myTextOption << " ";
     save << "__OPTIONS_END__ ";
   }
   
@@ -1117,25 +1361,55 @@ std::istream & HYBRIDPlugin_Hypothesis::LoadFrom(std::istream & load)
 
   isOK = (load >> i);
   if (isOK)
-    myToMeshHoles = i;
-  else
-    load.clear(ios::badbit | load.rdstate());
-
-  isOK = (load >> d);
-  if (isOK)
-    myMaximumMemory = d;
-  else
-    load.clear(ios::badbit | load.rdstate());
-
-  isOK = (load >> d);
-  if (isOK)
-    myInitialMemory = d;
+    myBoundaryLayersInward = (bool) i;
   else
     load.clear(ios::badbit | load.rdstate());
 
   isOK = (load >> i);
   if (isOK)
-    myOptimizationLevel = i;
+    myElemGenTetraDominant = (bool) i;
+  else
+    load.clear(ios::badbit | load.rdstate());
+
+  isOK = (load >> i);
+  if (isOK)
+    myAddMultinormals = (bool) i;
+  else
+    load.clear(ios::badbit | load.rdstate());
+
+  isOK = (load >> i);
+  if (isOK)
+    mySmoothNormals = (bool) i;
+  else
+    load.clear(ios::badbit | load.rdstate());
+
+  isOK = (load >> i);
+  if (isOK)
+    myNbOfBoundaryLayers = (short) i;
+  else
+    load.clear(ios::badbit | load.rdstate());
+
+  isOK = (load >> d);
+  if (isOK)
+    myHeightFirstLayer = d;
+  else
+    load.clear(ios::badbit | load.rdstate());
+
+  isOK = (load >> d);
+  if (isOK)
+    myBoundaryLayersProgression = d;
+  else
+    load.clear(ios::badbit | load.rdstate());
+
+  isOK = (load >> d);
+  if (isOK)
+    myMultinormalsAngle = d;
+  else
+    load.clear(ios::badbit | load.rdstate());
+
+  isOK = (load >> i);
+  if (isOK)
+    myKeepFiles = (bool) i;
   else
     load.clear(ios::badbit | load.rdstate());
 
@@ -1167,35 +1441,6 @@ std::istream & HYBRIDPlugin_Hypothesis::LoadFrom(std::istream & load)
   else
     load.clear(ios::badbit | load.rdstate());
 
-  isOK = (load >> i);
-  if (isOK)
-    myToCreateNewNodes = (bool) i;
-  else
-    load.clear(ios::badbit | load.rdstate());
-
-  isOK = (load >> i);
-  if (isOK)
-    myToUseBoundaryRecoveryVersion = (bool) i;
-  else
-    load.clear(ios::badbit | load.rdstate());
-
-  isOK = (load >> i);
-  if (isOK)
-    myToUseFemCorrection = (bool) i;
-  else
-    load.clear(ios::badbit | load.rdstate());
-
-  isOK = (load >> i);
-  if (isOK)
-    myToRemoveCentralPoint = (bool) i;
-  else
-    load.clear(ios::badbit | load.rdstate());
-
-  isOK = (load >> d);
-  if (isOK)
-    myGradation = d;
-  else
-    load.clear(ios::badbit | load.rdstate());
 
   std::string separator;
   bool hasOptions = false;
@@ -1460,102 +1705,29 @@ std::string HYBRIDPlugin_Hypothesis::CommandToRun(const HYBRIDPlugin_Hypothesis*
 {
   TCollection_AsciiString cmd = GetExeName().c_str();
   // check if any option is overridden by hyp->myTextOption
-  bool m   = hyp ? ( hyp->myTextOption.find("-m")  == std::string::npos ) : true;
-  bool M   = hyp ? ( hyp->myTextOption.find("-M")  == std::string::npos ) : true;
-  bool c   = hyp ? ( hyp->myTextOption.find("-c")  == std::string::npos ) : true;
-  bool o   = hyp ? ( hyp->myTextOption.find("-o")  == std::string::npos ) : true;
-  bool p0  = hyp ? ( hyp->myTextOption.find("-p0") == std::string::npos ) : true;
-  bool C   = hyp ? ( hyp->myTextOption.find("-C")  == std::string::npos ) : true;
-  bool v   = hyp ? ( hyp->myTextOption.find("-v")  == std::string::npos ) : true;
-  bool fem = hyp ? ( hyp->myTextOption.find("-FEM")== std::string::npos ) : true;
-  bool rem = hyp ? ( hyp->myTextOption.find("-no_initial_central_point")== std::string::npos ) : true;
-  bool gra = hyp ? ( hyp->myTextOption.find("-Dcpropa")== std::string::npos ) : true;
-
-  // if use boundary recovery version, few options are allowed
-  bool useBndRecovery = !C;
-  if ( !useBndRecovery && hyp )
-    useBndRecovery = hyp->myToUseBoundaryRecoveryVersion;
-
-  // hybrid needs to know amount of memory it may use (MB).
-  // Default memory is defined at hybrid installation but it may be not enough,
-  // so allow to use about all available memory
-  if ( m ) {
-    double aMaximumMemory = hyp ? hyp->myMaximumMemory : -1;
-    cmd += " -m ";
-    if ( aMaximumMemory < 0 )
-      cmd += DefaultMaximumMemory();
-    else
-      cmd += aMaximumMemory;
-  }
-  if ( M && !useBndRecovery ) {
-    double aInitialMemory = hyp ? hyp->myInitialMemory : -1;
-    cmd += " -M ";
-    if ( aInitialMemory > 0 )
-      cmd += aInitialMemory;
-    else
-      cmd += "100";
-  }
-  // component to mesh
-  // 0 , all components to be meshed
-  // 1 , only the main ( outermost ) component to be meshed
-  if ( c && !useBndRecovery ) {
-    // We always run HYBRID with "to mesh holes'==TRUE (see PAL19680)
-    if ( hasShapeToMesh )
-      cmd += " -c 0";
-    else {
-      bool aToMeshHoles = hyp ? hyp->myToMeshHoles : DefaultMeshHoles();
-      if ( aToMeshHoles )
-        cmd += " -c 0";
-      else
-        cmd += " -c 1";
-    }
-  }
-
-  // optimization level
-  if ( o && hyp && !useBndRecovery ) {
-    if ( hyp->myOptimizationLevel >= 0 && hyp->myOptimizationLevel < 5 ) {
-      const char* level[] = { "none" , "light" , "standard" , "standard+" , "strong" };
-      cmd += " -o ";
-      cmd += level[ hyp->myOptimizationLevel ];
-    }
-  }
-
-  // to create internal nodes
-  if ( p0 && hyp && !hyp->myToCreateNewNodes ) {
-    cmd += " -p0";
-  }
+  bool p_v     = hyp ? ( hyp->myTextOption.find("-v")  == std::string::npos ) : true;
+  //bool p_i     = hyp ? ( hyp->myTextOption.find("-i")  == std::string::npos ) : true;
+  bool p_o     = hyp ? ( hyp->myTextOption.find("-o")  == std::string::npos ) : true;
+  bool p_blsi  = hyp ? ( hyp->myTextOption.find("-blsi")  == std::string::npos ) : true;
+  bool p_blsd  = hyp ? ( hyp->myTextOption.find("-blsd")  == std::string::npos ) : true;
+  bool p_hotfl = hyp ? ( hyp->myTextOption.find("-hotfl")  == std::string::npos ) : true;
+  bool p_nobl  = hyp ? ( hyp->myTextOption.find("-nobl")  == std::string::npos ) : true;
+  bool p_blgp  = hyp ? ( hyp->myTextOption.find("-blgp")  == std::string::npos ) : true;
+  bool p_eg    = hyp ? ( hyp->myTextOption.find("-eg")  == std::string::npos ) : true;
+  bool p_am    = hyp ? ( hyp->myTextOption.find("-am")  == std::string::npos ) : true;
+  bool p_mat   = hyp ? ( hyp->myTextOption.find("-mat")  == std::string::npos ) : true;
+  bool p_sn    = hyp ? ( hyp->myTextOption.find("-sn")  == std::string::npos ) : true;
 
   // verbose mode
-  if ( v && hyp ) {
+  if ( p_v && hyp ) {
     cmd += " -v ";
     cmd += hyp->myVerboseLevel;
-  }
-
-  // boundary recovery version
-  if ( useBndRecovery ) {
-    cmd += " -C";
-  }
-
-  // to use FEM correction
-  if ( fem && hyp && hyp->myToUseFemCorrection) {
-    cmd += " -FEM";
-  }
-
-  // to remove initial central point.
-  if ( rem && hyp && hyp->myToRemoveCentralPoint) {
-    cmd += " -no_initial_central_point";
   }
 
   // options as text
   if ( hyp && !hyp->myTextOption.empty() ) {
     cmd += " ";
     cmd += (char*) hyp->myTextOption.c_str();
-  }
-
-  // to define volumic gradation.
-  if ( gra && hyp) {
-    cmd += " -Dcpropa=";
-    cmd += hyp->myGradation;
   }
 
 #ifdef WIN32
@@ -1579,7 +1751,7 @@ std::string HYBRIDPlugin_Hypothesis::GetFileName(const HYBRIDPlugin_Hypothesis* 
     if(lastChar != '\\') aTmpDir+='\\';
 #else
     if(lastChar != '/') aTmpDir+='/';
-#endif      
+#endif
 
   TCollection_AsciiString aGenericName = (char*)aTmpDir.c_str();
   aGenericName += "HYBRID_";
@@ -1598,7 +1770,7 @@ std::string HYBRIDPlugin_Hypothesis::GetFileName(const HYBRIDPlugin_Hypothesis* 
 
 std::string HYBRIDPlugin_Hypothesis::GetExeName()
 {
-  return "mg-tetra.exe";
+  return "mg-hybrid.exe";
 }
 
 //================================================================================

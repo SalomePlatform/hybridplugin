@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 # Copyright (C) 2007-2013  CEA/DEN, EDF R&D
 #
 # This library is free software; you can redistribute it and/or
@@ -80,6 +81,8 @@ class HYBRID_Algorithm(Mesh_Algorithm):
             pass
         return self.params
 
+    """
+    obsolete
     ## To mesh "holes" in a solid or not. Default is to mesh.
     #  @param toMesh "mesh holes" flag value
     def SetToMeshHoles(self, toMesh):
@@ -118,6 +121,63 @@ class HYBRID_Algorithm(Mesh_Algorithm):
     #  @param MB initial size of memory
     def SetInitialMemory(self, MB):
         self.Parameters().SetInitialMemory(MB)
+        pass
+    """
+
+    ## To mesh Boundary Layers growing inward or outward.
+    # Default is inward.
+    # @param inward boolean value
+    def SetBoundaryLayersInward(self, inward):
+        self.Parameters().SetBoundaryLayersInward(inward)
+        pass
+
+    ## To mesh with element type Tetra Dominant or hexa Dominant in the boundary layers. 
+    # Default is Tetra Dominant.
+    # @param tetraDominant boolean value
+    def SetElemGenTetraDominant(self, tetraDominant);
+        self.Parameters().SetElemGenTetraDominant(tetraDominant)
+        pass
+
+    ## To mesh adding extra normals at opening ridges and corners.
+    # Default is no.
+    # @param addMultinormals boolean value
+    def SetAddMultinormals(self, addMultinormals);
+        self.Parameters().SetAddMultinormals(addMultinormals)
+        pass
+
+    ## To mesh smoothing normals at closed ridges and corners.
+    # Default is no.
+    # @param smoothNormals boolean value
+    def SetSmoothNormals(self, smoothNormals);
+        self.Parameters().SetSmoothNormals(smoothNormals)
+        pass
+
+    ## To set height of the first layer.
+    # Default is 0.0
+    # @param heightFirstLayer double value
+    def SetHeightFirstLayer(self, heightFirstLayer);
+        self.Parameters().SetHeightFirstLayer(heightFirstLayer)
+        pass
+
+    ## To set boundary layers coefficient of geometric progression.
+    # Default is 1.0
+    # @param boundaryLayersProgression double value
+    def SetBoundaryLayersProgression(self, boundaryLayersProgression);
+        self.Parameters().SetBoundaryLayersProgression(boundaryLayersProgression)
+        pass
+
+    ## To set multinormals angle threshold at opening ridges.
+    # Default is 30.0
+    # @param multinormalsAngle double value
+    def SetMultinormalsAngle(self, multinormalsAngle);
+        self.Parameters().SetMultinormalsAngle(multinormalsAngle)
+        pass
+
+    ## To set number of boundary layers.
+    # Default is 1
+    # @param nbOfBoundaryLayers int value
+    def SetNbOfBoundaryLayers(self, nbOfBoundaryLayers);
+        self.Parameters().SetNbOfBoundaryLayers(nbOfBoundaryLayers)
         pass
 
     ## Set path to working directory.

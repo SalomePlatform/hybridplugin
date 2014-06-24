@@ -28,6 +28,42 @@
         <translation>Hypothesis Construction</translation>
     </message>
     <message>
+        <source>HYBRID_LAYERS_INWARD</source>
+        <translation>Inward growth of boundary layers</translation>
+    </message>
+    <message>
+        <source>HYBRID_LAYERS_Outward</source>
+        <translation>Outward growth growth of boundary layers if deselected</translation>
+    </message>
+    <message>
+        <source>HYBRID_TETRA_DOMINANT</source>
+        <translation>Mesh with tetrahedra in the remaining volume</translation>
+    </message>
+    <message>
+        <source>HYBRID_ADD_MULTINORMALS</source>
+        <translation>Add extra normals at opening ridges and corners</translation>
+    </message>
+    <message>
+        <source>HYBRID_MULTINORMAL_ANGLE</source>
+        <translation>Multinormals angle threshold</translation>
+    </message>
+    <message>
+        <source>HYBRID_SMOOTH_NORMALS</source>
+        <translation>Smooth normals at closed ridges and corners</translation>
+    </message>
+    <message>
+        <source>HYBRID_HeightFirstLayer</source>
+        <translation>Height of first layer</translation>
+    </message>
+    <message>
+        <source>HYBRID_NbOfBoundaryLayers</source>
+        <translation>Number of boundary layers</translation>
+    </message>
+    <message>
+        <source>HYBRID_BoundaryLayersProgression</source>
+        <translation>Geometric progression of boundary layers</translation>
+    </message>
+    <message>
         <source>HYBRID_TO_MESH_HOLES</source>
         <translation>Mesh holes</translation>
     </message>

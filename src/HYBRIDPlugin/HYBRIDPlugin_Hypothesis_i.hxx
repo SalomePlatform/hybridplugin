@@ -144,6 +144,31 @@ class HYBRIDPLUGIN_EXPORT HYBRIDPlugin_Hypothesis_i:
   */
   void SetRemoveLogOnSuccess(CORBA::Boolean removeLogOnSuccess);
   CORBA::Boolean GetRemoveLogOnSuccess();
+  
+  void SetBoundaryLayersInward(CORBA::Boolean toBoundaryLayersInward);
+  CORBA::Boolean GetBoundaryLayersInward();
+
+  void SetElemGenTetraDominant(CORBA::Boolean toElemGenTetraDominant);
+  CORBA::Boolean GetElemGenTetraDominant();
+
+  void SetAddMultinormals(CORBA::Boolean toAddMultinormals);
+  CORBA::Boolean GetAddMultinormals();
+
+  void SetSmoothNormals(CORBA::Boolean toSmoothNormals);
+  CORBA::Boolean GetSmoothNormals();
+
+  void SetHeightFirstLayer(CORBA::Double toHeightFirstLayer);
+  CORBA::Double GetHeightFirstLayer();
+
+  void SetBoundaryLayersProgression(CORBA::Double toBoundaryLayersProgression);
+  CORBA::Double GetBoundaryLayersProgression();
+  
+  void SetMultinormalsAngle(CORBA::Double toMultinormalsAngle);
+  CORBA::Double GetMultinormalsAngle();
+  
+  void SetNbOfBoundaryLayers(CORBA::Short toNbOfBoundaryLayers);
+  CORBA::Short GetNbOfBoundaryLayers();
+
   /*!
    * To set an enforced vertex
    */

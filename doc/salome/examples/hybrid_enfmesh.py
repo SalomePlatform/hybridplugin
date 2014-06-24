@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 
 # It is possible to constrain HYBRID with another mesh or group.
 # The constraint can refer to the nodes, edges or faces.
@@ -45,14 +46,10 @@ BLSURF_Parameters2.SetGeometricMesh( 1 )
 
 # Create the 3D algorithm and hypothesis
 HYBRID = smesh.CreateHypothesis('HYBRID_3D', 'HYBRIDEngine')
-HYBRID_Parameters_node = smesh.CreateHypothesis('HYBRID_Parameters', 'HYBRIDEngine')
-#HYBRID_Parameters_node.SetToMeshHoles( 1 )
-HYBRID_Parameters_edge = smesh.CreateHypothesis('HYBRID_Parameters', 'HYBRIDEngine')
-#HYBRID_Parameters_edge.SetToMeshHoles( 1 )
-HYBRID_Parameters_face = smesh.CreateHypothesis('HYBRID_Parameters', 'HYBRIDEngine')
-HYBRID_Parameters_face.SetToMeshHoles( 1 ) # to mesh inside the cylinder
-HYBRID_Parameters_mesh = smesh.CreateHypothesis('HYBRID_Parameters', 'HYBRIDEngine')
-HYBRID_Parameters_mesh.SetToMeshHoles( 1 ) # to mesh inside the cylinder
+HYBRID_Parameters_in = smesh.CreateHypothesis('HYBRID_Parameters', 'HYBRIDEngine')
+HYBRID_Parameters_in.SetBoundaryLayersInward( True )
+HYBRID_Parameters_out = smesh.CreateHypothesis('HYBRID_Parameters', 'HYBRIDEngine')
+HYBRID_Parameters_out.SetBoundaryLayersInward( False ) # to mesh outside the cylinder
 
 # Create the mesh on the cylinder
 Mesh_cylindre = smesh.Mesh(cylindre)
@@ -72,36 +69,25 @@ Mesh_box_tri.AddHypothesis( BLSURF )
 Mesh_box_tri.AddHypothesis( BLSURF_Parameters )
 Mesh_box_tri.Compute()
 
-# Create 4 copies of the 2D mesh to test the 3 types of contraints (NODE, EDGE, FACE)
+# Create 2 copies of the 2D mesh to test the 2 types of BoundaryLayers (inward outward)
 # from the whole mesh and from groups of elements.
 # Then the 3D algo and hypothesis are assigned to them.
 
-mesh_mesh = smesh.CopyMesh( Mesh_box_tri, 'Enforced by faces of mesh', 0, 0)
-mesh_mesh.AddHypothesis( HYBRID )
-mesh_mesh.AddHypothesis( HYBRID_Parameters_mesh)
+mesh_in = smesh.CopyMesh( Mesh_box_tri, 'inward', 0, 0)
+mesh_in.AddHypothesis( HYBRID )
+mesh_in.AddHypothesis( HYBRID_Parameters_in)
 
-mesh_node = smesh.CopyMesh( Mesh_box_tri, 'Enforced by group of nodes', 0, 0)
-mesh_node.AddHypothesis( HYBRID )
-mesh_node.AddHypothesis( HYBRID_Parameters_node)
+mesh_out = smesh.CopyMesh( Mesh_box_tri, 'outward', 0, 0)
+mesh_out.AddHypothesis( HYBRID )
+mesh_out.AddHypothesis( HYBRID_Parameters_out)
 
-mesh_edge = smesh.CopyMesh( Mesh_box_tri, 'Enforced by group of edges', 0, 0)
-mesh_edge.AddHypothesis( HYBRID )
-mesh_edge.AddHypothesis( HYBRID_Parameters_edge)
-
-mesh_face = smesh.CopyMesh( Mesh_box_tri, 'Enforced by group of faces', 0, 0)
-mesh_face.AddHypothesis( HYBRID )
-mesh_face.AddHypothesis( HYBRID_Parameters_face)
 
 # Add the enforced elements
-HYBRID_Parameters_mesh.SetEnforcedMeshWithGroup(Mesh_cylindre.GetMesh(),SMESH.FACE,"faces from cylinder")
-HYBRID_Parameters_node.SetEnforcedMeshWithGroup(face_cyl_nodes,SMESH.NODE,"nodes from face_cyl_nodes")
-HYBRID_Parameters_edge.SetEnforcedMeshWithGroup(face_cyl_edges,SMESH.EDGE,"edges from face_cyl_edges")
-HYBRID_Parameters_face.SetEnforcedMeshWithGroup(face_cyl_faces,SMESH.FACE,"faces from face_cyl_faces")
+#HYBRID_Parameters_in.SetEnforcedMeshWithGroup(Mesh_cylindre.GetMesh(),SMESH.FACE,"faces from cylinder")
+#HYBRID_Parameters_out.SetEnforcedMeshWithGroup(face_cyl_nodes,SMESH.NODE,"nodes from face_cyl_nodes")
 
 #Compute the meshes
-mesh_node.Compute()
-mesh_edge.Compute()
-mesh_face.Compute()
-mesh_mesh.Compute()
+mesh_in.Compute()
+mesh_out.Compute()
 
 # End of script

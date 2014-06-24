@@ -148,6 +148,56 @@ public:
   enum OptimizationLevel { None = 0, Light, Medium, StandardPlus, Strong };
   void SetOptimizationLevel(OptimizationLevel level);
   OptimizationLevel GetOptimizationLevel() const;
+
+    /*!
+     * To mesh Boundary Layers growing inward or outward.
+     * Default is inward.
+     */
+    void SetBoundaryLayersInward(bool toBoundaryLayersInward);
+    bool GetBoundaryLayersInward() const;
+    /*!
+     * To mesh with element type Tetra Dominant or hexa Dominant in the boundary layers. 
+     * Default is Tetra Dominant.
+     */
+    void SetElemGenTetraDominant(bool toElemGenTetraDominant);
+    bool GetElemGenTetraDominant() const;
+    /*!
+     * To mesh adding extra normals at opening ridges and corners.
+     * Default is no.
+     */
+    void SetAddMultinormals(bool toAddMultinormals);
+    bool GetAddMultinormals() const;
+    /*!
+     * To mesh smoothing normals at closed ridges and corners.
+     * Default is no.
+     */
+    void SetSmoothNormals(bool toSmoothNormals);
+    bool GetSmoothNormals() const;
+    /*!
+     * To set height of the first layer.
+     */
+    void SetHeightFirstLayer(double HFL);
+    double GetHeightFirstLayer() const;
+    /*!
+     * To set boundary layers coefficient of geometric progression.
+     * Default is 1.0
+     */
+    void SetBoundaryLayersProgression(double BLP);
+    double GetBoundaryLayersProgression() const;
+    /*!
+     * To set multinormals angle threshold at opening ridges.
+     * Default is 30.0
+     */
+    void SetMultinormalsAngle(double MNA);
+    double GetMultinormalsAngle() const;
+    /*!
+     * To set number of boundary layers.
+     * Default is 1
+     */
+    void SetNbOfBoundaryLayers(short NBL);
+    short GetNbOfBoundaryLayers() const;
+
+
   /*!
    * Path to working directory
    */
@@ -302,7 +352,15 @@ public:
   static bool   DefaultStandardOutputLog();
   static bool   DefaultRemoveLogOnSuccess();
   static double DefaultGradation();
-  
+  static bool   DefaultBoundaryLayersInward();
+  static bool   DefaultElemGenTetraDominant();
+  static bool   DefaultAddMultinormals();
+  static bool   DefaultSmoothNormals();
+  static short  DefaultNbOfBoundaryLayers();
+  static double DefaultHeightFirstLayer();
+  static double DefaultBoundaryLayersProgression();
+  static double DefaultMultinormalsAngle();
+    
   static THYBRIDEnforcedVertex DefaultHYBRIDEnforcedVertex() {return THYBRIDEnforcedVertex();}
   static THYBRIDEnforcedVertexList DefaultHYBRIDEnforcedVertexList() {return THYBRIDEnforcedVertexList();}
   static THYBRIDEnforcedVertexCoordsValues DefaultHYBRIDEnforcedVertexCoordsValues() {return THYBRIDEnforcedVertexCoordsValues();}
@@ -311,8 +369,8 @@ public:
   static TGeomEntryHYBRIDEnforcedVertexMap DefaultGeomEntryHYBRIDEnforcedVertexMap() {return TGeomEntryHYBRIDEnforcedVertexMap();}
   static TGroupNameHYBRIDEnforcedVertexMap DefaultGroupNameHYBRIDEnforcedVertexMap() {return TGroupNameHYBRIDEnforcedVertexMap();}
   
-  static THYBRIDEnforcedMesh         DefaultHYBRIDEnforcedMesh() {return THYBRIDEnforcedMesh();}
-  static THYBRIDEnforcedMeshList     DefaultHYBRIDEnforcedMeshList() {return THYBRIDEnforcedMeshList();}
+  static THYBRIDEnforcedMesh        DefaultHYBRIDEnforcedMesh() {return THYBRIDEnforcedMesh();}
+  static THYBRIDEnforcedMeshList    DefaultHYBRIDEnforcedMeshList() {return THYBRIDEnforcedMeshList();}
   static TEntryHYBRIDEnforcedMeshListMap DefaultEntryHYBRIDEnforcedMeshListMap() {return TEntryHYBRIDEnforcedMeshListMap();}
   static TIDSortedNodeGroupMap      DefaultIDSortedNodeGroupMap() {return TIDSortedNodeGroupMap();}
   static TIDSortedElemGroupMap      DefaultIDSortedElemGroupMap() {return TIDSortedElemGroupMap();}
@@ -353,7 +411,16 @@ private:
   bool   myRemoveLogOnSuccess;
   std::string myTextOption;
   double myGradation;
-  
+
+  bool    myBoundaryLayersInward;
+  bool    myElemGenTetraDominant;
+  bool    myAddMultinormals;
+  bool    mySmoothNormals;
+  double  myHeightFirstLayer;
+  double  myBoundaryLayersProgression;
+  double  myMultinormalsAngle;
+  short   myNbOfBoundaryLayers;
+   
   THYBRIDEnforcedVertexList _enfVertexList;
   THYBRIDEnforcedVertexCoordsValues _enfVertexCoordsSizeList;
   THYBRIDEnforcedVertexEntryValues _enfVertexEntrySizeList;

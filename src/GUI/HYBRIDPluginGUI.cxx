@@ -35,6 +35,7 @@ extern "C"
   SMESHGUI_GenericHypothesisCreator* GetHypothesisCreator( const QString& aHypType )
   {
     SMESHGUI_GenericHypothesisCreator* aCreator = NULL;
+    
     if ( aHypType == "HYBRID_Parameters" )
       aCreator =  new HYBRIDPluginGUI_HypothesisCreator( aHypType );
     return aCreator;

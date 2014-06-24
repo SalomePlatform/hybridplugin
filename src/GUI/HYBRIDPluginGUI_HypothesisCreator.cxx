@@ -330,7 +330,7 @@ HYBRIDPluginGUI_HypothesisCreator::HYBRIDPluginGUI_HypothesisCreator( const QStr
 {
   GeomToolSelected = NULL;
   GeomToolSelected = getGeomSelectionTool();
-
+  
   iconVertex  = QPixmap(SUIT_Session::session()->resourceMgr()->loadPixmap("GEOM", tr("ICON_OBJBROWSER_VERTEX")));
   iconCompound  = QPixmap(SUIT_Session::session()->resourceMgr()->loadPixmap("GEOM", tr("ICON_OBJBROWSER_COMPOUND")));
 //   mySelectionMgr = SMESH::GetSelectionMgr(SMESHGUI::GetSMESHGUI());
@@ -364,6 +364,7 @@ GEOM::GEOM_Gen_var HYBRIDPluginGUI_HypothesisCreator::getGeomEngine()
 
 QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
 {
+  std::cout << std::endl << "!!!!!!!!!!!!!!!!!!!!buildFrame TOVERIFY" << std::endl;
   QFrame* fr = new QFrame( 0 );
   QVBoxLayout* lay = new QVBoxLayout( fr );
   lay->setMargin( 5 );
@@ -391,18 +392,51 @@ QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
   }
 
   myToMeshHolesCheck = new QCheckBox( tr( "HYBRID_TO_MESH_HOLES" ), myStdGroup );
-  aStdLayout->addWidget( myToMeshHolesCheck, row, 0, 1, 1 );
+  //aStdLayout->addWidget( myToMeshHolesCheck, row, 0, 1, 1 );
+  myToMeshHolesCheck->hide();
   myToMakeGroupsOfDomains = new QCheckBox( tr( "HYBRID_TO_MAKE_DOMAIN_GROUPS" ), myStdGroup );
-  aStdLayout->addWidget( myToMakeGroupsOfDomains, row++, 1, 1, 1 );
-
-  aStdLayout->addWidget( new QLabel( tr( "HYBRID_OPTIMIZATIOL_LEVEL" ), myStdGroup ), row, 0, 1, 1 );
+  //aStdLayout->addWidget( myToMakeGroupsOfDomains, row++, 1, 1, 1 );
+  myToMakeGroupsOfDomains->hide();
+  //aStdLayout->addWidget( new QLabel( tr( "HYBRID_OPTIMIZATIOL_LEVEL" ), myStdGroup ), row, 0, 1, 1 );
   myOptimizationLevelCombo = new QComboBox( myStdGroup );
-  aStdLayout->addWidget( myOptimizationLevelCombo, row++, 1, 1, 1 );
+  //aStdLayout->addWidget( myOptimizationLevelCombo, row++, 1, 1, 1 );
+  myOptimizationLevelCombo->hide();
 
   QStringList types;
   types << tr( "LEVEL_NONE" ) << tr( "LEVEL_LIGHT" ) << tr( "LEVEL_MEDIUM" ) << tr( "LEVEL_STANDARDPLUS" ) << tr( "LEVEL_STRONG" );
   myOptimizationLevelCombo->addItems( types );
 
+  myBoundaryLayersInwardCheck = new QCheckBox( tr( "HYBRID_LAYERS_INWARD" ), myStdGroup );
+  aStdLayout->addWidget( myBoundaryLayersInwardCheck, row++, 0, 1, 1 );
+  myBoundaryLayersInwardCheck->setToolTip(tr( "HYBRID_LAYERS_Outward" ) ); //"Outward growth if deselected");
+  
+  aStdLayout->addWidget( new QLabel( tr( "HYBRID_HeightFirstLayer" ), myStdGroup ), row, 0, 1, 1 );
+  myHeightFirstLayerSpin = new SMESHGUI_SpinBox( myStdGroup );
+  myHeightFirstLayerSpin->RangeStepAndValidator(0., 100., .1, "HeightFirstLayer");
+  aStdLayout->addWidget( myHeightFirstLayerSpin, row++, 1, 1, 1 );
+
+  aStdLayout->addWidget( new QLabel( tr( "HYBRID_NbOfBoundaryLayers" ), myStdGroup ), row, 0, 1, 1 );
+  myNbOfBoundaryLayersSpin = new QSpinBox( myStdGroup );
+  aStdLayout->addWidget( myNbOfBoundaryLayersSpin, row++, 1, 1, 1 );
+
+  aStdLayout->addWidget( new QLabel( tr( "HYBRID_BoundaryLayersProgression" ), myStdGroup ), row, 0, 1, 1 );
+  myBoundaryLayersProgressionSpin = new SMESHGUI_SpinBox( myStdGroup );
+  myBoundaryLayersProgressionSpin->RangeStepAndValidator(0., 10., .1, "BoundaryLayersProgression");
+  aStdLayout->addWidget( myBoundaryLayersProgressionSpin, row++, 1, 1, 1 );
+
+  myElemGenTetraDominantCheck = new QCheckBox( tr( "HYBRID_TETRA_DOMINANT" ), myStdGroup );
+  aStdLayout->addWidget( myElemGenTetraDominantCheck, row++, 0, 1, 1 );
+
+  myAddMultinormalsCheck = new QCheckBox( tr( "HYBRID_ADD_MULTINORMALS" ), myStdGroup );
+  aStdLayout->addWidget( myAddMultinormalsCheck, row++, 0, 1, 1 );
+  
+  aStdLayout->addWidget( new QLabel( tr( "HYBRID_MULTINORMAL_ANGLE" ), myStdGroup ), row, 0, 1, 1 );
+  myMultinormalsAngleSpin = new SMESHGUI_SpinBox( myStdGroup );
+  myMultinormalsAngleSpin->RangeStepAndValidator(0., 90., 2., "threshold");
+  aStdLayout->addWidget( myMultinormalsAngleSpin, row++, 1, 1, 1 );
+
+  mySmoothNormalsCheck = new QCheckBox( tr( "HYBRID_SMOOTH_NORMALS" ), myStdGroup );
+  aStdLayout->addWidget( mySmoothNormalsCheck, row++, 0, 1, 1 );
   aStdLayout->setRowStretch( row, 10 );
 
   // advanced parameters
@@ -424,8 +458,7 @@ QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
 
   myAdvWidget->initialMemoryLabel            ->setText (tr( "MEGABYTE" ));
   myAdvWidget->maxMemoryLabel                ->setText (tr( "MEGABYTE" ));
-  
-  myAdvWidget->workingDirectoryLabel         ->setText (tr( "WORKING_DIR" ));
+    
   myAdvWidget->workingDirectoryPushButton    ->setText (tr( "SELECT_DIR" ));
   myAdvWidget->keepWorkingFilesCheck         ->setText (tr( "KEEP_WORKING_FILES" ));
   myAdvWidget->verboseLevelLabel             ->setText (tr( "VERBOSE_LEVEL" ));
@@ -436,6 +469,16 @@ QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
   myAdvWidget->logGroupBox                   ->setTitle(tr( "LOG_GROUP_TITLE" ));
   myAdvWidget->advancedMeshingGroupBox       ->setTitle(tr( "ADVANCED_MESHING_GROUP_TITLE" ));
   
+  myAdvWidget->memoryGroupBox->hide();
+
+  myAdvWidget->createNewNodesCheck->hide();
+  //myAdvWidget->createNewNodesLabel->hide();
+  myAdvWidget->removeInitialCentralPointCheck->hide();
+  myAdvWidget->boundaryRecoveryCheck->hide();
+  myAdvWidget->FEMCorrectionCheck->hide();
+  myAdvWidget->gradationLabel->hide();
+  myAdvWidget->gradationSpinBox->hide();
+
   myAdvWidget->createNewNodesCheck           ->setText (tr( "TO_ADD_NODES" ));
   myAdvWidget->removeInitialCentralPointCheck->setText (tr( "NO_INITIAL_CENTRAL_POINT" ));
   myAdvWidget->boundaryRecoveryCheck         ->setText (tr( "RECOVERY_VERSION" ));
@@ -615,9 +658,15 @@ QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
 
   // connections
   //connect( myToMeshHolesCheck,      SIGNAL( toggled( bool ) ), this, SLOT( onToMeshHoles(bool)));
-  connect( myAdvWidget->maxMemoryCheck,             SIGNAL( toggled( bool ) ), this, SLOT( updateWidgets() ) );
-  connect( myAdvWidget->initialMemoryCheck,         SIGNAL( toggled( bool ) ), this, SLOT( updateWidgets() ) );
-  connect( myAdvWidget->boundaryRecoveryCheck,      SIGNAL( toggled( bool ) ), this, SLOT( updateWidgets() ) );
+  //connect( myAdvWidget->maxMemoryCheck,             SIGNAL( toggled( bool ) ), this, SLOT( updateWidgets() ) );
+  //connect( myAdvWidget->initialMemoryCheck,         SIGNAL( toggled( bool ) ), this, SLOT( updateWidgets() ) );
+  //connect( myAdvWidget->boundaryRecoveryCheck,      SIGNAL( toggled( bool ) ), this, SLOT( updateWidgets() ) );
+
+  connect( myBoundaryLayersInwardCheck,  SIGNAL( toggled( bool ) ), this, SLOT( updateWidgets() ) );
+  connect( myElemGenTetraDominantCheck,  SIGNAL( toggled( bool ) ), this, SLOT( updateWidgets() ) );
+  connect( myAddMultinormalsCheck,       SIGNAL( toggled( bool ) ), this, SLOT( updateWidgets() ) );
+  connect( mySmoothNormalsCheck,         SIGNAL( toggled( bool ) ), this, SLOT( updateWidgets() ) );
+  
   connect( myAdvWidget->logInFileCheck,             SIGNAL( toggled( bool ) ), this, SLOT( updateWidgets() ) );
   connect( myAdvWidget->keepWorkingFilesCheck,      SIGNAL( toggled( bool ) ), this, SLOT( updateWidgets() ) );
   connect( myAdvWidget->workingDirectoryPushButton, SIGNAL( clicked() ),       this, SLOT( onDirBtnClicked() ) );
@@ -645,6 +694,7 @@ QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
 //   connect( myEnfMeshConstraint,     SIGNAL( currentIndexChanged(int) ),      this,  SLOT( checkEnfMeshIsDefined() ) );
 //   connect( this,                    SIGNAL( enfMeshDefined(bool) ), addEnfMeshButton, SLOT( setEnabled(bool) ) );
   
+  std::cout << std::endl << "!!!!!!!!!!!!!!!!!!!!buildFrame TOVERIFY end" << std::endl;
   return fr;
 }
 
@@ -1373,17 +1423,19 @@ void HYBRIDPluginGUI_HypothesisCreator::onDirBtnClicked()
 
 void HYBRIDPluginGUI_HypothesisCreator::updateWidgets()
 {
+  //customs automatic set
   //myToMakeGroupsOfDomains->setEnabled( myToMeshHolesCheck->isChecked() );
-  myAdvWidget->maxMemorySpin->setEnabled( myAdvWidget->maxMemoryCheck->isChecked() );
-  myAdvWidget->initialMemoryCheck->setEnabled( !myAdvWidget->boundaryRecoveryCheck->isChecked() );
-  myAdvWidget->initialMemorySpin->setEnabled( myAdvWidget->initialMemoryCheck->isChecked() && !myAdvWidget->boundaryRecoveryCheck->isChecked() );
-  myOptimizationLevelCombo->setEnabled( !myAdvWidget->boundaryRecoveryCheck->isChecked() );
+  //myAdvWidget->maxMemorySpin->setEnabled( myAdvWidget->maxMemoryCheck->isChecked() );
+  //myAdvWidget->initialMemoryCheck->setEnabled( !myAdvWidget->boundaryRecoveryCheck->isChecked() );
+  //myAdvWidget->initialMemorySpin->setEnabled( myAdvWidget->initialMemoryCheck->isChecked() && !myAdvWidget->boundaryRecoveryCheck->isChecked() );
+  //myOptimizationLevelCombo->setEnabled( !myAdvWidget->boundaryRecoveryCheck->isChecked() );
+  myMultinormalsAngleSpin->setEnabled( myAddMultinormalsCheck->isChecked() );
   if ( sender() == myAdvWidget->logInFileCheck ||
        sender() == myAdvWidget->keepWorkingFilesCheck )
   {
     bool logFileRemovable = myAdvWidget->logInFileCheck->isChecked() &&
                             !myAdvWidget->keepWorkingFilesCheck->isChecked();
-                             
+
     myAdvWidget->removeLogOnSuccessCheck->setEnabled( logFileRemovable );
   }
 }
@@ -1421,8 +1473,18 @@ void HYBRIDPluginGUI_HypothesisCreator::retrieveParams() const
   myAdvWidget->initialMemoryCheck             ->setChecked    ( data.myInitialMemory > 0 );
   myAdvWidget->initialMemorySpin              ->setValue      ( qMax( data.myInitialMemory,
                                                                       myAdvWidget->initialMemorySpin->minimum() ));
+
+  myBoundaryLayersInwardCheck -> setChecked ( data.myBoundaryLayersInward );
+  myElemGenTetraDominantCheck -> setChecked ( data.myElemGenTetraDominant );
+  myAddMultinormalsCheck -> setChecked ( data.myAddMultinormals );
+  mySmoothNormalsCheck -> setChecked ( data.mySmoothNormals );
+  myHeightFirstLayerSpin -> setValue( data.myHeightFirstLayer );
+  myNbOfBoundaryLayersSpin -> setValue( data.myNbOfBoundaryLayers );
+  myBoundaryLayersProgressionSpin -> setValue( data.myBoundaryLayersProgression );
+  myMultinormalsAngleSpin -> setValue( data.myMultinormalsAngle );
+
   myAdvWidget->workingDirectoryLineEdit       ->setText       ( data.myWorkingDir );
-  myAdvWidget->keepWorkingFilesCheck           ->setChecked    ( data.myKeepFiles );
+  myAdvWidget->keepWorkingFilesCheck          ->setChecked    ( data.myKeepFiles );
   myAdvWidget->verboseLevelSpin               ->setValue      ( data.myVerboseLevel );
   myAdvWidget->createNewNodesCheck            ->setChecked    ( data.myToCreateNewNodes );
   myAdvWidget->removeInitialCentralPointCheck ->setChecked    ( data.myRemoveInitialCentralPoint );
@@ -1665,6 +1727,16 @@ bool HYBRIDPluginGUI_HypothesisCreator::readParamsFromHypo( HYBRIDHypothesisData
   h_data.myInitialMemory              = h->GetInitialMemory();
   h_data.myInitialMemory              = h->GetInitialMemory();
   h_data.myOptimizationLevel          = h->GetOptimizationLevel();
+  
+  h_data.myBoundaryLayersInward = h->GetBoundaryLayersInward();
+  h_data.myElemGenTetraDominant = h->GetElemGenTetraDominant();
+  h_data.myAddMultinormals = h->GetAddMultinormals();
+  h_data.mySmoothNormals = h->GetSmoothNormals();
+  h_data.myHeightFirstLayer = h->GetHeightFirstLayer();
+  h_data.myBoundaryLayersProgression = h->GetBoundaryLayersProgression();
+  h_data.myMultinormalsAngle = h->GetMultinormalsAngle();
+  h_data.myNbOfBoundaryLayers = h->GetNbOfBoundaryLayers();
+  
   h_data.myKeepFiles                  = h->GetKeepFiles();
   h_data.myWorkingDir                 = h->GetWorkingDirectory();
   h_data.myVerboseLevel               = h->GetVerboseLevel();
@@ -1735,39 +1807,57 @@ bool HYBRIDPluginGUI_HypothesisCreator::storeParamsToHypo( const HYBRIDHypothesi
       SMESH::SetName( SMESH::FindSObject( h ), h_data.myName.toLatin1().constData() );
 
     if ( h->GetToMeshHoles() != h_data.myToMeshHoles ) // avoid duplication of DumpPython commands
-      h->SetToMeshHoles      ( h_data.myToMeshHoles       );
+      h->SetToMeshHoles      ( h_data.myToMeshHoles );
     if ( h->GetToMakeGroupsOfDomains() != h_data.myToMakeGroupsOfDomains )
       h->SetToMakeGroupsOfDomains( h_data.myToMakeGroupsOfDomains );
     if ( h->GetMaximumMemory() != h_data.myMaximumMemory )
-      h->SetMaximumMemory    ( h_data.myMaximumMemory     );
+      h->SetMaximumMemory    ( h_data.myMaximumMemory );
     if ( h->GetInitialMemory() != h_data.myInitialMemory )
-      h->SetInitialMemory    ( h_data.myInitialMemory     );
+      h->SetInitialMemory    ( h_data.myInitialMemory );
     if ( h->GetInitialMemory() != h_data.myInitialMemory )
-      h->SetInitialMemory    ( h_data.myInitialMemory     );
+      h->SetInitialMemory    ( h_data.myInitialMemory );
     if ( h->GetOptimizationLevel() != h_data.myOptimizationLevel )
       h->SetOptimizationLevel( h_data.myOptimizationLevel );
-    if ( h->GetKeepFiles() != h_data.myKeepFiles         )
-      h->SetKeepFiles        ( h_data.myKeepFiles         );
+    
+    if ( h->GetBoundaryLayersInward() != h_data.myBoundaryLayersInward )
+      h->SetBoundaryLayersInward       ( h_data.myBoundaryLayersInward );
+    if ( h->GetElemGenTetraDominant() != h_data.myElemGenTetraDominant )
+      h->SetElemGenTetraDominant       ( h_data.myElemGenTetraDominant );
+    if ( h->GetAddMultinormals() != h_data.myAddMultinormals )
+      h->SetAddMultinormals       ( h_data.myAddMultinormals );
+    if ( h->GetSmoothNormals() != h_data.mySmoothNormals )
+      h->SetSmoothNormals       ( h_data.mySmoothNormals );
+    if ( h->GetHeightFirstLayer() != h_data.myHeightFirstLayer )
+      h->SetHeightFirstLayer       ( h_data.myHeightFirstLayer );
+    if ( h->GetBoundaryLayersProgression() != h_data.myBoundaryLayersProgression )
+      h->SetBoundaryLayersProgression       ( h_data.myBoundaryLayersProgression );
+    if ( h->GetMultinormalsAngle() != h_data.myMultinormalsAngle )
+      h->SetMultinormalsAngle       ( h_data.myMultinormalsAngle );
+    if ( h->GetNbOfBoundaryLayers() != h_data.myNbOfBoundaryLayers )
+      h->SetNbOfBoundaryLayers       ( h_data.myNbOfBoundaryLayers );
+    
+    if ( h->GetKeepFiles() != h_data.myKeepFiles)
+      h->SetKeepFiles       ( h_data.myKeepFiles);
     if ( h->GetWorkingDirectory() != h_data.myWorkingDir )
-      h->SetWorkingDirectory ( h_data.myWorkingDir.toLatin1().constData() );
-    if ( h->GetVerboseLevel() != h_data.myVerboseLevel   )
-      h->SetVerboseLevel     ( h_data.myVerboseLevel      );
+      h->SetWorkingDirectory       ( h_data.myWorkingDir.toLatin1().constData() );
+    if ( h->GetVerboseLevel() != h_data.myVerboseLevel )
+      h->SetVerboseLevel       ( h_data.myVerboseLevel );
     if ( h->GetToCreateNewNodes() != h_data.myToCreateNewNodes )
-      h->SetToCreateNewNodes( h_data.myToCreateNewNodes   );
+      h->SetToCreateNewNodes       ( h_data.myToCreateNewNodes );
     if ( h->GetToRemoveCentralPoint() != h_data.myRemoveInitialCentralPoint )
-      h->SetToRemoveCentralPoint( h_data.myRemoveInitialCentralPoint );
+      h->SetToRemoveCentralPoint       ( h_data.myRemoveInitialCentralPoint );
     if ( h->GetToUseBoundaryRecoveryVersion() != h_data.myBoundaryRecovery )
-      h->SetToUseBoundaryRecoveryVersion( h_data.myBoundaryRecovery );
+      h->SetToUseBoundaryRecoveryVersion       ( h_data.myBoundaryRecovery );
     if ( h->GetFEMCorrection() != h_data.myFEMCorrection )
-      h->SetFEMCorrection    ( h_data.myFEMCorrection     );
-    if ( h->GetGradation() != h_data.myGradation         )
-      h->SetGradation        ( h_data.myGradation         );
-    if ( h->GetTextOption() != h_data.myTextOption       )
+      h->SetFEMCorrection       ( h_data.myFEMCorrection );
+    if ( h->GetGradation() != h_data.myGradation )
+      h->SetGradation       ( h_data.myGradation );
+    if ( h->GetTextOption() != h_data.myTextOption )
       h->SetTextOption       ( h_data.myTextOption.toLatin1().constData() );
-    if ( h->GetStandardOutputLog() != h_data.myLogInStandardOutput   )
-      h->SetStandardOutputLog( h_data.myLogInStandardOutput  );
-     if ( h->GetRemoveLogOnSuccess() != h_data.myRemoveLogOnSuccess   )
-      h->SetRemoveLogOnSuccess( h_data.myRemoveLogOnSuccess  );
+    if ( h->GetStandardOutputLog() != h_data.myLogInStandardOutput )
+      h->SetStandardOutputLog       ( h_data.myLogInStandardOutput );
+     if ( h->GetRemoveLogOnSuccess() != h_data.myRemoveLogOnSuccess )
+      h->SetRemoveLogOnSuccess        ( h_data.myRemoveLogOnSuccess );
     
     // Enforced vertices
     int nbVertex = (int) h_data.myEnforcedVertices.size();
@@ -1859,6 +1949,17 @@ bool HYBRIDPluginGUI_HypothesisCreator::readParamsFromWidgets( HYBRIDHypothesisD
   h_data.myMaximumMemory              = myAdvWidget->maxMemoryCheck->isChecked() ? myAdvWidget->maxMemorySpin->value() : -1;
   h_data.myInitialMemory              = myAdvWidget->initialMemoryCheck->isChecked() ? myAdvWidget->initialMemorySpin->value() : -1;
   h_data.myOptimizationLevel          = myOptimizationLevelCombo->currentIndex();
+  
+  h_data.myBoundaryLayersInward = myBoundaryLayersInwardCheck->isChecked();
+  h_data.myElemGenTetraDominant = myElemGenTetraDominantCheck->isChecked();
+  h_data.myAddMultinormals = myAddMultinormalsCheck->isChecked();
+  h_data.mySmoothNormals = mySmoothNormalsCheck->isChecked();
+  
+  h_data.myHeightFirstLayer = myHeightFirstLayerSpin -> value();
+  h_data.myNbOfBoundaryLayers = myNbOfBoundaryLayersSpin -> value();
+  h_data.myBoundaryLayersProgression = myBoundaryLayersProgressionSpin -> value();
+  h_data.myMultinormalsAngle = myMultinormalsAngleSpin -> value();
+  
   h_data.myKeepFiles                  = myAdvWidget->keepWorkingFilesCheck->isChecked();
   h_data.myWorkingDir                 = myAdvWidget->workingDirectoryLineEdit->text().trimmed();
   h_data.myVerboseLevel               = myAdvWidget->verboseLevelSpin->value();

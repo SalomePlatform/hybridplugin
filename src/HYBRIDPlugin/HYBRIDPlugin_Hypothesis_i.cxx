@@ -47,7 +47,6 @@
 //=======================================================================
 //function : HYBRIDPlugin_Hypothesis_i
 //=======================================================================
-
 HYBRIDPlugin_Hypothesis_i::HYBRIDPlugin_Hypothesis_i (PortableServer::POA_ptr thePOA,
                                                     int                     theStudyId,
                                                     ::SMESH_Gen*            theGenImpl)
@@ -63,7 +62,6 @@ HYBRIDPlugin_Hypothesis_i::HYBRIDPlugin_Hypothesis_i (PortableServer::POA_ptr th
 //=======================================================================
 //function : ~HYBRIDPlugin_Hypothesis_i
 //=======================================================================
-
 HYBRIDPlugin_Hypothesis_i::~HYBRIDPlugin_Hypothesis_i()
 {
   MESSAGE( "HYBRIDPlugin_Hypothesis_i::~HYBRIDPlugin_Hypothesis_i" );
@@ -190,7 +188,6 @@ CORBA::Short HYBRIDPlugin_Hypothesis_i::GetOptimizationLevel()
 //=======================================================================
 //function : SetWorkingDirectory
 //=======================================================================
-
 void HYBRIDPlugin_Hypothesis_i::SetWorkingDirectory(const char* path) throw ( SALOME::SALOME_Exception )
 {
   if (!path )
@@ -214,7 +211,6 @@ void HYBRIDPlugin_Hypothesis_i::SetWorkingDirectory(const char* path) throw ( SA
 //=======================================================================
 //function : GetWorkingDirectory
 //=======================================================================
-
 char* HYBRIDPlugin_Hypothesis_i::GetWorkingDirectory()
 {
   ASSERT(myBaseImpl);
@@ -224,7 +220,6 @@ char* HYBRIDPlugin_Hypothesis_i::GetWorkingDirectory()
 //=======================================================================
 //function : SetKeepFiles
 //=======================================================================
-
 void HYBRIDPlugin_Hypothesis_i::SetKeepFiles(CORBA::Boolean toKeep)
 {
   ASSERT(myBaseImpl);
@@ -235,7 +230,6 @@ void HYBRIDPlugin_Hypothesis_i::SetKeepFiles(CORBA::Boolean toKeep)
 //=======================================================================
 //function : GetKeepFiles
 //=======================================================================
-
 CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetKeepFiles()
 {
   ASSERT(myBaseImpl);
@@ -245,7 +239,6 @@ CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetKeepFiles()
 //=======================================================================
 //function : SetVerboseLevel
 //=======================================================================
-
 void HYBRIDPlugin_Hypothesis_i::SetVerboseLevel(CORBA::Short level)
   throw ( SALOME::SALOME_Exception )
 {
@@ -260,7 +253,6 @@ void HYBRIDPlugin_Hypothesis_i::SetVerboseLevel(CORBA::Short level)
 //=======================================================================
 //function : GetVerboseLevel
 //=======================================================================
-
 CORBA::Short HYBRIDPlugin_Hypothesis_i::GetVerboseLevel()
 {
   ASSERT(myBaseImpl);
@@ -354,7 +346,6 @@ CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetToRemoveCentralPoint()
 //=======================================================================
 //function : SetTextOption
 //=======================================================================
-
 void HYBRIDPlugin_Hypothesis_i::SetTextOption(const char* option)
 {
   ASSERT(myBaseImpl);
@@ -365,7 +356,6 @@ void HYBRIDPlugin_Hypothesis_i::SetTextOption(const char* option)
 //=======================================================================
 //function : GetTextOption
 //=======================================================================
-
 char* HYBRIDPlugin_Hypothesis_i::GetTextOption()
 {
   ASSERT(myBaseImpl);
@@ -400,7 +390,6 @@ CORBA::Double HYBRIDPlugin_Hypothesis_i::GetGradation()
 //=======================================================================
 //function : SetStandardOutputLog
 //=======================================================================
-
 void HYBRIDPlugin_Hypothesis_i::SetStandardOutputLog(CORBA::Boolean logInStandardOutput)
 {
   ASSERT(myBaseImpl);
@@ -411,7 +400,6 @@ void HYBRIDPlugin_Hypothesis_i::SetStandardOutputLog(CORBA::Boolean logInStandar
 //=======================================================================
 //function : GetStandardOutputLog
 //=======================================================================
-
 CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetStandardOutputLog()
 {
   ASSERT(myBaseImpl);
@@ -421,7 +409,6 @@ CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetStandardOutputLog()
 //=======================================================================
 //function : SetRemoveLogOnSuccess
 //=======================================================================
-
 void HYBRIDPlugin_Hypothesis_i::SetRemoveLogOnSuccess(CORBA::Boolean removeLogOnSuccess)
 {
   ASSERT(myBaseImpl);
@@ -432,11 +419,162 @@ void HYBRIDPlugin_Hypothesis_i::SetRemoveLogOnSuccess(CORBA::Boolean removeLogOn
 //=======================================================================
 //function : GetRemoveLogOnSuccess
 //=======================================================================
-
 CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetRemoveLogOnSuccess()
 {
   ASSERT(myBaseImpl);
   return this->GetImpl()->GetRemoveLogOnSuccess();
+}
+
+//=======================================================================
+//function : SetBoundaryLayersInward
+//=======================================================================
+void HYBRIDPlugin_Hypothesis_i::SetBoundaryLayersInward(CORBA::Boolean toBoundaryLayersInward)
+{
+  ASSERT(myBaseImpl);
+  this->GetImpl()->SetBoundaryLayersInward(toBoundaryLayersInward);
+  SMESH::TPythonDump() << _this() << ".SetBoundaryLayersInward( " << toBoundaryLayersInward << " )";
+}
+
+//=======================================================================
+//function : GetBoundaryLayersInward
+//=======================================================================
+CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetBoundaryLayersInward()
+{
+  ASSERT(myBaseImpl);
+  return this->GetImpl()->GetBoundaryLayersInward();
+}
+
+//=======================================================================
+//function : SetElemGenTetraDominant
+//=======================================================================
+void HYBRIDPlugin_Hypothesis_i::SetElemGenTetraDominant(CORBA::Boolean toElemGenTetraDominant)
+{
+  ASSERT(myBaseImpl);
+  this->GetImpl()->SetElemGenTetraDominant(toElemGenTetraDominant);
+  SMESH::TPythonDump() << _this() << ".SetElemGenTetraDominant( " << toElemGenTetraDominant << " )";
+}
+
+//=======================================================================
+//function : GetElemGenTetraDominant
+//=======================================================================
+CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetElemGenTetraDominant()
+{
+  ASSERT(myBaseImpl);
+  return this->GetImpl()->GetElemGenTetraDominant();
+}
+
+//=======================================================================
+//function : SetAddMultinormals
+//=======================================================================
+void HYBRIDPlugin_Hypothesis_i::SetAddMultinormals(CORBA::Boolean toAddMultinormals)
+{
+  ASSERT(myBaseImpl);
+  this->GetImpl()->SetAddMultinormals(toAddMultinormals);
+  SMESH::TPythonDump() << _this() << ".SetAddMultinormals( " << toAddMultinormals << " )";
+}
+
+//=======================================================================
+//function : GetAddMultinormals
+//=======================================================================
+CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetAddMultinormals()
+{
+  ASSERT(myBaseImpl);
+  return this->GetImpl()->GetAddMultinormals();
+}
+
+//=======================================================================
+//function : SetSmoothNormals
+//=======================================================================
+void HYBRIDPlugin_Hypothesis_i::SetSmoothNormals(CORBA::Boolean toSmoothNormals)
+{
+  ASSERT(myBaseImpl);
+  this->GetImpl()->SetSmoothNormals(toSmoothNormals);
+  SMESH::TPythonDump() << _this() << ".SetSmoothNormals( " << toSmoothNormals << " )";
+}
+
+//=======================================================================
+//function : GetSmoothNormals
+//=======================================================================
+CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetSmoothNormals()
+{
+  ASSERT(myBaseImpl);
+  return this->GetImpl()->GetSmoothNormals();
+}
+
+//=======================================================================
+//function : SetHeightFirstLayer
+//=======================================================================
+void HYBRIDPlugin_Hypothesis_i::SetHeightFirstLayer(CORBA::Double toHeightFirstLayer)
+{
+  ASSERT(myBaseImpl);
+  this->GetImpl()->SetHeightFirstLayer(toHeightFirstLayer);
+  SMESH::TPythonDump() << _this() << ".SetHeightFirstLayer( " << toHeightFirstLayer << " )";
+}
+
+//=======================================================================
+//function : GetHeightFirstLayer
+//=======================================================================
+CORBA::Double HYBRIDPlugin_Hypothesis_i::GetHeightFirstLayer()
+{
+  ASSERT(myBaseImpl);
+  return this->GetImpl()->GetHeightFirstLayer();
+}
+
+//=======================================================================
+//function : SetBoundaryLayersProgression
+//=======================================================================
+void HYBRIDPlugin_Hypothesis_i::SetBoundaryLayersProgression(CORBA::Double toBoundaryLayersProgression)
+{
+  ASSERT(myBaseImpl);
+  this->GetImpl()->SetBoundaryLayersProgression(toBoundaryLayersProgression);
+  SMESH::TPythonDump() << _this() << ".SetBoundaryLayersProgression( " << toBoundaryLayersProgression << " )";
+}
+
+//=======================================================================
+//function : GetBoundaryLayersProgression
+//=======================================================================
+CORBA::Double HYBRIDPlugin_Hypothesis_i::GetBoundaryLayersProgression()
+{
+  ASSERT(myBaseImpl);
+  return this->GetImpl()->GetBoundaryLayersProgression();
+}
+
+//=======================================================================
+//function : SetMultinormalsAngle
+//=======================================================================
+void HYBRIDPlugin_Hypothesis_i::SetMultinormalsAngle(CORBA::Double toMultinormalsAngle)
+{
+  ASSERT(myBaseImpl);
+  this->GetImpl()->SetMultinormalsAngle(toMultinormalsAngle);
+  SMESH::TPythonDump() << _this() << ".SetMultinormalsAngle( " << toMultinormalsAngle << " )";
+}
+
+//=======================================================================
+//function : GetMultinormalsAngle
+//=======================================================================
+CORBA::Double HYBRIDPlugin_Hypothesis_i::GetMultinormalsAngle()
+{
+  ASSERT(myBaseImpl);
+  return this->GetImpl()->GetMultinormalsAngle();
+}
+
+//=======================================================================
+//function : SetNbOfBoundaryLayers
+//=======================================================================
+void HYBRIDPlugin_Hypothesis_i::SetNbOfBoundaryLayers(CORBA::Short toNbOfBoundaryLayers)
+{
+  ASSERT(myBaseImpl);
+  this->GetImpl()->SetNbOfBoundaryLayers(toNbOfBoundaryLayers);
+  SMESH::TPythonDump() << _this() << ".SetNbOfBoundaryLayers( " << toNbOfBoundaryLayers << " )";
+}
+
+//=======================================================================
+//function : GetNbOfBoundaryLayers
+//=======================================================================
+CORBA::Short HYBRIDPlugin_Hypothesis_i::GetNbOfBoundaryLayers()
+{
+  ASSERT(myBaseImpl);
+  return this->GetImpl()->GetNbOfBoundaryLayers();
 }
 
 //=======================================================================

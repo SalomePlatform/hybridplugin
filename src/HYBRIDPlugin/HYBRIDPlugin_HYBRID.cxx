@@ -274,7 +274,7 @@ static char* readMapIntLine(char* ptr, int tab[]) {
 //================================================================================
 /*!
  * \brief returns true if a triangle defined by the nodes is a temporary face on a
- * side facet of pyramid and defines sub-domian inside the pyramid
+ * side facet of pyramid and defines sub-domain inside the pyramid
  */
 //================================================================================
 
@@ -314,8 +314,8 @@ static bool isTmpFace(const SMDS_MeshNode* node1,
 //=======================================================================
 //function : findShapeID
 //purpose  : find the solid corresponding to HYBRID sub-domain following
-//           the technique proposed in HYBRID manual (available within
-//           hybrid installation) in chapter "B.4 Subdomain (sub-region) assignment".
+//           the technique proposed in GHS3D manual (available within
+//           ghs3d installation) in chapter "B.4 Subdomain (sub-region) assignment".
 //           In brief: normal of the triangle defined by the given nodes
 //           points out of the domain it is associated to
 //=======================================================================
@@ -1101,8 +1101,8 @@ static bool writeGMFFile(const char*                                     theMesh
   if (!idx)
     return false;
   
-  /* ========================== FACES ========================== */
-  /* TRIANGLES ========================== */
+  // ========================== FACES ==========================
+  // TRIANGLES ==========================
   SMDS_ElemIteratorPtr eIt =
     hasGeom ? theProxyMesh.GetFaces( theHelper.GetSubShape()) : theProxyMesh.GetFaces();
   while ( eIt->more() )
@@ -1120,7 +1120,7 @@ static bool writeGMFFile(const char*                                     theMesh
     }
   }
   
-  /* EDGES ========================== */
+  //EDGES ==========================
   
   // Iterate over the enforced edges
   for(elemIt = theEnforcedEdges.begin() ; elemIt != theEnforcedEdges.end() ; ++elemIt) {
@@ -1175,7 +1175,7 @@ static bool writeGMFFile(const char*                                     theMesh
     }
   }
   
-  /* ENFORCED TRIANGLES ========================== */
+  //ENFORCED TRIANGLES ==========================
   
   // Iterate over the enforced triangles
   for(elemIt = theEnforcedTriangles.begin() ; elemIt != theEnforcedTriangles.end() ; ++elemIt) {
@@ -1255,7 +1255,7 @@ static bool writeGMFFile(const char*                                     theMesh
   }
   
   
-  /* ========================== NODES ========================== */
+  //========================== NODES ==========================
   vector<const SMDS_MeshNode*> theOrderedNodes, theRequiredNodes;
   std::set< std::vector<double> > nodesCoords;
   vector<const SMDS_MeshNode*>::const_iterator hybridNodeIt = theNodeByHybridId.begin();
@@ -1439,7 +1439,7 @@ static bool writeGMFFile(const char*                                     theMesh
   // GmfVertices
   std::cout << "Begin writting required nodes in GmfVertices" << std::endl;
   std::cout << "Nb vertices: " << theOrderedNodes.size() << std::endl;
-  GmfSetKwd(idx, GmfVertices, theOrderedNodes.size()/*+solSize*/);
+  GmfSetKwd(idx, GmfVertices, theOrderedNodes.size()); //theOrderedNodes.size()+solSize)
   for (hybridNodeIt = theOrderedNodes.begin();hybridNodeIt != theOrderedNodes.end();++hybridNodeIt) {
     GmfSetLin(idx, GmfVertices, (*hybridNodeIt)->X(), (*hybridNodeIt)->Y(), (*hybridNodeIt)->Z(), dummyint);
   }
@@ -2453,7 +2453,7 @@ static bool readResultFile(const int                       fileOpen,
 #ifdef WIN32
                            const char*                     fileName,
 #endif
-                           HYBRIDPlugin_HYBRID*              theAlgo,
+                           HYBRIDPlugin_HYBRID*            theAlgo,
                            SMESH_MesherHelper&             theHelper,
                            TopoDS_Shape                    tabShape[],
                            double**                        tabBox,
@@ -2820,7 +2820,7 @@ static bool readResultFile(const int                       fileOpen,
 //=============================================================================
 
 bool HYBRIDPlugin_HYBRID::Compute(SMESH_Mesh&         theMesh,
-                                const TopoDS_Shape& theShape)
+                                  const TopoDS_Shape& theShape)
 {
   bool Ok(false);
   //SMESHDS_Mesh* meshDS = theMesh.GetMeshDS();
@@ -3080,8 +3080,8 @@ bool HYBRIDPlugin_HYBRID::Compute(SMESH_Mesh&         theMesh,
 // #ifdef WIN32
 //                          aResultFileName.ToCString(),
 // #endif
-//                          this,
-//                          /*theMesh, */helper, tabShape, tabBox, _nbShape, 
+//                          this, //theMesh,
+//                          helper, tabShape, tabBox, _nbShape, 
 //                          aHybridIdToNodeMap, aNodeId2NodeIndexMap,
 //                          toMeshHoles, 
 //                          nbEnforcedVertices, nbEnforcedNodes, 
@@ -3094,7 +3094,8 @@ bool HYBRIDPlugin_HYBRID::Compute(SMESH_Mesh&         theMesh,
                      aNodeGroupByHybridId, anEdgeGroupByHybridId, aFaceGroupByHybridId,
                      groupsToRemove, toMakeGroupsOfDomains, toMeshHoles);
 
-    removeEmptyGroupsOfDomains( helper.GetMesh(), /*notEmptyAsWell =*/ !toMakeGroupsOfDomains );
+    //removeEmptyGroupsOfDomains( helper.GetMesh(), notEmptyAsWell );
+    removeEmptyGroupsOfDomains( helper.GetMesh(), !toMakeGroupsOfDomains );
     //}
 
 
@@ -3155,7 +3156,7 @@ bool HYBRIDPlugin_HYBRID::Compute(SMESH_Mesh&         theMesh,
  */
 //=============================================================================
 bool HYBRIDPlugin_HYBRID::Compute(SMESH_Mesh&         theMesh,
-                                SMESH_MesherHelper* theHelper)
+                                  SMESH_MesherHelper* theHelper)
 {
   MESSAGE("HYBRIDPlugin_HYBRID::Compute()");
 
@@ -3332,7 +3333,8 @@ bool HYBRIDPlugin_HYBRID::Compute(SMESH_Mesh&         theMesh,
                    groupsToRemove, toMakeGroupsOfDomains);
 
   updateMeshGroups(theHelper->GetMesh(), groupsToRemove);
-  removeEmptyGroupsOfDomains( theHelper->GetMesh(), /*notEmptyAsWell =*/ !toMakeGroupsOfDomains );
+  //removeEmptyGroupsOfDomains( theHelper->GetMesh(), notEmptyAsWell );
+  removeEmptyGroupsOfDomains( theHelper->GetMesh(), !toMakeGroupsOfDomains );
 
   if ( Ok ) {
     HYBRIDPlugin_Hypothesis* that = (HYBRIDPlugin_Hypothesis*)this->_hyp;
@@ -3399,289 +3401,11 @@ static const char* translateError(const int errNum)
 {
   switch ( errNum ) {
   case 0:
-    return "The surface mesh includes a face of type other than edge, "
-      "triangle or quadrilateral. This face type is not supported.";
+    return "error distene 0";
   case 1:
-    return "Not enough memory for the face table.";
-  case 2:
-    return "Not enough memory.";
-  case 3:
-    return "Not enough memory.";
-  case 4:
-    return "Face is ignored.";
-  case 5:
-    return "End of file. Some data are missing in the file.";
-  case 6:
-    return "Read error on the file. There are wrong data in the file.";
-  case 7:
-    return "the metric file is inadequate (dimension other than 3).";
-  case 8:
-    return "the metric file is inadequate (values not per vertices).";
-  case 9:
-    return "the metric file contains more than one field.";
-  case 10:
-    return "the number of values in the \".bb\" (metric file) is incompatible with the expected"
-      "value of number of mesh vertices in the \".noboite\" file.";
-  case 12:
-    return "Too many sub-domains.";
-  case 13:
-    return "the number of vertices is negative or null.";
-  case 14:
-    return "the number of faces is negative or null.";
-  case 15:
-    return "A face has a null vertex.";
-  case 22:
-    return "incompatible data.";
-  case 131:
-    return "the number of vertices is negative or null.";
-  case 132:
-    return "the number of vertices is negative or null (in the \".mesh\" file).";
-  case 133:
-    return "the number of faces is negative or null.";
-  case 1000:
-    return "A face appears more than once in the input surface mesh.";
-  case 1001:
-    return "An edge appears more than once in the input surface mesh.";
-  case 1002:
-    return "A face has a vertex negative or null.";
-  case 1003:
-    return "NOT ENOUGH MEMORY.";
-  case 2000:
-    return "Not enough available memory.";
-  case 2002:
-    return "Some initial points cannot be inserted. The surface mesh is probably very bad "
-      "in terms of quality or the input list of points is wrong.";
-  case 2003:
-    return "Some vertices are too close to one another or coincident.";
-  case 2004:
-    return "Some vertices are too close to one another or coincident.";
-  case 2012:
-    return "A vertex cannot be inserted.";
-  case 2014:
-    return "There are at least two points considered as coincident.";
-  case 2103:
-    return "Some vertices are too close to one another or coincident.";
-  case 3000:
-    return "The surface mesh regeneration step has failed.";
-  case 3009:
-    return "Constrained edge cannot be enforced.";
-  case 3019:
-    return "Constrained face cannot be enforced.";
-  case 3029:
-    return "Missing faces.";
-  case 3100:
-    return "No guess to start the definition of the connected component(s).";
-  case 3101:
-    return "The surface mesh includes at least one hole. The domain is not well defined.";
-  case 3102:
-    return "Impossible to define a component.";
-  case 3103:
-    return "The surface edge intersects another surface edge.";
-  case 3104:
-    return "The surface edge intersects the surface face.";
-  case 3105:
-    return "One boundary point lies within a surface face.";
-  case 3106:
-    return "One surface edge intersects a surface face.";
-  case 3107:
-    return "One boundary point lies within a surface edge.";
-  case 3108:
-    return "Insufficient memory ressources detected due to a bad quality surface mesh leading "
-      "to too many swaps.";
-  case 3109:
-    return "Edge is unique (i.e., bounds a hole in the surface).";
-  case 3122:
-    return "Presumably, the surface mesh is not compatible with the domain being processed.";
-  case 3123:
-    return "Too many components, too many sub-domain.";
-  case 3209:
-    return "The surface mesh includes at least one hole. "
-      "Therefore there is no domain properly defined.";
-  case 3300:
-    return "Statistics.";
-  case 3400:
-    return "Statistics.";
-  case 3500:
-    return "Warning, it is dramatically tedious to enforce the boundary items.";
-  case 4000:
-    return "Not enough memory at this time, nevertheless, the program continues. "
-      "The expected mesh will be correct but not really as large as required.";
-  case 4002:
-    return "see above error code, resulting quality may be poor.";
-  case 4003:
-    return "Not enough memory at this time, nevertheless, the program continues (warning).";
-  case 8000:
-    return "Unknown face type.";
-  case 8005:
-  case 8006:
-    return "End of file. Some data are missing in the file.";
-  case 9000:
-    return "A too small volume element is detected.";
-  case 9001:
-    return "There exists at least a null or negative volume element.";
-  case 9002:
-    return "There exist null or negative volume elements.";
-  case 9003:
-    return "A too small volume element is detected. A face is considered being degenerated.";
-  case 9100:
-    return "Some element is suspected to be very bad shaped or wrong.";
-  case 9102:
-    return "A too bad quality face is detected. This face is considered degenerated.";
-  case 9112:
-    return "A too bad quality face is detected. This face is degenerated.";
-  case 9122:
-    return "Presumably, the surface mesh is not compatible with the domain being processed.";
-  case 9999:
-    return "Abnormal error occured, contact hotline.";
-  case 23600:
-    return "Not enough memory for the face table.";
-  case 23601:
-    return "The algorithm cannot run further. "
-      "The surface mesh is probably very bad in terms of quality.";
-  case 23602:
-    return "Bad vertex number.";
-  case 1001200:
-    return "Cannot close mesh file NomFil.";
-  case 1002010:
-    return "There are wrong data.";
-  case 1002120:
-    return "The number of faces is negative or null.";
-  case 1002170:
-    return "The number of vertices is negative or null in the '.sol' file.";
-  case 1002190:
-    return "The number of tetrahedra is negative or null.";
-  case 1002210:
-    return "The number of vertices is negative or null.";
-  case 1002211:
-    return "A face has a vertex negative or null.";
-  case 1002270:
-    return "The field is not a size in file NomFil.";
-  case 1002280:
-    return "A count is wrong in the enclosing box in the .boite.mesh input "
-      "file (option '--read_boite').";
-  case 1002290:
-    return "A tetrahedron has a vertex with a negative number.";
-  case 1002300:
-    return "the 'MeshVersionFormatted' is not 1 or 2 in the '.mesh' file or the '.sol'.";
- case 1002370:
-   return "The number of values in the '.sol' (metric file) is incompatible with "
-     "the expected value of number of mesh vertices in the '.mesh' file.";
-  case 1003000:
-    return "Not enough memory.";
-  case 1003020:
-    return "Not enough memory for the face table.";
-  case 1003050:
-    return "Insufficient memory ressources detected due to a bad quality "
-      "surface mesh leading to too many swaps.";
-  case 1005010:
-    return "The surface coordinates of a vertex are differing from the "
-      "volume coordinates, probably due to a precision problem.";
-  case 1005050:
-    return "Invalid dimension. Dimension 3 expected.";
-  case 1005100:
-    return "A point has a tag 0. This point is probably outside the domain which has been meshed.";
-  case 1005103:
-    return "The vertices of an element are too close to one another or coincident.";
-  case 1005104:
-    return "There are at least two points whose distance is very small, and considered as coincident.";
-  case 1005105:
-    return "Two vertices are too close to one another or coincident.";
-  case 1005106:
-    return "A vertex cannot be inserted.";
-  case 1005107:
-    return "Two vertices are too close to one another or coincident. Note : When "
-      "this error occurs during the overconstrained processing phase, this is only "
-      "a warning which means that it is difficult to break some overconstrained facets.";
-  case 1005110:
-    return "Two surface edges are intersecting.";
-  case 1005120:
-    return "A surface edge intersects a surface face.";
-  case 1005150:
-    return "A boundary point lies within a surface face.";
-  case 1005160:
-    return "A boundary point lies within a surface edge.";
-  case 1005200:
-    return "A surface mesh appears more than once in the input surface mesh.";
-  case 1005210:
-    return "An edge appears more than once in the input surface mesh.";
-  case 1005225:
-    return "Surface with unvalid triangles.";
-  case 1005270:
-    return "The metric in the '.sol' file contains more than one field.";
-  case 1005300:
-    return "The surface mesh includes at least one hole. The domain is not well defined.";
-  case 1005301:
-    return "Presumably, the surface mesh is not compatible with the domain being processed (warning).";
-  case 1005302:
-    return "Probable faces overlapping somewher.";
-  case 1005320:
-    return "The quadratic version does not work with prescribed free edges.";
-  case 1005321:
-    return "The quadratic version does not work with a volume mesh.";
-  case 1005370:
-    return "The metric in the '.sol' file is inadequate (values not per vertices).";
-  case 1005371:
-    return "The number of vertices in the '.sol' is different from the one in the "
-      "'.mesh' file for the required vertices (option '--required_vertices').";
-  case 1005372:
-    return "More than one type in file NomFil. The type must be equal to 1 in the '.sol'"
-      "for the required vertices (option '--required_vertices').";
-  case 1005515:
-    return "Bad vertex number.";
-  case 1005560:
-    return "No guess to start the definition of the connected component(s).";
-  case 1005602:
-    return "Some initial points cannot be inserted.";
-  case 1005620:
-    return "A too bad quality face is detected. This face is considered degenerated.";
-  case 1005621:
-    return "A too bad quality face is detected. This face is degenerated.";
-  case 1005622:
-    return "The algorithm cannot run further.";
-  case 1005690:
-    return "A too small volume element is detected.";
-  case 1005691:
-    return "A tetrahedra is suspected to be very bad shaped or wrong.";
-  case 1005692:
-    return "There is at least a null or negative volume element. The resulting mesh"
-      "may be inappropriate.";
-  case 1005693:
-    return "There are some null or negative volume element. The resulting mesh may"
-      "be inappropriate.";
-  case 1005820:
-    return "An edge is unique (i.e., bounds a hole in the surface).";
-  case 1007000:
-    return "Abnormal or internal error.";
-  case 1007010:
-    return "Too many components with respect to too many sub-domain.";
-  case 1007400:
-    return "An internal error has been encountered or a signal has been received. "
-      "Current mesh will not be saved.";
-  case 1008491:
-    return "Impossible to define a component.";
-  case 1008410:
-    return "There are some overconstrained edges.";
-  case 1008420:
-    return "There are some overconstrained facets.";
-  case 1008422:
-    return "Give the number of missing faces (information given when regeneration phase failed).";
-  case 1008423:
-    return "A constrained face cannot be enforced (information given when regeneration phase failed).";
-  case 1008441:
-    return "A constrained edge cannot be enforced.";
-  case 1008460:
-    return "It is dramatically tedious to enforce the boundary items.";
-  case 1008480:
-    return "The surface mesh regeneration step has failed. A .boite.mesh and .boite.map files are created.";
-  case 1008490:
-    return "Invalid resulting mesh.";
-  case 1008495:
-    return "P2 correction not successful.";
-  case 1009000:
-    return "Program has received an interruption or a termination signal sent by the "
-      "user or the system administrator. Current mesh will not be saved.";
+    return "error distene 1";
   }
-  return "";
+  return "unknown distene error";
 }
 
 //================================================================================
@@ -3712,7 +3436,7 @@ static char* getIds( char* ptr, int nbIds, vector<int>& ids )
 //================================================================================
 
 bool HYBRIDPlugin_HYBRID::storeErrorDescription(const TCollection_AsciiString& logFile,
-                                              const _Ghs2smdsConvertor &     toSmdsConvertor )
+                                                const _Ghs2smdsConvertor &     toSmdsConvertor )
 {
   if(_compute_canceled)
     return error(SMESH_Comment("interruption initiated by user"));
