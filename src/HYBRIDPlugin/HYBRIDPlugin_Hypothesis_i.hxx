@@ -79,6 +79,11 @@ class HYBRIDPLUGIN_EXPORT HYBRIDPlugin_Hypothesis_i:
   void SetOptimizationLevel(CORBA::Short level) throw ( SALOME::SALOME_Exception );
   CORBA::Short GetOptimizationLevel();
   /*!
+   * Collision Mode: 0-decrease, 1-stop. Default is decrease
+   */
+  void SetCollisionMode(CORBA::Short mode) throw ( SALOME::SALOME_Exception );
+  CORBA::Short GetCollisionMode();
+  /*!
    * Path to working directory
    */
   void SetWorkingDirectory(const char* path) throw ( SALOME::SALOME_Exception );
@@ -145,11 +150,11 @@ class HYBRIDPLUGIN_EXPORT HYBRIDPlugin_Hypothesis_i:
   void SetRemoveLogOnSuccess(CORBA::Boolean removeLogOnSuccess);
   CORBA::Boolean GetRemoveLogOnSuccess();
   
-  void SetBoundaryLayersInward(CORBA::Boolean toBoundaryLayersInward);
-  CORBA::Boolean GetBoundaryLayersInward();
+  void SetBoundaryLayersGrowth(CORBA::Short mode) throw ( SALOME::SALOME_Exception );
+  CORBA::Short GetBoundaryLayersGrowth();
 
-  void SetElemGenTetraDominant(CORBA::Boolean toElemGenTetraDominant);
-  CORBA::Boolean GetElemGenTetraDominant();
+  void SetElementGeneration(CORBA::Short mode) throw ( SALOME::SALOME_Exception );
+  CORBA::Short GetElementGeneration();
 
   void SetAddMultinormals(CORBA::Boolean toAddMultinormals);
   CORBA::Boolean GetAddMultinormals();

@@ -55,7 +55,7 @@
 
   <algorithms>
     <algorithm type="HYBRID_3D"
-               label-id="Tetrahedron and hexahedron (HYBRID)"
+               label-id="Tetrahedron etc... (HYBRID)"
                icon-id="mesh_tree_hypo_hybrid.png"
                input="TRIA,QUAD"
 	       need-geom="false"

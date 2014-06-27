@@ -185,6 +185,33 @@ CORBA::Short HYBRIDPlugin_Hypothesis_i::GetOptimizationLevel()
   return this->GetImpl()->GetOptimizationLevel();
 }
 
+
+//=======================================================================
+//function : SetCollisionMode
+//=======================================================================
+void HYBRIDPlugin_Hypothesis_i::SetCollisionMode(CORBA::Short level)
+  throw ( SALOME::SALOME_Exception )
+{
+  ::HYBRIDPlugin_Hypothesis::CollisionMode l =
+      (::HYBRIDPlugin_Hypothesis::CollisionMode) level;
+  if ( l < ::HYBRIDPlugin_Hypothesis::Decrease ||
+       l > ::HYBRIDPlugin_Hypothesis::Stop )
+    THROW_SALOME_CORBA_EXCEPTION( "Invalid collision mode",SALOME::BAD_PARAM );
+    
+  ASSERT(myBaseImpl);
+  this->GetImpl()->SetCollisionMode(l);
+  SMESH::TPythonDump() << _this() << ".SetCollisionMode( " << level << " )";
+}
+
+//=======================================================================
+//function : GetCollisionMode
+//=======================================================================
+CORBA::Short HYBRIDPlugin_Hypothesis_i::GetCollisionMode()
+{
+  ASSERT(myBaseImpl);
+  return this->GetImpl()->GetCollisionMode();
+}
+
 //=======================================================================
 //function : SetWorkingDirectory
 //=======================================================================
@@ -426,41 +453,55 @@ CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetRemoveLogOnSuccess()
 }
 
 //=======================================================================
-//function : SetBoundaryLayersInward
+//function : SetBoundaryLayersGrowth
 //=======================================================================
-void HYBRIDPlugin_Hypothesis_i::SetBoundaryLayersInward(CORBA::Boolean toBoundaryLayersInward)
+void HYBRIDPlugin_Hypothesis_i::SetBoundaryLayersGrowth(CORBA::Short level)
+  throw ( SALOME::SALOME_Exception )
 {
+  ::HYBRIDPlugin_Hypothesis::BoundaryLayersGrowth l =
+      (::HYBRIDPlugin_Hypothesis::BoundaryLayersGrowth) level;
+  if ( l < ::HYBRIDPlugin_Hypothesis::Layer_Growth_Inward ||
+       l > ::HYBRIDPlugin_Hypothesis::Layer_Growth_Outward )
+    THROW_SALOME_CORBA_EXCEPTION( "Invalid BoundaryLayersGrowth mode",SALOME::BAD_PARAM );
+    
   ASSERT(myBaseImpl);
-  this->GetImpl()->SetBoundaryLayersInward(toBoundaryLayersInward);
-  SMESH::TPythonDump() << _this() << ".SetBoundaryLayersInward( " << toBoundaryLayersInward << " )";
+  this->GetImpl()->SetBoundaryLayersGrowth(l);
+  SMESH::TPythonDump() << _this() << ".SetBoundaryLayersGrowth( " << level << " )";
 }
 
 //=======================================================================
-//function : GetBoundaryLayersInward
+//function : GetBoundaryLayersGrowth
 //=======================================================================
-CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetBoundaryLayersInward()
+CORBA::Short HYBRIDPlugin_Hypothesis_i::GetBoundaryLayersGrowth()
 {
   ASSERT(myBaseImpl);
-  return this->GetImpl()->GetBoundaryLayersInward();
+  return this->GetImpl()->GetBoundaryLayersGrowth();
 }
 
 //=======================================================================
-//function : SetElemGenTetraDominant
+//function : SetElementGeneration
 //=======================================================================
-void HYBRIDPlugin_Hypothesis_i::SetElemGenTetraDominant(CORBA::Boolean toElemGenTetraDominant)
+void HYBRIDPlugin_Hypothesis_i::SetElementGeneration(CORBA::Short level)
+  throw ( SALOME::SALOME_Exception )
 {
+  ::HYBRIDPlugin_Hypothesis::ElementGeneration l =
+      (::HYBRIDPlugin_Hypothesis::ElementGeneration) level;
+  if ( l < ::HYBRIDPlugin_Hypothesis::Generation_Tetra_Dominant ||
+       l > ::HYBRIDPlugin_Hypothesis::Generation_Hexa_Dominant )
+    THROW_SALOME_CORBA_EXCEPTION( "Invalid ElementGeneration mode",SALOME::BAD_PARAM );
+    
   ASSERT(myBaseImpl);
-  this->GetImpl()->SetElemGenTetraDominant(toElemGenTetraDominant);
-  SMESH::TPythonDump() << _this() << ".SetElemGenTetraDominant( " << toElemGenTetraDominant << " )";
+  this->GetImpl()->SetElementGeneration(l);
+  SMESH::TPythonDump() << _this() << ".SetElementGeneration( " << level << " )";
 }
 
 //=======================================================================
-//function : GetElemGenTetraDominant
+//function : GetElementGeneration
 //=======================================================================
-CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetElemGenTetraDominant()
+CORBA::Short HYBRIDPlugin_Hypothesis_i::GetElementGeneration()
 {
   ASSERT(myBaseImpl);
-  return this->GetImpl()->GetElemGenTetraDominant();
+  return this->GetImpl()->GetElementGeneration();
 }
 
 //=======================================================================

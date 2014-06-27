@@ -364,7 +364,6 @@ GEOM::GEOM_Gen_var HYBRIDPluginGUI_HypothesisCreator::getGeomEngine()
 
 QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
 {
-  std::cout << std::endl << "!!!!!!!!!!!!!!!!!!!!buildFrame TOVERIFY" << std::endl;
   QFrame* fr = new QFrame( 0 );
   QVBoxLayout* lay = new QVBoxLayout( fr );
   lay->setMargin( 5 );
@@ -406,9 +405,13 @@ QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
   types << tr( "LEVEL_NONE" ) << tr( "LEVEL_LIGHT" ) << tr( "LEVEL_MEDIUM" ) << tr( "LEVEL_STANDARDPLUS" ) << tr( "LEVEL_STRONG" );
   myOptimizationLevelCombo->addItems( types );
 
-  myBoundaryLayersInwardCheck = new QCheckBox( tr( "HYBRID_LAYERS_INWARD" ), myStdGroup );
-  aStdLayout->addWidget( myBoundaryLayersInwardCheck, row++, 0, 1, 1 );
-  myBoundaryLayersInwardCheck->setToolTip(tr( "HYBRID_LAYERS_Outward" ) ); //"Outward growth if deselected");
+  aStdLayout->addWidget( new QLabel( tr( "HYBRID_BOUNDARY_LAYERS_GROWTH" ), myStdGroup ), row, 0, 1, 1 );
+  myBoundaryLayersGrowthCombo = new QComboBox( myStdGroup );
+  aStdLayout->addWidget( myBoundaryLayersGrowthCombo, row++, 1, 1, 1 );
+  
+  QStringList typesBoundaryLayersGrowth;
+  typesBoundaryLayersGrowth << tr( "HYBRID_LAYER_GROWTH_INWARD" ) << tr( "HYBRID_LAYER_GROWTH_OUTWARD" );
+  myBoundaryLayersGrowthCombo->addItems( typesBoundaryLayersGrowth );
   
   aStdLayout->addWidget( new QLabel( tr( "HYBRID_HeightFirstLayer" ), myStdGroup ), row, 0, 1, 1 );
   myHeightFirstLayerSpin = new SMESHGUI_SpinBox( myStdGroup );
@@ -424,9 +427,22 @@ QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
   myBoundaryLayersProgressionSpin->RangeStepAndValidator(0., 10., .1, "BoundaryLayersProgression");
   aStdLayout->addWidget( myBoundaryLayersProgressionSpin, row++, 1, 1, 1 );
 
-  myElemGenTetraDominantCheck = new QCheckBox( tr( "HYBRID_TETRA_DOMINANT" ), myStdGroup );
-  aStdLayout->addWidget( myElemGenTetraDominantCheck, row++, 0, 1, 1 );
+  aStdLayout->addWidget( new QLabel( tr( "COLLISION_MODE" ), myStdGroup ), row, 0, 1, 1 );
+  myCollisionModeCombo = new QComboBox( myStdGroup );
+  aStdLayout->addWidget( myCollisionModeCombo, row++, 1, 1, 1 );
+  
+  QStringList typescoll;
+  typescoll << tr( "COLLISION_DECREASE" ) << tr( "COLLISION_STOP" );
+  myCollisionModeCombo->addItems( typescoll );
 
+  aStdLayout->addWidget( new QLabel( tr( "HYBRID_GENERATION_ELEMENT" ), myStdGroup ), row, 0, 1, 1 );
+  myElementGenerationCombo = new QComboBox( myStdGroup );
+  aStdLayout->addWidget( myElementGenerationCombo, row++, 1, 1, 1 );
+  
+  QStringList typesElementGeneration;
+  typesElementGeneration << tr( "HYBRID_GENERATION_TETRA_DOMINANT" ) << tr( "HYBRID_GENERATION_HEXA_DOMINANT" );
+  myElementGenerationCombo->addItems( typesElementGeneration );
+  
   myAddMultinormalsCheck = new QCheckBox( tr( "HYBRID_ADD_MULTINORMALS" ), myStdGroup );
   aStdLayout->addWidget( myAddMultinormalsCheck, row++, 0, 1, 1 );
   
@@ -662,8 +678,8 @@ QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
   //connect( myAdvWidget->initialMemoryCheck,         SIGNAL( toggled( bool ) ), this, SLOT( updateWidgets() ) );
   //connect( myAdvWidget->boundaryRecoveryCheck,      SIGNAL( toggled( bool ) ), this, SLOT( updateWidgets() ) );
 
-  connect( myBoundaryLayersInwardCheck,  SIGNAL( toggled( bool ) ), this, SLOT( updateWidgets() ) );
-  connect( myElemGenTetraDominantCheck,  SIGNAL( toggled( bool ) ), this, SLOT( updateWidgets() ) );
+  //connect( myBoundaryLayersGrowthCombo,  SIGNAL( toggled( bool ) ), this, SLOT( updateWidgets() ) );
+  //connect( myElementGenerationCombo,     SIGNAL( toggled( bool ) ), this, SLOT( updateWidgets() ) );
   connect( myAddMultinormalsCheck,       SIGNAL( toggled( bool ) ), this, SLOT( updateWidgets() ) );
   connect( mySmoothNormalsCheck,         SIGNAL( toggled( bool ) ), this, SLOT( updateWidgets() ) );
   
@@ -694,7 +710,6 @@ QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
 //   connect( myEnfMeshConstraint,     SIGNAL( currentIndexChanged(int) ),      this,  SLOT( checkEnfMeshIsDefined() ) );
 //   connect( this,                    SIGNAL( enfMeshDefined(bool) ), addEnfMeshButton, SLOT( setEnabled(bool) ) );
   
-  std::cout << std::endl << "!!!!!!!!!!!!!!!!!!!!buildFrame TOVERIFY end" << std::endl;
   return fr;
 }
 
@@ -1474,8 +1489,9 @@ void HYBRIDPluginGUI_HypothesisCreator::retrieveParams() const
   myAdvWidget->initialMemorySpin              ->setValue      ( qMax( data.myInitialMemory,
                                                                       myAdvWidget->initialMemorySpin->minimum() ));
 
-  myBoundaryLayersInwardCheck -> setChecked ( data.myBoundaryLayersInward );
-  myElemGenTetraDominantCheck -> setChecked ( data.myElemGenTetraDominant );
+  myCollisionModeCombo ->setCurrentIndex( data.myCollisionMode );
+  myBoundaryLayersGrowthCombo ->setCurrentIndex( data.myBoundaryLayersGrowth );
+  myElementGenerationCombo ->setCurrentIndex( data.myElementGeneration );
   myAddMultinormalsCheck -> setChecked ( data.myAddMultinormals );
   mySmoothNormalsCheck -> setChecked ( data.mySmoothNormals );
   myHeightFirstLayerSpin -> setValue( data.myHeightFirstLayer );
@@ -1728,8 +1744,9 @@ bool HYBRIDPluginGUI_HypothesisCreator::readParamsFromHypo( HYBRIDHypothesisData
   h_data.myInitialMemory              = h->GetInitialMemory();
   h_data.myOptimizationLevel          = h->GetOptimizationLevel();
   
-  h_data.myBoundaryLayersInward = h->GetBoundaryLayersInward();
-  h_data.myElemGenTetraDominant = h->GetElemGenTetraDominant();
+  h_data.myCollisionMode = h->GetCollisionMode();
+  h_data.myBoundaryLayersGrowth = h->GetBoundaryLayersGrowth();
+  h_data.myElementGeneration = h->GetElementGeneration();
   h_data.myAddMultinormals = h->GetAddMultinormals();
   h_data.mySmoothNormals = h->GetSmoothNormals();
   h_data.myHeightFirstLayer = h->GetHeightFirstLayer();
@@ -1819,10 +1836,13 @@ bool HYBRIDPluginGUI_HypothesisCreator::storeParamsToHypo( const HYBRIDHypothesi
     if ( h->GetOptimizationLevel() != h_data.myOptimizationLevel )
       h->SetOptimizationLevel( h_data.myOptimizationLevel );
     
-    if ( h->GetBoundaryLayersInward() != h_data.myBoundaryLayersInward )
-      h->SetBoundaryLayersInward       ( h_data.myBoundaryLayersInward );
-    if ( h->GetElemGenTetraDominant() != h_data.myElemGenTetraDominant )
-      h->SetElemGenTetraDominant       ( h_data.myElemGenTetraDominant );
+    if ( h->GetCollisionMode() != h_data.myCollisionMode )
+      h->SetCollisionMode(        h_data.myCollisionMode );
+    if ( h->GetBoundaryLayersGrowth() != h_data.myBoundaryLayersGrowth )
+      h->SetBoundaryLayersGrowth(        h_data.myBoundaryLayersGrowth );
+    if ( h->GetElementGeneration() != h_data.myElementGeneration )
+      h->SetElementGeneration(        h_data.myElementGeneration );
+
     if ( h->GetAddMultinormals() != h_data.myAddMultinormals )
       h->SetAddMultinormals       ( h_data.myAddMultinormals );
     if ( h->GetSmoothNormals() != h_data.mySmoothNormals )
@@ -1950,8 +1970,9 @@ bool HYBRIDPluginGUI_HypothesisCreator::readParamsFromWidgets( HYBRIDHypothesisD
   h_data.myInitialMemory              = myAdvWidget->initialMemoryCheck->isChecked() ? myAdvWidget->initialMemorySpin->value() : -1;
   h_data.myOptimizationLevel          = myOptimizationLevelCombo->currentIndex();
   
-  h_data.myBoundaryLayersInward = myBoundaryLayersInwardCheck->isChecked();
-  h_data.myElemGenTetraDominant = myElemGenTetraDominantCheck->isChecked();
+  h_data.myCollisionMode        = myCollisionModeCombo->currentIndex();
+  h_data.myBoundaryLayersGrowth = myBoundaryLayersGrowthCombo->currentIndex();
+  h_data.myElementGeneration = myElementGenerationCombo->currentIndex();
   h_data.myAddMultinormals = myAddMultinormalsCheck->isChecked();
   h_data.mySmoothNormals = mySmoothNormalsCheck->isChecked();
   

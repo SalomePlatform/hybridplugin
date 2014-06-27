@@ -39,6 +39,15 @@ None_Optimization, Light_Optimization, Medium_Optimization, Strong_Optimization 
 # V4.1 (partialy redefines V3.1). Issue 0020574
 None_Optimization, Light_Optimization, Standard_Optimization, StandardPlus_Optimization, Strong_Optimization = 0,1,2,3,4
 
+# Collision Mode
+Decrease_Collision_Mode, Stop_Collision_Mode = 0,1
+
+# Boundary Layers growing inward or outward.
+Layer_Growth_Inward, Layer_Growth_Outward = 0,1
+
+# Mesh with element type Tetra Dominant or hexa Dominant in the remaining volume (outside layers).
+Generation_Tetra_Dominant, Generation_Hexa_Dominant = 0,1
+
 #----------------------------
 # Mesh algo type identifiers
 #----------------------------
@@ -124,18 +133,34 @@ class HYBRID_Algorithm(Mesh_Algorithm):
         pass
     """
 
-    ## To mesh Boundary Layers growing inward or outward.
-    # Default is inward.
-    # @param inward boolean value
-    def SetBoundaryLayersInward(self, inward):
-        self.Parameters().SetBoundaryLayersInward(inward)
+    ## Set Collision Mode:
+    #  @param mode Collision Mode, one of the following values
+    #  - Decrease_Collision_Mode
+    #  - Stop_Collision_Mode
+    #  .
+    #  Default is Decrease_Collision_Mode
+    def SetCollisionMode(self, mode):
+        self.Parameters().SetCollisionMode(mode)
         pass
 
-    ## To mesh with element type Tetra Dominant or hexa Dominant in the boundary layers. 
-    # Default is Tetra Dominant.
-    # @param tetraDominant boolean value
-    def SetElemGenTetraDominant(self, tetraDominant);
-        self.Parameters().SetElemGenTetraDominant(tetraDominant)
+    ## To mesh Boundary Layers growing inward or outward.
+    #  @param mode, one of the following values
+    #  - Layer_Growth_Inward
+    #  - Layer_Growth_Outward
+    #  .
+    #  Default is Layer_Growth_Inward
+    def SetBoundaryLayersGrowth(self, mode):
+        self.Parameters().SetBoundaryLayersGrowth(mode)
+        pass
+
+    ## To mesh with element type Tetra Dominant or hexa Dominant in the remaining volume (outside layers).
+    #  @param mode, one of the following values
+    #  - Generation_Tetra_Dominant
+    #  - Generation_Hexa_Dominant
+    #  .
+    # Default is Generation_Tetra_Dominant
+    def SetElementGeneration(self, mode);
+        self.Parameters().SetElementGeneration(mode)
         pass
 
     ## To mesh adding extra normals at opening ridges and corners.

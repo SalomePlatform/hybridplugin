@@ -149,18 +149,24 @@ public:
   void SetOptimizationLevel(OptimizationLevel level);
   OptimizationLevel GetOptimizationLevel() const;
 
-    /*!
-     * To mesh Boundary Layers growing inward or outward.
-     * Default is inward.
-     */
-    void SetBoundaryLayersInward(bool toBoundaryLayersInward);
-    bool GetBoundaryLayersInward() const;
-    /*!
-     * To mesh with element type Tetra Dominant or hexa Dominant in the boundary layers. 
-     * Default is Tetra Dominant.
-     */
-    void SetElemGenTetraDominant(bool toElemGenTetraDominant);
-    bool GetElemGenTetraDominant() const;
+  /*!
+   * Collision Mode: 0-decrease, 1-stop. Default is decrease
+   */
+  enum CollisionMode { Decrease = 0, Stop };
+  void SetCollisionMode(CollisionMode level);
+  CollisionMode GetCollisionMode() const;
+  /*!
+   * BoundaryLayersGrowth: 0-Layer_Growth_Inward, 1-Layer_Growth_Outward. Default is Layer_Growth_Inward
+   */
+  enum BoundaryLayersGrowth { Layer_Growth_Inward = 0, Layer_Growth_Outward };
+  void SetBoundaryLayersGrowth(BoundaryLayersGrowth level);
+  BoundaryLayersGrowth GetBoundaryLayersGrowth() const;
+  /*!
+   * ElementGeneration: 0-Generation_Tetra_Dominant, 1-Generation_Hexa_Dominant. Default is Generation_Tetra_Dominant
+   */
+  enum ElementGeneration { Generation_Tetra_Dominant = 0, Generation_Hexa_Dominant };
+  void SetElementGeneration(ElementGeneration level);
+  ElementGeneration GetElementGeneration() const;
     /*!
      * To mesh adding extra normals at opening ridges and corners.
      * Default is no.
@@ -342,6 +348,9 @@ public:
   static double DefaultMaximumMemory();
   static double DefaultInitialMemory();
   static short  DefaultOptimizationLevel();
+  static short  DefaultCollisionMode();
+  static short  DefaultBoundaryLayersGrowth();
+  static short  DefaultElementGeneration();
   static std::string DefaultWorkingDirectory();
   static bool   DefaultKeepFiles();
   static short  DefaultVerboseLevel();
@@ -352,8 +361,6 @@ public:
   static bool   DefaultStandardOutputLog();
   static bool   DefaultRemoveLogOnSuccess();
   static double DefaultGradation();
-  static bool   DefaultBoundaryLayersInward();
-  static bool   DefaultElemGenTetraDominant();
   static bool   DefaultAddMultinormals();
   static bool   DefaultSmoothNormals();
   static short  DefaultNbOfBoundaryLayers();
@@ -400,6 +407,9 @@ private:
   double myMaximumMemory;
   double myInitialMemory;
   short  myOptimizationLevel;
+  short  myCollisionMode;
+  short  myBoundaryLayersGrowth;
+  short  myElementGeneration;
   bool   myKeepFiles;
   std::string myWorkingDirectory;
   short  myVerboseLevel;
@@ -412,8 +422,6 @@ private:
   std::string myTextOption;
   double myGradation;
 
-  bool    myBoundaryLayersInward;
-  bool    myElemGenTetraDominant;
   bool    myAddMultinormals;
   bool    mySmoothNormals;
   double  myHeightFirstLayer;

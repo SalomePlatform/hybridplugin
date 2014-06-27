@@ -99,17 +99,21 @@ module HYBRIDPlugin
 
 
     /*!
-     * To mesh Boundary Layers growing inward or outward.
-     * Default is inward.
+     * Collision mode: 0-decrease, 1-stop. Default is decrease
      */
-    void SetBoundaryLayersInward(in boolean toBoundaryLayersInward);
-    boolean GetBoundaryLayersInward();
+    void SetCollisionMode(in short level) raises (SALOME::SALOME_Exception);
+    short GetCollisionMode();
     /*!
-     * To mesh with element type Tetra Dominant or hexa Dominant in the boundary layers. 
-     * Default is Tetra Dominant.
+     * BoundaryLayersGrowth: 0-Layer_Growth_Inward, 1-Layer_Growth_Outward. Default is Layer_Growth_Inward
      */
-    void SetElemGenTetraDominant(in boolean toElemGenTetraDominant);
-    boolean GetElemGenTetraDominant();
+    void SetBoundaryLayersGrowth(in short level) raises (SALOME::SALOME_Exception);
+    short GetBoundaryLayersGrowth();
+    /*!
+     * ElementGeneration: 0-Generation_Tetra_Dominant, 1-Generation_Hexa_Dominant. Default is Generation_Tetra_Dominant
+     */
+    void SetElementGeneration(in short level) raises (SALOME::SALOME_Exception);
+    short GetElementGeneration();
+    
     /*!
      * To mesh adding extra normals at opening ridges and corners.
      * Default is no.

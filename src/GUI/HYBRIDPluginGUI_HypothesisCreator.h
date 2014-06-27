@@ -141,18 +141,22 @@ typedef std::set< TEnfMesh*, CompareEnfMeshes > TEnfMeshList;
 
 typedef struct
 {
-  bool    myToMeshHoles,myToMakeGroupsOfDomains,myKeepFiles,myToCreateNewNodes,myBoundaryRecovery,myFEMCorrection,myRemoveInitialCentralPoint,
+  bool    myToMeshHoles, myToMakeGroupsOfDomains,
+          myKeepFiles, myToCreateNewNodes,
+          myBoundaryRecovery, myFEMCorrection,
+          myRemoveInitialCentralPoint,
           myLogInStandardOutput, myRemoveLogOnSuccess;
   double  myMaximumMemory,myInitialMemory;
   int     myOptimizationLevel;
+  int     myCollisionMode;
+  int     myBoundaryLayersGrowth;
+  int     myElementGeneration;
   QString myName,myWorkingDir,myTextOption;
   double  myGradation;
   short   myVerboseLevel;
   TEnfVertexList myEnforcedVertices;
   TEnfMeshList myEnforcedMeshes;
-  bool    myBoundaryLayersInward,
-          myElemGenTetraDominant,
-          myAddMultinormals,
+  bool    myAddMultinormals,
           mySmoothNormals;
   double  myHeightFirstLayer,
           myBoundaryLayersProgression,
@@ -223,8 +227,9 @@ private:
   QCheckBox*          myToMeshHolesCheck;
   QCheckBox*          myToMakeGroupsOfDomains;
   QComboBox*          myOptimizationLevelCombo;
-  QCheckBox*          myBoundaryLayersInwardCheck;
-  QCheckBox*          myElemGenTetraDominantCheck;
+  QComboBox*          myCollisionModeCombo;
+  QComboBox*          myBoundaryLayersGrowthCombo;
+  QComboBox*          myElementGenerationCombo;
   QCheckBox*          myAddMultinormalsCheck;
   QCheckBox*          mySmoothNormals;
   QWidget*            myAdvGroup;

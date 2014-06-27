@@ -28,16 +28,28 @@
         <translation>Hypothesis Construction</translation>
     </message>
     <message>
-        <source>HYBRID_LAYERS_INWARD</source>
-        <translation>Inward growth of boundary layers</translation>
+        <source>HYBRID_BOUNDARY_LAYERS_GROWTH</source>
+        <translation>Growth of boundary layers</translation>
     </message>
     <message>
-        <source>HYBRID_LAYERS_Outward</source>
-        <translation>Outward growth growth of boundary layers if deselected</translation>
+        <source>HYBRID_LAYER_GROWTH_INWARD</source>
+        <translation>Inward growth</translation>
     </message>
     <message>
-        <source>HYBRID_TETRA_DOMINANT</source>
-        <translation>Mesh with tetrahedra in the remaining volume</translation>
+        <source>HYBRID_LAYER_GROWTH_OUTWARD</source>
+        <translation>Outward growth</translation>
+    </message>
+    <message>
+        <source>HYBRID_GENERATION_ELEMENT</source>
+        <translation>Element type for mesh in the remaining volume</translation>
+    </message>
+    <message>
+        <source>HYBRID_GENERATION_TETRA_DOMINANT</source>
+        <translation>Tetrahedra dominant</translation>
+    </message>
+    <message>
+        <source>HYBRID_GENERATION_HEXA_DOMINANT</source>
+        <translation>Hexahedra dominant</translation>
     </message>
     <message>
         <source>HYBRID_ADD_MULTINORMALS</source>
@@ -82,6 +94,18 @@
     <message>
         <source>KEEP_WORKING_FILES</source>
         <translation>Keep all working files</translation>
+    </message>
+    <message>
+        <source>COLLISION_MODE</source>
+        <translation>Behavior in case of collision between layers</translation>
+    </message>
+    <message>
+        <source>COLLISION_DECREASE</source>
+        <translation>Decrease height of layers</translation>
+    </message>
+    <message>
+        <source>COLLISION_STOP</source>
+        <translation>Reduce number of layers locally</translation>
     </message>
     <message>
         <source>LEVEL_NONE</source>
