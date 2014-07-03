@@ -193,7 +193,7 @@
     </message>
     <message>
         <source>HYBRID_ENFORCED_MESHES</source>
-        <translation>Enforced meshes</translation>
+        <translation>Layers meshes</translation>
     </message>
     <message>
         <source>HYBRID_ENF_NAME_COLUMN</source>
