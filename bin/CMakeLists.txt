@@ -18,3 +18,16 @@
 #
 
 SALOME_CONFIGURE_FILE(VERSION.in VERSION INSTALL ${SALOME_INSTALL_BINS})
+
+
+# scripts / static / binaries
+# temporary standalone project version of mg-hybrid.exe
+SET(_bin_SCRIPTS
+  essai.bash
+  mg-hybrid.exe
+  mg-hybrid.exe_Linux_64_avril2014
+)
+
+
+# --- rules ---
+SALOME_INSTALL_SCRIPTS("${_bin_SCRIPTS}" ${SALOME_INSTALL_BINS})

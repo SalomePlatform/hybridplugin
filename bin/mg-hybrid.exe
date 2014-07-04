@@ -1,0 +1,21 @@
+#!/bin/bash
+
+#bash script mg-hybrid.exe
+#we have renamed binary executable mg-hybrid.exe V1.3.0 as mg-hybrid.exe_Linux_64_avril2014
+#to assume call of other beta-versions of distene mg-hybrid.exe code in standalone plugin HYBRIDPLUGIN sources
+#and also assume licence file set to overriding licence file of other distene products ( HEXOTIC, GHS3D, etc... )
+#all that for for only one call of mg-hybrid.exe from salome plugin HYBRIDPLUGIN
+
+#echo "mg-hybrid.exe initial parameters are:" $1 $2 $3 $4 
+echo "mg-hybrid.exe initial parameters are:" $*
+#$0 is ignored
+
+export DISTENE_LICENSE_FILE="Use global envvar: DLIM8VAR"
+export DLIM8VAR="dlim8 1:1:29030@132.166.151.49/84c419b8::87af196ab2a936ab31363624539bff8096fbe1f3c83028c8f6b399b0a904ef85"
+
+echo "mg-hybrid.exe assume licence file set:"
+env | grep DLIM
+
+#mg-hybrid.exe_Linux_64_avril2014 --help
+mg-hybrid.exe_Linux_64_avril2014 $*
+

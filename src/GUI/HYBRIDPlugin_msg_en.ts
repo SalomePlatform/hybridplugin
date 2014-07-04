@@ -32,12 +32,27 @@
         <translation>Growth of boundary layers</translation>
     </message>
     <message>
+        <source>HYBRID_BOUNDARY_LAYERS_HELP</source>
+        <translation>Pay attention:
+due to random conventions of normals orientations of many mesher,
+downward means inward and upward means outward ...
+... or vice versa.</translation>
+    </message>
+    <message>
         <source>HYBRID_LAYER_GROWTH_INWARD</source>
         <translation>Inward growth</translation>
     </message>
     <message>
         <source>HYBRID_LAYER_GROWTH_OUTWARD</source>
         <translation>Outward growth</translation>
+    </message>
+    <message>
+        <source>HYBRID_LAYER_GROWTH_UPWARD</source>
+        <translation>Upward growth</translation>
+    </message>
+    <message>
+        <source>HYBRID_LAYER_GROWTH_DOWNWARD</source>
+        <translation>Downward growth</translation>
     </message>
     <message>
         <source>HYBRID_GENERATION_ELEMENT</source>
