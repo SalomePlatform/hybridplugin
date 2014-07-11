@@ -862,7 +862,7 @@ static bool readGMFFile(const char*                     theFile,
                   &id[iElem*tabRef[token]+4], &id[iElem*tabRef[token]+5], &id[iElem*tabRef[token]+6], &id[iElem*tabRef[token]+7], &domainID[iElem]);
     }
     std::cout << tmpStr << std::endl;
-    std::cout << std::endl;
+    //std::cout << std::endl;
 
     switch (token) {
     case GmfCorners:
@@ -1105,8 +1105,8 @@ static bool writeGMFFile(const char*                                     theMesh
                          std::map<std::vector<double>, std::string> &    enfVerticesWithGroup,
                          HYBRIDPlugin_Hypothesis::THYBRIDEnforcedVertexCoordsValues & theEnforcedVertices)
 {
-  MESSAGE("writeGMFFile w/o geometry");
-  std::cout << "!!!!!!!!!!!writeGMFFile w/o geometry..." << std::endl;
+  //MESSAGE("writeGMFFile w/o geometry");
+  std::cout << "!!!!!!!!!!!writeGMFFile w/o geometry for HYBRIDPLUGIN..." << std::endl;
   std::string tmpStr;
   int idx, idxRequired = 0, idxSol = 0;
   //tabg each dummyint
@@ -1489,17 +1489,17 @@ static bool writeGMFFile(const char*                                     theMesh
   
   
   // GmfVertices
-  std::cout << "Begin writting required nodes in GmfVertices" << std::endl;
+  std::cout << "Begin writing required nodes in GmfVertices" << std::endl;
   std::cout << "Nb vertices: " << theOrderedNodes.size() << std::endl;
   GmfSetKwd(idx, GmfVertices, theOrderedNodes.size()); //theOrderedNodes.size()+solSize)
   for (hybridNodeIt = theOrderedNodes.begin();hybridNodeIt != theOrderedNodes.end();++hybridNodeIt) {
     GmfSetLin(idx, GmfVertices, (*hybridNodeIt)->X(), (*hybridNodeIt)->Y(), (*hybridNodeIt)->Z(), dummyint1);
   }
 
-  std::cout << "End writting required nodes in GmfVertices" << std::endl;
+  std::cout << "End writing required nodes in GmfVertices" << std::endl;
 
   if (requiredNodes + solSize) {
-    std::cout << "Begin writting in req and sol file" << std::endl;
+    std::cout << "Begin writing in req and sol file" << std::endl;
     aNodeGroupByHybridId.resize( requiredNodes + solSize );
     idxRequired = GmfOpenMesh(theRequiredFileName, GmfWrite, GMFVERSION, GMFDIMENSION);
     if (!idxRequired) {
@@ -1542,7 +1542,7 @@ static bool writeGMFFile(const char*                                     theMesh
 #endif
       usedEnforcedNodes++;
     }
-    std::cout << "End writting in req and sol file" << std::endl;
+    std::cout << "End writing in req and sol file" << std::endl;
   }
 
   int nedge[2], ntri[3];
@@ -1611,8 +1611,9 @@ static bool writeGMFFile(const char*                                     theMesh
       GmfSetLin(idx, GmfTriangles, ntri[0], ntri[1], ntri[2], dummyint5);
       aFaceGroupByHybridId[k] = "";
     }
-    if ( !theHelper.GetMesh()->HasShapeToMesh() )
-      SMESHUtils::FreeVector( theFaceByHybridId );
+    
+    if ( !theHelper.GetMesh()->HasShapeToMesh() ) SMESHUtils::FreeVector( theFaceByHybridId ); 
+    std::cout << "Enforced triangles size " << theKeptEnforcedTriangles.size() << std::endl;
     if (theKeptEnforcedTriangles.size()) {
       for(elemSetIt = theKeptEnforcedTriangles.begin() ; elemSetIt != theKeptEnforcedTriangles.end() ; ++elemSetIt,++k) {
         elem = (*elemSetIt);
@@ -3092,7 +3093,7 @@ bool HYBRIDPlugin_HYBRID::Compute(SMESH_Mesh&         theMesh,
   //  cmd += TCollection_AsciiString(" --required_vertices ") + aGenericNameRequired;
   cmd += TCollection_AsciiString(" --out ") + aResultFileName;
   if ( !_logInStandardOutput )
-    cmd += TCollection_AsciiString(" &>" ) + aLogFileName;  // dump into file
+    cmd += TCollection_AsciiString(" 1>" ) + aLogFileName;  // dump into file
 
   std::cout << std::endl;
   std::cout << "Hybrid execution with geometry..." << std::endl;
@@ -3359,7 +3360,7 @@ bool HYBRIDPlugin_HYBRID::Compute(SMESH_Mesh&         theMesh,
   //  cmd += TCollection_AsciiString(" --required_vertices ") + aGenericNameRequired;
   cmd += TCollection_AsciiString(" --out ") + aResultFileName;
   if ( !_logInStandardOutput )
-    cmd += TCollection_AsciiString(" &>" ) + aLogFileName;  // dump into file
+    cmd += TCollection_AsciiString(" 1> " ) + aLogFileName;  // dump into file
 
   std::cout << std::endl;
   std::cout << "Hybrid execution w/o geometry..." << std::endl;

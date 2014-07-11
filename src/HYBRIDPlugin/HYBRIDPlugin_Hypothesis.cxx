@@ -1742,6 +1742,8 @@ std::string HYBRIDPlugin_Hypothesis::CommandToRun(const HYBRIDPlugin_Hypothesis*
   bool p_mat   = ( hyp->myTextOption.find("--multinormals_angle_threshold ")  != std::string::npos );
   bool p_sn    = ( hyp->myTextOption.find("--smooth_normals ")  != std::string::npos );
 
+  bool nolayers = false;
+  
   //help mode
   if ( p_h ) {
     cmd += " --help ";
@@ -1772,8 +1774,14 @@ std::string HYBRIDPlugin_Hypothesis::CommandToRun(const HYBRIDPlugin_Hypothesis*
   //  cmd += 0; //TODO hyp->my;
   //}
   
-  cmd += " --boundary_layers_surface_ids 6 "; //as triangles of enforced mesh
-  
+  //no layers?
+  if ( !p_nobl && hyp ) {
+    if ( hyp->myNbOfBoundaryLayers < 1 ) nolayers = true;
+  }
+  if ( !p_hotfl && hyp ) {
+    if ( hyp->myHeightFirstLayer < 1e-50 ) nolayers = true;
+  }
+    
   if ( !p_blsd && hyp ) {
     if ( hyp->myBoundaryLayersGrowth >= 0 && hyp->myBoundaryLayersGrowth <= 1 ) {
       const char* value[] = { "1" , "-1" };
@@ -1789,13 +1797,21 @@ std::string HYBRIDPlugin_Hypothesis::CommandToRun(const HYBRIDPlugin_Hypothesis*
   
   if ( !p_nobl && hyp ) {
     cmd += " --number_of_boundary_layers ";
-    cmd += hyp->myNbOfBoundaryLayers;
+    if ( nolayers )
+      cmd += 0;
+    else
+      cmd += hyp->myNbOfBoundaryLayers;
   }
   
   if ( !p_blgp && hyp ) {
     cmd += " --boundary_layers_geometric_progression ";
     cmd += hyp->myBoundaryLayersProgression;
   }
+
+  //--boundary_layers_surface_ids 5 #for all wrap shell
+  //--boundary_layers_surface_ids 6 #for all enfMeshList
+  //TODO if ( !nolayers ) cmd += " --boundary_layers_surface_ids 5,6 "; //as all wrap shell and triangles of enforced mesh
+  if ( !nolayers ) cmd += " --boundary_layers_surface_ids 6 "; //as triangles of enforced mesh
   
   if ( !p_eg && hyp ) {
     if ( hyp->myElementGeneration >= 0 && hyp->myElementGeneration <= 1 ) {
@@ -1873,7 +1889,8 @@ std::string HYBRIDPlugin_Hypothesis::GetFileName(const HYBRIDPlugin_Hypothesis* 
 
 std::string HYBRIDPlugin_Hypothesis::GetExeName()
 {
-  return "mg-hybrid.exe";
+  //call mg-hybrid.bash is script which assumes new project version(s) mg-hybrid.exe_Linux_64_avril2014 and special? licence.
+  return "mg-hybrid.bash";
 }
 
 //================================================================================

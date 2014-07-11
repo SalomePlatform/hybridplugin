@@ -1245,9 +1245,8 @@ void HYBRIDPluginGUI_HypothesisCreator::onAddEnforcedMesh()
 //     groupName = myGlobalGroupName->text().toStdString();
 
   if (boost::trim_copy(groupName).empty())
-    groupName = "";
+    groupName = "LayersGroup"; //have to be not empty until non used
 
-  
   int elementType = myEnfMeshConstraint->currentIndex();
   
   

@@ -6,57 +6,160 @@
 HYBRID Parameters hypothesis works only with <b>MeshGems-Hybrid</b> 
 algorithm. This algorithm is a commercial software.
 
-To get a licence, visit http://www.distene.com/en/corp/eval-distene.html
+To get a licence, visit http://www.distene.com and http://www.meshgems.com/
 
 \tableofcontents
 
 \section hybrid_general_parameters General parameters
 
-\image html hybrid_parameters_basic.png
+\image html hybrid_hypothesis_arguments.png
 
-- <b>Name</b> - allows to define the name of the hypothesis (HYBRID 
-Parameters by default).
+- <b>hybrid parameters</b> - MeshGems-Hybrid is actually a project, waiting for a distene documentation.
+See MeshGems-Hybrid help command:
 
-<b>This section is obsolete... TODO!!!...</b>
+\verbatim
 
-- <b>Mesh holes</b> - if checked, the algorithm will 
-create mesh in the holes inside a solid shape, else only the outermost
-shape will be meshed. Volumic elements created within holes are bound
-to the solid.
+$> mg-hybrid.exe_Linux_64_juillet2014 --help
 
-- <b>Make groups of domains</b> - if checked, the algorithm will
-create groups of just generated elements corresponding to each mesh
-domain.<br>
+    =============================================
+    MG-Hybrid (b8) -- MeshGems 1.3-5 (July, 2014)
+    =============================================
 
-- <b>Optimization level</b> - allows choosing the required
-optimization level (higher level of optimisation provides better mesh,
-but can be time-consuming):
+        Distene SAS
+           Campus Teratec
+           2, rue de la Piquetterie
+           91680 Bruyeres le Chatel
+           FRANCE
+        Phone: +33(0)970-650-219   Fax: +33(0)169-269-033
+        EMail: <support@distene.com>
 
-  - none
+        Running MG-Hybrid (b8) (Copyright 2014 by Distene SAS)
+           date of run: 10-Jul-2014 AT 13:46:28
+           running on : Linux 2.6.32-431.11.2.el6.centos.plus.x86_64 x86_64
+           using modules: 
+                MeshGems-Core 1.3-4
 
-  - light
+        MeshGems is a Registered Trademark of Distene SAS
 
-  - medium (standard)
 
-  - standard+
 
-  - strong
+MeshGems-Hybrid USAGE
+    mg-hybrid.exe_Linux_64_juillet2014 [-h] [-v <verbose>] [-i <filein>] \
+        [-o <fileout>] [--max_number_of_threads <maxthreads>] \
+        [--boundary_layers_surface_ids <list>] \
+        [--boundary_layers_imprint_ids <list>] \
+        [--boundary_layers_subdomain_direction <dir>] \
+        [--height_of_the_first_layer <height>] \
+        [--number_of_boundary_layers <number>] \
+        [--boundary_layers_geometric_progression <real>] [--gradation <real>] \
+        [--element_generation <type>] [--collision_mode <mode>] \
+        [--add_multinormals <yes|no>] \
+        [--multinormals_angle_threshold <angle>] [--smooth_normals <yes|no>]
+
+  -h --help
+          prints this help.
+
+  -v --verbose <verbose>
+          Sets the verbosity level parameter.
+          The <verbose> parameter must be in the range 0 to 10:
+            0 : no detail
+            10 : very detailed
+          Default: 3
+
+  -i --in <filein>
+          Sets the input file.
+          (MANDATORY)
+
+  -o --out <fileout>
+          Sets the output file.
+          If unset, _hybrid is appended to the input file basename.
+          Using an existing file is forbidden.
+          Using the same file as --in is forbidden.
+
+     --max_number_of_threads <maxthreads>
+          Sets the maximum number of threads to be used in parallel.
+          Default: 4
+
+     --boundary_layers_surface_ids <list>
+          Comma separated list of surface references to be used to grow layer.
+
+     --boundary_layers_imprint_ids <list>
+          Comma separated list of surface references that are imprinted by
+          boundary layers.
+
+     --boundary_layers_subdomain_direction <dir>
+          Describes whether the layers grow inwards or outwards.
+          if <dir> is:
+           1 : means the layers grow inward
+          -1 : means the layers grow outward
+          Default: 1
+
+     --height_of_the_first_layer <height>
+          Sets the height of the first layer.
+
+     --number_of_boundary_layers <number>
+          Sets the number of boundary layers.
+          Default: 1
+
+     --boundary_layers_geometric_progression <real>
+          Sets the geometric progression for the boundary layer growth (layer
+          number i position is i * h * g^i).
+          Default: 1.0
+
+     --gradation <real>
+          Sets the gradation for the boundary layer height.
+          Default: 2.0
+
+     --element_generation <type>
+          Sets the element type for the mesh generation.
+          If <type> is:
+          tetra-dominant : prismatic or hexahedral elements in the boundary
+          layers, tetrahedra in the remaining volume
+          hexa-dominant : prismatic or hexahedral elements in the boundary
+          layers, hexcore in the remaining volume
+          Default: tetra-dominant
+
+     --collision_mode <mode>
+          Sets the behavior in case of collision between layers.
+          If <mode> is:
+          decrease : keep the number of desired layer but decrease the height
+          of the layers to avoid collision
+          stop : stop locally the layers generation; the number of desired
+          layer may not be respected
+          Default: skip
+
+     --add_multinormals <yes|no>
+          Add extra normals at opening ridges and corners.
+          Default: no
+
+     --multinormals_angle_threshold <angle>
+          Set the maximum angle between the multiple normals at opening ridges
+          .
+          Default: 30
+
+     --smooth_normals <yes|no>
+          Smooth normals at closed ridges and corners.
+          Default: no
+
+
+ ==============================================================================
+                   MeshGems-Hybrid SOFTWARE 1.3-5 (July, 2014) 
+                      compiled Jul  4 2014 14:33:45 GMT
+                                 END OF SESSION
+           Copyright 2014 by Distene SAS  All Rights Reserved
+ ==============================================================================
+      ( Distene SAS
+	Phone: +33(0)164-908-596     Fax: +33(0)169-269-033
+	EMail: <support@distene.com> )
+
+\endverbatim
+\n
 
 \ref hybrid_top "Back to top"
 
 \section hybrid_advanced_parameters Advanced parameters
 
-\image html hybrid_parameters_advanced.png
-
-\subsection memory_settings Memory settings
-
-- <b>Maximum memory size</b> - launches hybrid software with
-work space limited to the specified amount of RAM, in Mbytes. If this option is
-checked off, the software will be launched with 7O% of the total RAM space.
-
-- <b>Initial memory size</b> - starts hybrid software with
-the specified amount of work space, in Mbytes. If this option is checked off, the
-software will be started with 100 Megabytes of working space.
+\image html hybrid_hypothesis_advanced.png
 
 \subsection log Logs and debug
 
@@ -90,85 +193,22 @@ launch of the mesher. The log file (if any) is also kept if this option is check
 
 \subsection advanced_meshing_options Advanced meshing options
 
-- <b>Create new nodes</b> - if this option is checked off, hybrid
-tries to create tetrahedrons using only the nodes of the 2D mesh.
-
-- <b>Remove the initial central point</b> TetMesh-HYBRID adds an internal point 
-at the gravity centre of the bounding box to speed up and to simplify 
-the meshing process. However, it is possible to refrain from creating 
-this point by using the command line option -no initial central point. This can be
-particularly useful to generate a volume mesh without internal points at all and in some rare cases
-at the boundary regeneration phase when it is impossible to proceed
-with the standard options
-(for example, when one dimension of the domain is more than 20 times greater than the other two).
-Use this option if the boundary regeneration has failed with the standard parameters and before using
-the recovery version (command line option -C).
-Note: when using this option, the speed of the meshing process may
-decrease, and the quality may change.
-Note: the boundary regeneration may fail with this option, in some rare cases.
-
-- <b>Use boundary recovery version</b> - enables using a
-boundary recovery module which tries to
-create volume meshes starting from very poor quality surface meshes
-(almost flat triangles on the surface, high density propagation,
-extreme aspect ratios, etc.) which fails with the standard version. The
-resulting volume mesh will however most likely have a very poor
-quality (poor aspect ratio of elements, tetrahedra with a very small
-positive volume).
-
-- <b>Use FEM correction</b> - Applies finite-element correction by 
-replacing overconstrained elements where it is possible. At first the process 
-slices the overconstrained edges and at second the overconstrained 
-facets. This ensures that there are no edges with two boundary
-vertices and that there are no facets with three boundary vertices. TetMesh-HYBRID gives the initial 
-and final overconstrained edges and facets. It also gives the facets
-which have three edges on the boundary.
-Note: when using this option, the speed of the meshing process may 
-decrease, quality may change, and the smallest volume may be smaller.
-By default, the FEM correction is not used.
-
-- <b>Volumic gradation</b> - Defines the volumic ratio between 2 consecutive elements.
-WARNING: Changing the default value of this parameter may dramatically decrease the quality of the resulting mesh.
-
 - <b>Option as text</b> - allows to input in the command line any text
-for hybrid, for example, advanced options.
+for hybrid argument from "mg-hybrid.exe help", and future advanced options...
 
 \ref hybrid_top "Back to top"
 
-\section hybrid_enforced_vertices Enforced vertices
+\section hybrid_layers_meshes Layers meshes
 
-\image html hybrid_enforced_vertices.png
+\image html hybrid_hypothesis_layers.png
 
-HYBRID algorithm can locally make the mesh finer. It is possible to
-define enforced vertices in the volume where the mesh will be detailed.
-A node will be created at the enforced vertex coordinates.
+HYBRID algorithm mesh layers on groups of faces. Pay attention: theses groups should be defined
+into the shell mesh from a previous group defined in the geometry.
 
-An enforced vertex is defined by:
-- A vertex
-  - from GEOM (Vertex, Compound) - only avaible on meshes with no
-  geometry attached
-  - or from (x,y,z) cartesian coordinates
-- A constant physical size
-- If a group name is given, the created node will be added to the
-group. If the group does not exist, it is created.
+- If a group is added, their faces will be source to generate layers
+the group.
 
-\ref hybrid_top "Back to top"
-
-\section hybrid_enforced_meshes Enforced Meshes
-
-\image html hybrid_enforced_meshes.png
-
-HYBRID algorithm can be forced by other meshes, sub-meshes or
-groups. The constraint elements should be contained
-entirely into the solid mesh.
-- The constraint element types are:
-  - NODE
-  - EDGE
-  - FACE
-- If a group name is given, the enforced elements will be added to
-the group. If the group does not exist, it is created.
-
-<br><b>See Also</b> a sample TUI Script of the \ref tui_hybrid "creation of a MG-Hybrid hypothesis", including enforced vertices and meshes.
+<br><b>See Also</b> a sample TUI Script of the \ref tui_hybrid "creation of a MG-Hybrid hypothesis".
 
 \ref hybrid_top "Back to top"
 

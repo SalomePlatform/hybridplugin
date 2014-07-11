@@ -11,8 +11,6 @@ Below you can see an example of usage of the HYBRIDPluginBuilder Python API for 
 \anchor tui_hybrid
 
 -# \ref tui_hybrid_basic
--# \ref tui_hybrid_enforced_vertices
--# \ref tui_hybrid_enforced_meshes
 
 \section tui_hybrid_basic Construction of Mesh using MG-Hybrid algorithm
 
@@ -20,31 +18,6 @@ Below you can see an example of usage of the HYBRIDPluginBuilder Python API for 
 <h2>Example of mesh generation with HYBRID algorithm:</h2>
 \tui_script{hybriddemo.py}
 
-
-\image html hybrid_screenshot.png Hybrid mesh without hypothesis
-
-\ref tui_hybrid "Back to top"
-
-\section tui_hybrid_enforced_vertices Adding enforced vertices
-
-<h2>Example of enforced vertices with HYBRID algorithm:</h2>
-\tui_script{hybrid_enfvert.py}
-
-
-\image html hybrid_screenshot_enf1.png Hybrid mesh with enforced vertex
-\image html hybrid_screenshot_enf2.png Hybrid mesh with enforced vertex from GEOM vertex
-
-\ref tui_hybrid "Back to top"
-
-\section tui_hybrid_enforced_meshes Adding enforced mesh
-
-<h2>Example of enforced meshes with HYBRID algorithm:</h2>
-\tui_script{hybrid_enfmesh.py}
-
-\image html hybrid_screenshot_enf3.png
-\image html hybrid_screenshot_enf4.png
-\image html hybrid_screenshot_enf5.png
-\image html hybrid_screenshot_enf6.png
 
 \ref tui_hybrid "Back to top"
 
