@@ -19,15 +19,16 @@ fi
 echo "HOST" $HOST
 
 #we need to licence for mg-hybrid.exe
-if [ $HOST == "hpcspot" ]
-  then
-    #env openmpi centos6.5 hpcspot.com
-    export DISTENE_LICENSE_FILE="Use global envvar: DLIM8VAR"
-    export DLIM8VAR="dlim8 1:1:29030@10.27.51.1/002590c96d98::8fbdc02cde090ca0369ad028e839065b97709e3c33e640eb6a3c2c7e40fe3985"
-  else
-    export DISTENE_LICENSE_FILE="Use global envvar: DLIM8VAR"
-    export DLIM8VAR="dlim8 1:1:29030@132.166.151.49/84c419b8::87af196ab2a936ab31363624539bff8096fbe1f3c83028c8f6b399b0a904ef85"
-fi
+#for example, have to be set
+#if [ $HOST == "hpcspot" ]
+#  then
+#    #env openmpi centos6.5 hpcspot.com
+#    export DISTENE_LICENSE_FILE="Use global envvar: DLIM8VAR"
+#    export DLIM8VAR="dlim8 1:1:29030@10.27.51.1/002590c96d98::8fbdc02cde090ca0369ad028e839065b97709e3c33e640eb6a3c2c7e40fe3985"
+#  else
+#    export DISTENE_LICENSE_FILE="Use global envvar: DLIM8VAR"
+#    export DLIM8VAR="dlim8 1:1:29030@132.166.151.49/84c419b8::87af196ab2a936ab31363624539bff8096fbe1f3c83028c8f6b399b0a904ef85"
+#fi
 
 echo "mg-hybrid.bash juillet2014 assume licence file set:"
 env | grep DLIM
