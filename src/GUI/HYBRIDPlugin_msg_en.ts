@@ -12,7 +12,7 @@
         <translation>HYBRID</translation>
     </message>
     <message>
-        <source>HYBRID_OPTIMIZATIOL_LEVEL</source>
+        <source>HYBRID_OPTIMIZATION_LEVEL</source>
         <translation>Optimization level</translation>
     </message>
     <message>
@@ -93,6 +93,10 @@ downward means inward and upward means outward ...
     <message>
         <source>HYBRID_TO_MESH_HOLES</source>
         <translation>Mesh holes</translation>
+    </message>
+    <message>
+        <source>HYBRID_LAYERS_ON_ALL_WRAP</source>
+        <translation>Mesh layers on all wrap</translation>
     </message>
     <message>
         <source>HYBRID_TO_MAKE_DOMAIN_GROUPS</source>

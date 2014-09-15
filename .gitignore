@@ -1,7 +1,19 @@
+# Compiled source
+#################
+*.pyc
+*.pyo
+
+# Edition bak
+#################
 *~
 *.bak
-*.pyc
+*.old
+*_old
+
 .nfs*
+
+# AUTOTOOLS
+#################
 Makefile.in
 aclocal.m4
 adm_local/unix/config_files/l*m4

@@ -202,11 +202,12 @@ for hybrid argument from "mg-hybrid.exe help", and future advanced options...
 
 \image html hybrid_hypothesis_layers.png
 
-HYBRID algorithm mesh layers on groups of faces. Pay attention: theses groups should be defined
+HYBRID algorithm mesh layers on groups of faces. If <b>Mesh layers on all wrap</b>
+is checked, all wrap is meshed as layers (as boundary_layers_surface_ids 5), else
+only submeshes selected an added are meshed as layers (as boundary_layers_surface_ids 6).
+Pay attention: theses groups should be defined
 into the shell mesh from a previous group defined in the geometry.
 
-- If a group is added, their faces will be source to generate layers
-the group.
 
 <br><b>See Also</b> a sample TUI Script of the \ref tui_hybrid "creation of a MG-Hybrid hypothesis".
 

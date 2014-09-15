@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-# Copyright (C) 2007-2013  CEA/DEN, EDF R&D
+# Copyright (C) 2007-2014  CEA/DEN, EDF R&D
 #
 # This library is free software; you can redistribute it and/or
 # modify it under the terms of the GNU Lesser General Public
 # License as published by the Free Software Foundation; either
-# version 2.1 of the License.
+# version 2.1 of the License, or (at your option) any later version.
 #
 # This library is distributed in the hope that it will be useful,
 # but WITHOUT ANY WARRANTY; without even the implied warranty of
@@ -52,7 +52,7 @@ Generation_Tetra_Dominant, Generation_Hexa_Dominant = 0,1
 # Mesh algo type identifiers
 #----------------------------
 
-## Algorithm type: HYBRID tetrahedron 3D algorithm, see HYBRID_Algorithm
+## Algorithm type: HYBRID tetra-hexahedron 3D algorithm, see HYBRID_Algorithm
 HYBRID = "HYBRID_3D"
 
 ## Tetrahedron HYBRID 3D algorithm
@@ -89,6 +89,12 @@ class HYBRID_Algorithm(Mesh_Algorithm):
                                           "libHYBRIDEngine.so", UseExisting=0)
             pass
         return self.params
+
+    ## To mesh layers on all wrap. Default is to mesh.
+    #  @param toMesh "mesh layers on all wrap" flag value
+    def SetLayersOnAllWrap(self, toMesh):
+        self.Parameters().SetLayersOnAllWrap(toMesh)
+        pass
 
     """
     obsolete

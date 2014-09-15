@@ -1,9 +1,9 @@
-// Copyright (C) 2004-2013  CEA/DEN, EDF R&D
+// Copyright (C) 2007-2014  CEA/DEN, EDF R&D
 //
 // This library is free software; you can redistribute it and/or
 // modify it under the terms of the GNU Lesser General Public
 // License as published by the Free Software Foundation; either
-// version 2.1 of the License.
+// version 2.1 of the License, or (at your option) any later version.
 //
 // This library is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
@@ -17,10 +17,10 @@
 // See http://www.salome-platform.org/ or email : webmaster.salome@opencascade.com
 //
 
-//  HYBRIDPlugin : C++ implementation
-// File      : HYBRIDPlugin_Hypothesis_i.hxx
-// Date      : 03/04/2006
-// Project   : SALOME
+// ---
+// File   : HYBRIDPlugin_Hypothesis_i.hxx
+// Author : Christian VAN WAMBEKE (CEA)
+// ---
 //
 #ifndef _HYBRIDPlugin_Hypothesis_i_HXX_
 #define _HYBRIDPlugin_Hypothesis_i_HXX_
@@ -45,8 +45,8 @@ class HYBRIDPLUGIN_EXPORT HYBRIDPlugin_Hypothesis_i:
  public:
   // Constructor
   HYBRIDPlugin_Hypothesis_i (PortableServer::POA_ptr thePOA,
-                            int                     theStudyId,
-                            ::SMESH_Gen*            theGenImpl);
+                             int                     theStudyId,
+                             ::SMESH_Gen*            theGenImpl);
   // Destructor
   virtual ~HYBRIDPlugin_Hypothesis_i();
 
@@ -55,6 +55,11 @@ class HYBRIDPLUGIN_EXPORT HYBRIDPlugin_Hypothesis_i:
    */
   void SetToMeshHoles(CORBA::Boolean toMesh);
   CORBA::Boolean GetToMeshHoles();
+  /*!
+   * To mesh "layers on all wrap". Default is to mesh.
+   */
+  void SetLayersOnAllWrap(CORBA::Boolean toMesh);
+  CORBA::Boolean GetLayersOnAllWrap();
   /*!
    * To make groups of volumes of different domains when mesh is generated from skin.
    * Default is to make groups.
@@ -210,8 +215,8 @@ class HYBRIDPLUGIN_EXPORT HYBRIDPlugin_Hypothesis_i:
 
   // Get implementation
   ::HYBRIDPlugin_Hypothesis* GetImpl();
-  
-  // Verify whether hypothesis supports given entity type 
+
+  // Verify whether hypothesis supports given entity type
   CORBA::Boolean IsDimSupported( SMESH::Dimension type );
   
 };

@@ -4,10 +4,6 @@
 <context>
     <name>@default</name>
     <message>
-        <source>HYBRID_TO_MAKE_DOMAIN_GROUPS</source>
-        <translation>Pour créer des groupes de domaines</translation>
-    </message>
-    <message>
         <source>HYBRID_ADV_ARGS</source>
         <translation>Avancé</translation>
     </message>
@@ -16,7 +12,7 @@
         <translation>HYBRID</translation>
     </message>
     <message>
-        <source>HYBRID_OPTIMIZATIOL_LEVEL</source>
+        <source>HYBRID_OPTIMIZATION_LEVEL</source>
         <translation>Niveau d&apos;optimisation</translation>
     </message>
     <message>
@@ -32,8 +28,75 @@
         <translation>Construction de l&apos;hypothèse </translation>
     </message>
     <message>
+        <source>HYBRID_BOUNDARY_LAYERS_GROWTH</source>
+        <translation>Croissance des couches limites</translation>
+    </message>
+    <message>
+        <source>HYBRID_BOUNDARY_LAYERS_HELP</source>
+        <translation>Attention:
+chaque mailleur a sa propre convention sur l&apos;orientation de la normale,
+en conséquence au dessous signifie à l&apos;intérieur et au dessus signifie à l'extérieur ...
+... ou vice versa.</translation>
+    </message>
+    <message>
+        <source>HYBRID_LAYER_GROWTH_INWARD</source>
+        <translation>Croissance des couches limites à l&apos;intérieur</translation>
+    </message>
+    <message>
+        <source>HYBRID_LAYER_GROWTH_OUTWARD</source>
+        <translation>Croissance des couches limites à l&apos;extérieur</translation>
+    </message>
+    <message>
+        <source>HYBRID_LAYER_GROWTH_UPWARD</source>
+        <translation>Croissance des couches limites au dessus</translation>
+    </message>
+    <message>
+        <source>HYBRID_LAYER_GROWTH_DOWNWARD</source>
+        <translation>Croissance des couches limites au dessous</translation>
+    </message>
+    <message>
+        <source>HYBRID_GENERATION_ELEMENT</source>
+        <translation>Type d&apos;éléments utilisé au coeur du volume</translation>
+    </message>
+    <message>
+        <source>HYBRID_GENERATION_TETRA_DOMINANT</source>
+        <translation>Dominance de tétrahedres</translation>
+    </message>
+    <message>
+        <source>HYBRID_GENERATION_HEXA_DOMINANT</source>
+        <translation>Dominance d&apos;hexaèdres</translation>
+    </message>
+    <message>
+        <source>HYBRID_ADD_MULTINORMALS</source>
+        <translation>Ajout d&apos;extra normales extérieures aux arêtes et coins</translation>
+    </message>
+    <message>
+        <source>HYBRID_MULTINORMAL_ANGLE</source>
+        <translation>Angle des extra normales extérieures</translation>
+    </message>
+    <message>
+        <source>HYBRID_SMOOTH_NORMALS</source>
+        <translation>Lissage des normales intérieures aux arêtes et coins</translation>
+    </message>
+    <message>
+        <source>HYBRID_HeightFirstLayer</source>
+        <translation>Hauteur de la première couche limite</translation>
+    </message>
+    <message>
+        <source>HYBRID_NbOfBoundaryLayers</source>
+        <translation>Nombre de mailles des couches limites</translation>
+    </message>
+    <message>
+        <source>HYBRID_BoundaryLayersProgression</source>
+        <translation>Progression géometrique des couches limites</translation>
+    </message>
+    <message>
         <source>HYBRID_TO_MESH_HOLES</source>
         <translation>Mailler les trous</translation>
+    </message>
+    <message>
+        <source>HYBRID_LAYERS_ON_ALL_WRAP</source>
+        <translation>Mailler les couches limites sur toute l&apos;enveloppe</translation>
     </message>
     <message>
         <source>ADVANCED_MESHING_GROUP_TITLE</source>

@@ -1,9 +1,9 @@
-// Copyright (C) 2004-2013  CEA/DEN, EDF R&D
+// Copyright (C) 2007-2014  CEA/DEN, EDF R&D
 //
 // This library is free software; you can redistribute it and/or
 // modify it under the terms of the GNU Lesser General Public
 // License as published by the Free Software Foundation; either
-// version 2.1 of the License.
+// version 2.1 of the License, or (at your option) any later version.
 //
 // This library is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
@@ -17,10 +17,10 @@
 // See http://www.salome-platform.org/ or email : webmaster.salome@opencascade.com
 //
 
-//  HYBRIDPlugin GUI: GUI for plugged-in mesher HYBRIDPlugin
-//  File   : HYBRIDPluginGUI_HypothesisCreator.cxx
-//  Author : Michael Zorin
-//  Module : HYBRIDPlugin
+// ---
+// File   : HYBRIDPluginGUI_HypothesisCreator.cxx
+// Author : Christian VAN WAMBEKE (CEA)
+// ---
 //
 #include "HYBRIDPluginGUI_HypothesisCreator.h"
 #include "HYBRIDPluginGUI_Enums.h"
@@ -391,14 +391,14 @@ QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
   }
 
   myToMeshHolesCheck = new QCheckBox( tr( "HYBRID_TO_MESH_HOLES" ), myStdGroup );
-  //aStdLayout->addWidget( myToMeshHolesCheck, row, 0, 1, 1 );
+  //aStdLayout->addWidget( myToMeshHolesCheck, row, 0, 1, 1 ); #stay, not view, may be used tomorrow...
   myToMeshHolesCheck->hide();
   myToMakeGroupsOfDomains = new QCheckBox( tr( "HYBRID_TO_MAKE_DOMAIN_GROUPS" ), myStdGroup );
-  //aStdLayout->addWidget( myToMakeGroupsOfDomains, row++, 1, 1, 1 );
+  //aStdLayout->addWidget( myToMakeGroupsOfDomains, row++, 1, 1, 1 ); #stay, not view, may be used tomorrow...
   myToMakeGroupsOfDomains->hide();
   //aStdLayout->addWidget( new QLabel( tr( "HYBRID_OPTIMIZATIOL_LEVEL" ), myStdGroup ), row, 0, 1, 1 );
   myOptimizationLevelCombo = new QComboBox( myStdGroup );
-  //aStdLayout->addWidget( myOptimizationLevelCombo, row++, 1, 1, 1 );
+  //aStdLayout->addWidget( myOptimizationLevelCombo, row++, 1, 1, 1 ); #stay, not view, may be used tomorrow...
   myOptimizationLevelCombo->hide();
 
   QStringList types;
@@ -510,7 +510,6 @@ QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
   // Enforced vertices parameters
   myEnfGroup = new QWidget();
   QGridLayout* anEnfLayout = new QGridLayout(myEnfGroup);
-  
   myEnforcedTableWidget = new QTableWidget(myEnfGroup);
   myEnforcedTableWidget ->setMinimumWidth(300);
   myEnforcedTableWidget->setRowCount( 0 );
@@ -599,6 +598,7 @@ QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
 
   // Enforced meshes parameters
   myEnfMeshGroup = new QWidget();
+  myLayersOnAllWrapCheck = new QCheckBox( tr( "HYBRID_LAYERS_ON_ALL_WRAP" ), myEnfMeshGroup );
   QGridLayout* anEnfMeshLayout = new QGridLayout(myEnfMeshGroup);
   
   myEnforcedMeshTableWidget = new QTableWidget(myEnfGroup);
@@ -629,18 +629,23 @@ QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
   myEnfMeshWdg->SetDefaultText(tr("HYBRID_ENF_SELECT_MESH"), "QLineEdit { color: grey }");
   
   myEnfMeshWdg->AvoidSimultaneousSelection(myEnfVertexWdg);
+  ////myEnfMeshWdg->hide(); //may be used later
   
   QLabel* myMeshConstraintLabel = new QLabel( tr( "HYBRID_ENF_MESH_CONSTRAINT_LABEL" ), myEnfMeshGroup );
   myEnfMeshConstraint = new QComboBox(myEnfMeshGroup);
   myEnfMeshConstraint->insertItems(0,myEnfMeshConstraintLabels);
   myEnfMeshConstraint->setEditable(false);
   myEnfMeshConstraint->setCurrentIndex(2); //EZ: use mesh group of faces for a layer
+  myMeshConstraintLabel->hide(); //may be used later
+  myEnfMeshConstraint->hide(); //may be used later
 
   QLabel* myMeshGroupNameLabel = new QLabel( tr( "HYBRID_ENF_GROUP_LABEL" ), myEnfMeshGroup );
   myMeshGroupName = new QLineEdit(myEnfMeshGroup);
+  myMeshGroupNameLabel->hide(); //may be used later
+  myMeshGroupName->hide(); //may be used later
 
   addEnfMeshButton = new QPushButton(tr("HYBRID_ENF_ADD"),myEnfMeshGroup);
-//   addEnfMeshButton->setEnabled(false);
+  // addEnfMeshButton->setEnabled(false);
   removeEnfMeshButton = new QPushButton(tr("HYBRID_ENF_REMOVE"),myEnfMeshGroup);
     
   // QGroupBox* GroupBox2 = new QGroupBox( myEnfMeshGroup );
@@ -653,11 +658,12 @@ QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
   // GroupBox2VLayout->addWidget( info2 );
   
   // anEnfMeshLayout->addWidget( GroupBox2,                ENF_MESH_WARNING, 0, 1, 2 );
-  anEnfMeshLayout->addWidget(myEnforcedMeshTableWidget, ENF_MESH_MESH, 0, ENF_MESH_NB_LINES , 1);
+  anEnfMeshLayout->addWidget(myLayersOnAllWrapCheck, ENF_MESH_MESH, 0, 1 , 1);
+  anEnfMeshLayout->addWidget(myEnforcedMeshTableWidget, ENF_MESH_MESH+1, 0, ENF_MESH_NB_LINES , 1);
   
   QGridLayout* anEnfMeshLayout2 = new QGridLayout(myEnfMeshGroup);
   anEnfMeshLayout2->addWidget(myEnfMeshWdg,             ENF_MESH_MESH, 0, 1, 2);
-  //TODO remove or er usmay be lateful to select layers...
+  //TODO remove or not be lateful to select layers...
   //anEnfMeshLayout2->addWidget(myMeshConstraintLabel,    ENF_MESH_CONSTRAINT, 0, 1, 1);
   //anEnfMeshLayout2->addWidget(myEnfMeshConstraint,      ENF_MESH_CONSTRAINT, 1, 1, 1);
   //anEnfMeshLayout2->addWidget(myMeshGroupNameLabel,     ENF_MESH_GROUP, 0, 1, 1);
@@ -666,7 +672,7 @@ QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
   anEnfMeshLayout2->addWidget(removeEnfMeshButton,      ENF_MESH_BTN, 1, 1, 1);
   anEnfMeshLayout2->setRowStretch(ENF_MESH_NB_LINES, 1);
   
-  anEnfMeshLayout->addLayout(anEnfMeshLayout2,          ENF_MESH_MESH, 1, ENF_MESH_NB_LINES, 1);
+  anEnfMeshLayout->addLayout(anEnfMeshLayout2,          ENF_MESH_MESH+1, 1, ENF_MESH_NB_LINES, 1);
   anEnfMeshLayout->setRowStretch(ENF_MESH_MESH, 10);
 
   
@@ -679,6 +685,8 @@ QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
   tab->setCurrentIndex( STD_TAB );
 
   // connections
+  //connect( myLayersOnAllWrapCheck,      SIGNAL( toggled( bool ) ), this, SLOT( onLayersOnAllWrap(bool)));
+  connect( myLayersOnAllWrapCheck,      SIGNAL( toggled( bool ) ), this, SLOT( updateWidgets() ) );
   //connect( myToMeshHolesCheck,      SIGNAL( toggled( bool ) ), this, SLOT( onToMeshHoles(bool)));
   //connect( myAdvWidget->maxMemoryCheck,             SIGNAL( toggled( bool ) ), this, SLOT( updateWidgets() ) );
   //connect( myAdvWidget->initialMemoryCheck,         SIGNAL( toggled( bool ) ), this, SLOT( updateWidgets() ) );
@@ -1427,6 +1435,13 @@ void HYBRIDPluginGUI_HypothesisCreator::onRemoveEnforcedVertex()
   myEnforcedTableWidget->selectionModel()->clearSelection();
 }
 
+void HYBRIDPluginGUI_HypothesisCreator::onLayersOnAllWrap(bool isOn)
+{
+   // myToMakeGroupsOfDomains->setEnabled( isOn );
+   // if ( !isOn )
+   //   myToMakeGroupsOfDomains->setChecked( false );
+}
+
 void HYBRIDPluginGUI_HypothesisCreator::onToMeshHoles(bool isOn)
 {
   // myToMakeGroupsOfDomains->setEnabled( isOn );
@@ -1458,6 +1473,12 @@ void HYBRIDPluginGUI_HypothesisCreator::updateWidgets()
 
     myAdvWidget->removeLogOnSuccessCheck->setEnabled( logFileRemovable );
   }
+  bool enabled = !myLayersOnAllWrapCheck->isChecked();
+  myEnforcedMeshTableWidget->setEnabled(enabled);
+  addEnfMeshButton->setEnabled(enabled);
+  removeEnfMeshButton->setEnabled(enabled);
+  myEnfMeshWdg->setEnabled(enabled);
+  //xxx->setEnabled(enabled);
 }
 
 bool HYBRIDPluginGUI_HypothesisCreator::checkParams(QString& msg) const
@@ -1483,7 +1504,7 @@ void HYBRIDPluginGUI_HypothesisCreator::retrieveParams() const
 
   if ( myName )
     myName->setText( data.myName );
-  
+  myLayersOnAllWrapCheck                      ->setChecked    ( data.myLayersOnAllWrap );
   myToMeshHolesCheck                          ->setChecked    ( data.myToMeshHoles );
   myToMakeGroupsOfDomains                     ->setChecked    ( data.myToMakeGroupsOfDomains );
   myOptimizationLevelCombo                    ->setCurrentIndex( data.myOptimizationLevel );
@@ -1742,6 +1763,7 @@ bool HYBRIDPluginGUI_HypothesisCreator::readParamsFromHypo( HYBRIDHypothesisData
   HypothesisData* data = SMESH::GetHypothesisData( hypType() );
   h_data.myName = isCreation() && data ? hypName() : "";
 
+  h_data.myLayersOnAllWrap            = h->GetLayersOnAllWrap();
   h_data.myToMeshHoles                = h->GetToMeshHoles();
   h_data.myToMakeGroupsOfDomains      = /*h->GetToMeshHoles() &&*/ h->GetToMakeGroupsOfDomains();
   h_data.myMaximumMemory              = h->GetMaximumMemory();
@@ -1828,6 +1850,8 @@ bool HYBRIDPluginGUI_HypothesisCreator::storeParamsToHypo( const HYBRIDHypothesi
     if( isCreation() )
       SMESH::SetName( SMESH::FindSObject( h ), h_data.myName.toLatin1().constData() );
 
+    if ( h->GetLayersOnAllWrap() != h_data.myLayersOnAllWrap ) // avoid duplication of DumpPython commands
+      h->SetLayersOnAllWrap ( h_data.myLayersOnAllWrap );
     if ( h->GetToMeshHoles() != h_data.myToMeshHoles ) // avoid duplication of DumpPython commands
       h->SetToMeshHoles      ( h_data.myToMeshHoles );
     if ( h->GetToMakeGroupsOfDomains() != h_data.myToMakeGroupsOfDomains )
@@ -1969,6 +1993,7 @@ bool HYBRIDPluginGUI_HypothesisCreator::readParamsFromWidgets( HYBRIDHypothesisD
 {
   MESSAGE("HYBRIDPluginGUI_HypothesisCreator::readParamsFromWidgets");
   h_data.myName                       = myName ? myName->text() : "";
+  h_data.myLayersOnAllWrap            = myLayersOnAllWrapCheck->isChecked();
   h_data.myToMeshHoles                = myToMeshHolesCheck->isChecked();
   h_data.myToMakeGroupsOfDomains      = myToMakeGroupsOfDomains->isChecked();
   h_data.myMaximumMemory              = myAdvWidget->maxMemoryCheck->isChecked() ? myAdvWidget->maxMemorySpin->value() : -1;

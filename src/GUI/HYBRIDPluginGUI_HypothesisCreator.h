@@ -1,9 +1,9 @@
-// Copyright (C) 2004-2013  CEA/DEN, EDF R&D
+// Copyright (C) 2007-2014  CEA/DEN, EDF R&D
 //
 // This library is free software; you can redistribute it and/or
 // modify it under the terms of the GNU Lesser General Public
 // License as published by the Free Software Foundation; either
-// version 2.1 of the License.
+// version 2.1 of the License, or (at your option) any later version.
 //
 // This library is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
@@ -17,10 +17,10 @@
 // See http://www.salome-platform.org/ or email : webmaster.salome@opencascade.com
 //
 
-//  HYBRIDPlugin GUI: GUI for plugged-in mesher HYBRIDPlugin
-//  File   : HYBRIDPluginGUI_HypothesisCreator.h
-//  Author : Michael Zorin
-//  Module : HYBRIDPlugin
+// ---
+// File   : HYBRIDPluginGUI_HypothesisCreator.h
+// Author : Christian VAN WAMBEKE (CEA)
+// ---
 //
 #ifndef HYBRIDPLUGINGUI_HypothesisCreator_HeaderFile
 #define HYBRIDPLUGINGUI_HypothesisCreator_HeaderFile
@@ -141,7 +141,7 @@ typedef std::set< TEnfMesh*, CompareEnfMeshes > TEnfMeshList;
 
 typedef struct
 {
-  bool    myToMeshHoles, myToMakeGroupsOfDomains,
+  bool    myLayersOnAllWrap, myToMeshHoles, myToMakeGroupsOfDomains,
           myKeepFiles, myToCreateNewNodes,
           myBoundaryRecovery, myFEMCorrection,
           myRemoveInitialCentralPoint,
@@ -165,7 +165,7 @@ typedef struct
 } HYBRIDHypothesisData;
 
 /*!
-  \brief Class for creation of HYBRID2D and HYBRID3D hypotheses
+  \brief Class for creation of HYBRID 3D hypotheses
 */
 class HYBRIDPLUGINGUI_EXPORT HYBRIDPluginGUI_HypothesisCreator : public SMESHGUI_GenericHypothesisCreator
 {
@@ -188,6 +188,7 @@ protected:
   virtual QString  type() const;
 
 protected slots:
+  void                onLayersOnAllWrap(bool);
   void                onToMeshHoles(bool);
   void                onDirBtnClicked();
   void                updateWidgets();
@@ -224,6 +225,7 @@ private:
 private:
   QWidget*            myStdGroup;
   QLineEdit*          myName;
+  QCheckBox*          myLayersOnAllWrapCheck;
   QCheckBox*          myToMeshHolesCheck;
   QCheckBox*          myToMakeGroupsOfDomains;
   QComboBox*          myOptimizationLevelCombo;

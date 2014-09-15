@@ -6,6 +6,27 @@
 #and also assume licence file set to overriding licence file of other distene products ( HEXOTIC, GHS3D, etc... )
 #all that for for only one call of mg-hybrid.bash from salome plugin HYBRIDPLUGIN
 
+function findOutFile {
+#find --out parameter result in $resFindOutFile
+while test $# -gt 0; do
+  case "$1" in
+    -o|--out)
+      if [ -z "$2" ]    # $String is null
+      then
+        resFindOutFile="None"
+      else
+        resFindOutFile=$2
+      fi
+      return
+      ;;
+    *)
+      shift
+      ;;
+  esac
+done
+resFindOutFile="None"
+}
+
 #echo "mg-hybrid.bash initial parameters are:" $1 $2 $3 $4 
 echo "mg-hybrid.bash initial parameters are:" $*
 #$0 is ignored
@@ -30,12 +51,18 @@ echo "HOST" $HOST
 #    export DLIM8VAR="dlim8 1:1:29030@132.166.151.49/84c419b8::87af196ab2a936ab31363624539bff8096fbe1f3c83028c8f6b399b0a904ef85"
 #fi
 
-echo "mg-hybrid.bash juillet2014 assume licence file set:"
+echo "mg-hybrid.bash assume licence file set:"
 env | grep DLIM
+
+findOutFile $*
+echo "result output File is:" $resFindOutFile
 
 #mg-hybrid.exe_Linux_64_avril2014 --help
 #mg-hybrid.exe_Linux_64_avril2014 $*
 mg-hybrid.exe_Linux_64_juillet2014 $*
+
+#to EZ and direct debug visualization (with gui salome load script createGroupsOnEntitiesFromGMFFile.py)
+cp -f $resFindOutFile /tmp/tmp.mesh
 
 #ldd `which mg-hybrid.exe_Linux_64_avril2014`
 #	linux-vdso.so.1 =>  (0x00007fff3bfff000)
@@ -43,4 +70,3 @@ mg-hybrid.exe_Linux_64_juillet2014 $*
 #	libm.so.6 => /lib64/libm.so.6 (0x000000358a800000)
 #	libc.so.6 => /lib64/libc.so.6 (0x000000358ac00000)
 #	/lib64/ld-linux-x86-64.so.2 (0x000000358a400000)
-

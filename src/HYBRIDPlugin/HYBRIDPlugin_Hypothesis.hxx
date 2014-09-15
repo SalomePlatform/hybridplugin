@@ -1,9 +1,9 @@
-// Copyright (C) 2004-2013  CEA/DEN, EDF R&D
+// Copyright (C) 2007-2014  CEA/DEN, EDF R&D
 //
 // This library is free software; you can redistribute it and/or
 // modify it under the terms of the GNU Lesser General Public
 // License as published by the Free Software Foundation; either
-// version 2.1 of the License.
+// version 2.1 of the License, or (at your option) any later version.
 //
 // This library is distributed in the hope that it will be useful,
 // but WITHOUT ANY WARRANTY; without even the implied warranty of
@@ -17,10 +17,10 @@
 // See http://www.salome-platform.org/ or email : webmaster.salome@opencascade.com
 //
 
-//  HYBRIDPlugin : C++ implementation
-// File      : HYBRIDPlugin_Hypothesis.hxx
-// Created   : Wed Apr  2 12:21:17 2008
-// Author    : Edward AGAPOV (eap)
+// ---
+// File   : HYBRIDPlugin_Hypothesis.hxx
+// Author : Christian VAN WAMBEKE (CEA)
+// ---
 //
 #ifndef HYBRIDPlugin_Hypothesis_HeaderFile
 #define HYBRIDPlugin_Hypothesis_HeaderFile
@@ -124,6 +124,11 @@ public:
    */
   void SetToMeshHoles(bool toMesh);
   bool GetToMeshHoles(bool checkFreeOption = false) const;
+  /*!
+   * To mesh layers on all wrap. Default is yes.
+   */
+  void SetLayersOnAllWrap(bool toMesh);
+  bool GetLayersOnAllWrap(bool checkFreeOption = false) const;
   /*!
    * To make groups of volumes of different domains when mesh is generated from skin.
    * Default is to make groups.
@@ -344,6 +349,7 @@ public:
   void ClearGroupsToRemove();
   
   static bool   DefaultMeshHoles();
+  static bool   DefaultLayersOnAllWrap();
   static bool   DefaultToMakeGroupsOfDomains();
   static double DefaultMaximumMemory();
   static double DefaultInitialMemory();
@@ -403,6 +409,7 @@ public:
 private:
 
   bool   myToMeshHoles;
+  bool   myLayersOnAllWrap;
   bool   myToMakeGroupsOfDomains;
   double myMaximumMemory;
   double myInitialMemory;
