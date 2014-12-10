@@ -94,6 +94,7 @@ SET(_ts_RESOURCES
   HYBRIDPlugin_images.ts
   HYBRIDPlugin_msg_en.ts
   HYBRIDPlugin_msg_fr.ts
+  HYBRIDPlugin_msg_ja.ts
 )
 
 # resource files / to be processed by uic
