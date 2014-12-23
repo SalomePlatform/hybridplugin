@@ -304,11 +304,11 @@ downward means inward and upward means outward ...
     </message>
     <message>
       <source>HYBRID_ENF_VER_INFO</source>
-      <translation type="unfinished"><b>Warning</b>: Enforced vertices are currently only taken into account for meshes w/o associated geometry.</translation>
+      <translation type="unfinished">&lt;b&gt;Warning&lt;/b&gt;: Enforced vertices are currently only taken into account for meshes w/o associated geometry.</translation>
     </message>
     <message>
       <source>HYBRID_ENF_MESH_INFO</source>
-      <translation type="unfinished"><b>Warning</b>: Enforced meshes are currently only taken into account for meshes w/o associated geometry.</translation>
+      <translation type="unfinished">&lt;b&gt;Warning&lt;/b&gt;: Enforced meshes are currently only taken into account for meshes w/o associated geometry.</translation>
     </message>
   </context>
 </TS>
