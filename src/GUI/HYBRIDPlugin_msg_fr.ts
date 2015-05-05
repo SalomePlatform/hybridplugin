@@ -99,6 +99,10 @@ en conséquence au dessous signifie à l&apos;intérieur et au dessus signifie �
         <translation>Mailler les couches limites sur toute l&apos;enveloppe</translation>
     </message>
     <message>
+        <source>HYBRID_TO_MAKE_DOMAIN_GROUPS</source>
+        <translation>Crée les groupes de domaines</translation>
+    </message>
+    <message>
         <source>ADVANCED_MESHING_GROUP_TITLE</source>
         <translation>Options de maillage avancées</translation>
     </message>
@@ -110,6 +114,19 @@ en conséquence au dessous signifie à l&apos;intérieur et au dessus signifie �
         <source>KEEP_WORKING_FILES</source>
         <translation>Conserver tous les fichiers temporaires</translation>
     </message>
+    <message>
+        <source>COLLISION_MODE</source>
+        <translation>Comportement en cas de collision entre les couches</translation>
+    </message>
+    <message>
+        <source>COLLISION_DECREASE</source>
+        <translation>Diminuer la hauteur des couches</translation>
+    </message>
+    <message>
+        <source>COLLISION_STOP</source>
+        <translation>Réduire le nombre de couches localement</translation>
+    </message>
+
     <message>
         <source>LEVEL_NONE</source>
         <translation>Zéro</translation>
