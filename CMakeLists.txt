@@ -75,7 +75,8 @@ OPTION(SALOME_BUILD_GUI "Enable GUI" ON)
 
 # Various
 # Python
-FIND_PACKAGE(SalomePython REQUIRED)
+FIND_PACKAGE(SalomePythonInterp)
+FIND_PACKAGE(SalomePythonLibs)
 # Boost
 FIND_PACKAGE(SalomeBoost REQUIRED)
 # CORBA
