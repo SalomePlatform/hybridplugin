@@ -817,8 +817,8 @@ bool HYBRIDPlugin_Hypothesis::SetEnforcedElements(TIDSortedElemSet theElemSet, S
   const SMDS_MeshElement* elem;
   const SMDS_MeshNode* node;
   bool added = true;
-  pair<TIDSortedNodeGroupMap::iterator,bool> nodeRet;
-  pair<TIDSortedElemGroupMap::iterator,bool> elemRet;
+  std::pair<TIDSortedNodeGroupMap::iterator,bool> nodeRet;
+  std::pair<TIDSortedElemGroupMap::iterator,bool> elemRet;
 
   for (;it != theElemSet.end();++it)
   {
@@ -829,7 +829,7 @@ bool HYBRIDPlugin_Hypothesis::SetEnforcedElements(TIDSortedElemSet theElemSet, S
         if (node) {
           nodeRet = _enfNodes.insert(make_pair(node,groupName));
           added = added && nodeRet.second;
-          string msg = added ? "yes":"no";
+          std::string msg = added ? "yes":"no";
           MESSAGE( "Node (" <<node->X()<<","<<node->Y()<<","<<node->Z()<< ") with ID " << node->GetID() <<" added ? " << msg);
         }
         else {
