@@ -1768,17 +1768,23 @@ std::string HYBRIDPlugin_Hypothesis::CommandToRun(const HYBRIDPlugin_Hypothesis*
   //bool p_i     = ( hyp->myTextOption.find("-i")  != std::string::npos );
   //bool p_o     = ( hyp->myTextOption.find("-o")  != std::string::npos );
   bool p_mnot  = ( hyp->myTextOption.find("--max_number_of_threads ")  != std::string::npos );
-  bool p_blsi  = ( hyp->myTextOption.find("--boundary_layers_surface_ids ")  != std::string::npos );
-  bool p_blii  = ( hyp->myTextOption.find("--boundary_layers_imprint_ids ")  != std::string::npos );
-  bool p_blsd  = ( hyp->myTextOption.find("--boundary_layers_subdomain_direction ")  != std::string::npos );
-  bool p_hotfl = ( hyp->myTextOption.find("--height_of_the_first_layer ")  != std::string::npos );
+  bool p_blsi  = ( hyp->myTextOption.find("--boundary_layer_surface_tags ")  != std::string::npos );
+  bool p_blii  = ( hyp->myTextOption.find("--boundary_layer_imprint_tags ")  != std::string::npos );
+  bool p_blsd  = ( hyp->myTextOption.find("--normal_direction ")  != std::string::npos );
+  bool p_hotfl = ( hyp->myTextOption.find("--boundary_layer_global_initial_height ")  != std::string::npos );
   bool p_nobl  = ( hyp->myTextOption.find("--number_of_boundary_layers ")  != std::string::npos );
-  bool p_blgp  = ( hyp->myTextOption.find("--boundary_layers_geometric_progression ")  != std::string::npos );
+  bool p_blgp  = ( hyp->myTextOption.find("--boundary_layer_geometric_progression ")  != std::string::npos );
   bool p_eg    = ( hyp->myTextOption.find("--element_generation ")  != std::string::npos );
   bool p_cm    = ( hyp->myTextOption.find("--collision_mode ")  != std::string::npos );
   bool p_am    = ( hyp->myTextOption.find("--add_multinormals ")  != std::string::npos );
-  bool p_mat   = ( hyp->myTextOption.find("--multinormals_angle_threshold ")  != std::string::npos );
+  bool p_mat   = ( hyp->myTextOption.find("--multinormal_angle_threshold ")  != std::string::npos );
   bool p_sn    = ( hyp->myTextOption.find("--smooth_normals ")  != std::string::npos );
+
+//missing options :
+//- global_physical_size
+//- boundary_layer_size_mode
+//- boundary_layer_initial_height_on_surface_tags
+//- boundary_layer_max_element_angle
 
   bool nolayers = false;
   bool layersOnAllWrap = hyp->myLayersOnAllWrap;
@@ -1824,13 +1830,13 @@ std::string HYBRIDPlugin_Hypothesis::CommandToRun(const HYBRIDPlugin_Hypothesis*
   if ( !p_blsd && hyp ) {
     if ( hyp->myBoundaryLayersGrowth >= 0 && hyp->myBoundaryLayersGrowth <= 1 ) {
       const char* value[] = { "1" , "-1" };
-      cmd += " --boundary_layers_subdomain_direction ";
+      cmd += " --normal_direction ";
       cmd += value[ hyp->myBoundaryLayersGrowth ];
     }
   }
   
   if ( !p_hotfl && hyp ) {
-    cmd += " --height_of_the_first_layer ";
+    cmd += " --boundary_layer_global_initial_height ";
     cmd += hyp->myHeightFirstLayer;
   }
   
@@ -1843,7 +1849,7 @@ std::string HYBRIDPlugin_Hypothesis::CommandToRun(const HYBRIDPlugin_Hypothesis*
   }
   
   if ( !p_blgp && hyp ) {
-    cmd += " --boundary_layers_geometric_progression ";
+    cmd += " --boundary_layer_geometric_progression ";
     cmd += hyp->myBoundaryLayersProgression;
   }
 
@@ -1852,9 +1858,9 @@ std::string HYBRIDPlugin_Hypothesis::CommandToRun(const HYBRIDPlugin_Hypothesis*
   //TODO? if ( !nolayers ) cmd += " --boundary_layers_surface_ids 5,6 "; //as all wrap shell and triangles of enforced mesh
   if ( !nolayers ) {
     if (layersOnAllWrap)
-      cmd += " --boundary_layers_surface_ids 5 "; //as triangles of all wrap
+      cmd += " --boundary_layer_surface_tags 5 "; //as triangles of all wrap
     else
-      cmd += " --boundary_layers_surface_ids 6 "; //as triangles of enforced mesh
+      cmd += " --boundary_layer_surface_tags 6 "; //as triangles of enforced mesh
   }
 
   if ( !p_eg && hyp ) {
@@ -1881,7 +1887,7 @@ std::string HYBRIDPlugin_Hypothesis::CommandToRun(const HYBRIDPlugin_Hypothesis*
   }
   
   if ( !p_mat && hyp ) {
-    cmd += " --multinormals_angle_threshold ";
+    cmd += " --multinormal_angle_threshold ";
     cmd += hyp->myMultinormalsAngle;
   }
   
@@ -1933,7 +1939,7 @@ std::string HYBRIDPlugin_Hypothesis::GetFileName(const HYBRIDPlugin_Hypothesis* 
 
 std::string HYBRIDPlugin_Hypothesis::GetExeName()
 {
-  //call mg-hybrid.bash is script which assumes new project version(s) mg-hybrid.exe_Linux_64_avril2014 and special? licence.
+  //call mg-hybrid.bash is script which assumes new project version(s) mg-hybrid.exe in the prerequisite base and special? licence.
   return "mg-hybrid.bash";
 }
 

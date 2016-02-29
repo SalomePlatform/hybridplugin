@@ -31,42 +31,16 @@ resFindOutFile="None"
 echo "mg-hybrid.bash initial parameters are:" $*
 #$0 is ignored
 
-if [[ $HOSTNAME == *hpcspot* ]]
-  then
-    HOST="hpcspot"
-  else
-    HOST="STANDART_CentOs6" #CentOs6 default
-fi
-echo "HOST" $HOST
-
-#we need to licence for mg-hybrid.exe
-#for example, have to be set
-#if [ $HOST == "hpcspot" ]
-#  then
-#    #env openmpi centos6.5 hpcspot.com
-#    export DISTENE_LICENSE_FILE="Use global envvar: DLIM8VAR"
-#    export DLIM8VAR="dlim8 1:1:29030@10.27.51.1/002590c96d98::8fbdc02cde090ca0369ad028e839065b97709e3c33e640eb6a3c2c7e40fe3985"
-#  else
-#    export DISTENE_LICENSE_FILE="Use global envvar: DLIM8VAR"
-#    export DLIM8VAR="dlim8 1:1:29030@132.166.151.49/84c419b8::87af196ab2a936ab31363624539bff8096fbe1f3c83028c8f6b399b0a904ef85"
-#fi
-
 echo "mg-hybrid.bash assume licence file set:"
 env | grep DLIM
 
 findOutFile $*
 echo "result output File is:" $resFindOutFile
 
-#mg-hybrid.exe_Linux_64_avril2014 --help
-#mg-hybrid.exe_Linux_64_avril2014 $*
-mg-hybrid.exe_Linux_64_juillet2014 $*
+$MESHGEMS_ROOT_DIR/bin/run_mg-hybrid.sh $*
+
+#$MESHGEMS_ROOT_DIR/bin/Linux_64/mg-hybrid.exe $*
 
 #to EZ and direct debug visualization (with gui salome load script createGroupsOnEntitiesFromGMFFile.py)
 cp -f $resFindOutFile /tmp/tmp.mesh
 
-#ldd `which mg-hybrid.exe_Linux_64_avril2014`
-#	linux-vdso.so.1 =>  (0x00007fff3bfff000)
-#	libpthread.so.0 => /lib64/libpthread.so.0 (0x000000358b400000)
-#	libm.so.6 => /lib64/libm.so.6 (0x000000358a800000)
-#	libc.so.6 => /lib64/libc.so.6 (0x000000358ac00000)
-#	/lib64/ld-linux-x86-64.so.2 (0x000000358a400000)
