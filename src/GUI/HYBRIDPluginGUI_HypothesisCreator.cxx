@@ -68,41 +68,41 @@
 
 #include <boost/algorithm/string.hpp>
 
-namespace {
+// namespace {
 
-#ifdef WIN32
-#include <windows.h>
-#else
-#include <sys/sysinfo.h>
-#endif
+// #ifdef WIN32
+// #include <windows.h>
+// #else
+// #include <sys/sysinfo.h>
+// #endif
 
-  int maxAvailableMemory()
-  {
-#ifdef WIN32
-    // See http://msdn.microsoft.com/en-us/library/aa366589.aspx
-    MEMORYSTATUSEX statex;
-    statex.dwLength = sizeof (statex);
-    int err = GlobalMemoryStatusEx (&statex);
-    if (err != 0) {
-      int totMB = 
-        statex.ullTotalPhys / 1024 / 1024 +
-        statex.ullTotalPageFile / 1024 / 1024 +
-        statex.ullTotalVirtual / 1024 / 1024;
-      return (int) ( 0.7 * totMB );
-    }
-#else
-    struct sysinfo si;
-    int err = sysinfo( &si );
-    if ( err == 0 ) {
-      int totMB =
-        si.totalram * si.mem_unit / 1024 / 1024 +
-        si.totalswap * si.mem_unit / 1024 / 1024 ;
-      return (int) ( 0.7 * totMB );
-    }
-#endif
-    return 0;
-  }
-}
+//   int maxAvailableMemory()
+//   {
+// #ifdef WIN32
+//     // See http://msdn.microsoft.com/en-us/library/aa366589.aspx
+//     MEMORYSTATUSEX statex;
+//     statex.dwLength = sizeof (statex);
+//     int err = GlobalMemoryStatusEx (&statex);
+//     if (err != 0) {
+//       int totMB = 
+//         statex.ullTotalPhys / 1024 / 1024 +
+//         statex.ullTotalPageFile / 1024 / 1024 +
+//         statex.ullTotalVirtual / 1024 / 1024;
+//       return (int) ( 0.7 * totMB );
+//     }
+// #else
+//     struct sysinfo si;
+//     int err = sysinfo( &si );
+//     if ( err == 0 ) {
+//       int totMB =
+//         si.totalram * si.mem_unit / 1024 / 1024 +
+//         si.totalswap * si.mem_unit / 1024 / 1024 ;
+//       return (int) ( 0.7 * totMB );
+//     }
+// #endif
+//     return 0;
+//   }
+// }
 
 //
 // BEGIN EnforcedVertexTableWidgetDelegate
@@ -1804,7 +1804,7 @@ bool HYBRIDPluginGUI_HypothesisCreator::readParamsFromHypo( HYBRIDHypothesisData
   HYBRIDPlugin::HYBRIDEnforcedVertexList_var vertices = h->GetEnforcedVertices();
   MESSAGE("vertices->length(): " << vertices->length());
   h_data.myEnforcedVertices.clear();
-  for (int i=0 ; i<vertices->length() ; i++) {
+  for (CORBA::ULong i=0 ; i<vertices->length() ; i++) {
     TEnfVertex* myVertex = new TEnfVertex();
     myVertex->name = CORBA::string_dup(vertices[i].name.in());
     myVertex->geomEntry = CORBA::string_dup(vertices[i].geomEntry.in());
@@ -1812,7 +1812,7 @@ bool HYBRIDPluginGUI_HypothesisCreator::readParamsFromHypo( HYBRIDHypothesisData
     myVertex->size = vertices[i].size;
     myVertex->isCompound = vertices[i].isCompound;
     if (vertices[i].coords.length()) {
-      for (int c = 0; c < vertices[i].coords.length() ; c++)
+      for (CORBA::ULong c = 0; c < vertices[i].coords.length() ; c++)
         myVertex->coords.push_back(vertices[i].coords[c]);
       MESSAGE("Add enforced vertex ("<< myVertex->coords.at(0) << ","<< myVertex->coords.at(1) << ","<< myVertex->coords.at(2) << ") ="<< myVertex->size);
     }
@@ -1822,7 +1822,7 @@ bool HYBRIDPluginGUI_HypothesisCreator::readParamsFromHypo( HYBRIDHypothesisData
   HYBRIDPlugin::HYBRIDEnforcedMeshList_var enfMeshes = h->GetEnforcedMeshes();
   MESSAGE("enfMeshes->length(): " << enfMeshes->length());
   h_data.myEnforcedMeshes.clear();
-  for (int i=0 ; i<enfMeshes->length() ; i++) {
+  for (CORBA::ULong i=0 ; i<enfMeshes->length() ; i++) {
     TEnfMesh* myEnfMesh = new TEnfMesh();
     myEnfMesh->name = CORBA::string_dup(enfMeshes[i].name.in());
     myEnfMesh->entry = CORBA::string_dup(enfMeshes[i].entry.in());
