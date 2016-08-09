@@ -505,7 +505,6 @@ QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
   myAdvWidget->FEMCorrectionCheck            ->setText (tr( "FEM_CORRECTION" ));
   myAdvWidget->gradationLabel                ->setText (tr( "HYBRID_GRADATION" ));
   myAdvWidget->gradationSpinBox->RangeStepAndValidator(1.05, 5.0, 0.05, "length_precision");
-  myAdvWidget->textOptionLabel->setText(tr( "TEXT_OPTION" ));
 
   // Enforced vertices parameters
   myEnfGroup = new QWidget();
@@ -1533,17 +1532,17 @@ void HYBRIDPluginGUI_HypothesisCreator::retrieveParams() const
   myBoundaryLayersProgressionSpin -> setValue( data.myBoundaryLayersProgression );
   myMultinormalsAngleSpin -> setValue( data.myMultinormalsAngle );
 
-  myAdvWidget->workingDirectoryLineEdit       ->setText       ( data.myWorkingDir );
-  myAdvWidget->keepWorkingFilesCheck          ->setChecked    ( data.myKeepFiles );
-  myAdvWidget->verboseLevelSpin               ->setValue      ( data.myVerboseLevel );
-  myAdvWidget->createNewNodesCheck            ->setChecked    ( data.myToCreateNewNodes );
-  myAdvWidget->removeInitialCentralPointCheck ->setChecked    ( data.myRemoveInitialCentralPoint );
-  myAdvWidget->boundaryRecoveryCheck          ->setChecked    ( data.myBoundaryRecovery );
-  myAdvWidget->FEMCorrectionCheck             ->setChecked    ( data.myFEMCorrection );
-  myAdvWidget->gradationSpinBox               ->setValue      ( data.myGradation );
-  myAdvWidget->textOptionLineEdit             ->setText       ( data.myTextOption );
-  myAdvWidget->logInFileCheck                 ->setChecked    ( !data.myLogInStandardOutput );
-  myAdvWidget->removeLogOnSuccessCheck        ->setChecked    ( data.myRemoveLogOnSuccess );
+  myAdvWidget->workingDirectoryLineEdit       ->setText   ( data.myWorkingDir );
+  myAdvWidget->keepWorkingFilesCheck          ->setChecked( data.myKeepFiles );
+  myAdvWidget->verboseLevelSpin               ->setValue  ( data.myVerboseLevel );
+  myAdvWidget->createNewNodesCheck            ->setChecked( data.myToCreateNewNodes );
+  myAdvWidget->removeInitialCentralPointCheck ->setChecked( data.myRemoveInitialCentralPoint );
+  myAdvWidget->boundaryRecoveryCheck          ->setChecked( data.myBoundaryRecovery );
+  myAdvWidget->FEMCorrectionCheck             ->setChecked( data.myFEMCorrection );
+  myAdvWidget->gradationSpinBox               ->setValue  ( data.myGradation );
+  myAdvWidget->myAdvOptionsTable        ->SetCustomOptions( data.myTextOption );
+  myAdvWidget->logInFileCheck                 ->setChecked( !data.myLogInStandardOutput );
+  myAdvWidget->removeLogOnSuccessCheck        ->setChecked( data.myRemoveLogOnSuccess );
 
   TEnfVertexList::const_iterator it;
   int rowCount = 0;
@@ -1797,7 +1796,7 @@ bool HYBRIDPluginGUI_HypothesisCreator::readParamsFromHypo( HYBRIDHypothesisData
   h_data.myBoundaryRecovery           = h->GetToUseBoundaryRecoveryVersion();
   h_data.myFEMCorrection              = h->GetFEMCorrection();
   h_data.myGradation                  = h->GetGradation();
-  h_data.myTextOption                 = h->GetTextOption();
+  h_data.myTextOption                 = h->GetAdvancedOption();
   h_data.myLogInStandardOutput        = h->GetStandardOutputLog();
   h_data.myRemoveLogOnSuccess         = h->GetRemoveLogOnSuccess();
   
@@ -1910,7 +1909,7 @@ bool HYBRIDPluginGUI_HypothesisCreator::storeParamsToHypo( const HYBRIDHypothesi
     if ( h->GetGradation() != h_data.myGradation )
       h->SetGradation       ( h_data.myGradation );
     if ( h->GetTextOption() != h_data.myTextOption )
-      h->SetTextOption       ( h_data.myTextOption.toLatin1().constData() );
+      h->SetAdvancedOption    ( h_data.myTextOption.toLatin1().constData() );
     if ( h->GetStandardOutputLog() != h_data.myLogInStandardOutput )
       h->SetStandardOutputLog       ( h_data.myLogInStandardOutput );
      if ( h->GetRemoveLogOnSuccess() != h_data.myRemoveLogOnSuccess )
@@ -2027,7 +2026,7 @@ bool HYBRIDPluginGUI_HypothesisCreator::readParamsFromWidgets( HYBRIDHypothesisD
   h_data.myBoundaryRecovery           = myAdvWidget->boundaryRecoveryCheck->isChecked();
   h_data.myFEMCorrection              = myAdvWidget->FEMCorrectionCheck->isChecked();
   h_data.myGradation                  = myAdvWidget->gradationSpinBox->value();
-  h_data.myTextOption                 = myAdvWidget->textOptionLineEdit->text();
+  h_data.myTextOption                 = myAdvWidget->myAdvOptionsTable->GetCustomOptions();
   h_data.myLogInStandardOutput        = !myAdvWidget->logInFileCheck->isChecked();
   h_data.myRemoveLogOnSuccess         = myAdvWidget->removeLogOnSuccessCheck->isChecked();
   

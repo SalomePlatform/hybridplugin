@@ -137,6 +137,8 @@ class HYBRIDPLUGIN_EXPORT HYBRIDPlugin_Hypothesis_i:
   /*!
    * To set hiden/undocumented/advanced options
    */
+  void SetAdvancedOption(const char* theOptAndVals );
+  char* GetAdvancedOption();
   void SetTextOption(const char* option);
   char* GetTextOption();
   /*!

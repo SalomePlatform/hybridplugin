@@ -239,8 +239,11 @@ launch of the mesher. The log file (if any) is also kept if this option is check
 
 \subsection advanced_meshing_options Advanced meshing options
 
-- <b>Option as text</b> - allows to input in the command line any text
-for hybrid argument from "mg-hybrid.exe help", and future advanced options...
+- A table allows to input in the command line any text
+for hybrid argument from "mg-hybrid.exe help", and future advanced options... <br> 
+<b>Add option</b> - adds a line to the table where you can type an option and its value as text.
+A check box in the first column activates/deactivates the option of the current row. A deactivated option will be erased upon pressing \a Ok.
+
 
 \ref hybrid_top "Back to top"
 
