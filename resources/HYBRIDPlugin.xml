@@ -59,12 +59,11 @@
                icon-id="mesh_tree_hypo_hybrid.png"
                input="TRIA,QUAD"
 	       need-geom="false"
-               opt-hypos="HYBRID_Parameters, ViscousLayers"
+               opt-hypos="HYBRID_Parameters"
                dim="3">
       <python-wrap>
         <algo>HYBRID_3D=Tetrahedron(algo=smeshBuilder.HYBRID)</algo>
         <hypo>HYBRID_Parameters=Parameters()</hypo>
-        <hypo>ViscousLayers=ViscousLayers(SetTotalThickness(),SetNumberLayers(),SetStretchFactor(),SetIgnoreFaces())</hypo>
       </python-wrap>
     </algorithm>
 
