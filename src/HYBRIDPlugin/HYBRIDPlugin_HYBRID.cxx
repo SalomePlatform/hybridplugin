@@ -3257,12 +3257,12 @@ bool HYBRIDPlugin_HYBRID::Compute(SMESH_Mesh&         theMesh,
   HYBRIDPlugin_Hypothesis::TSetStrings groupsToRemove = HYBRIDPlugin_Hypothesis::GetGroupsToRemove(_hyp);
   const bool toMakeGroupsOfDomains = HYBRIDPlugin_Hypothesis::GetToMakeGroupsOfDomains( _hyp );
 
-  Ok = readGMFFile(&mgHybrid,
-                   aResultFileName.ToCString(),
-                   this,
-                   theHelper, aNodeByHybridId, aFaceByHybridId, aNodeToHybridIdMap,
-                   aNodeGroupByHybridId, anEdgeGroupByHybridId, aFaceGroupByHybridId,
-                   groupsToRemove, toMakeGroupsOfDomains);
+  Ok = Ok && readGMFFile(&mgHybrid,
+                         aResultFileName.ToCString(),
+                         this,
+                         theHelper, aNodeByHybridId, aFaceByHybridId, aNodeToHybridIdMap,
+                         aNodeGroupByHybridId, anEdgeGroupByHybridId, aFaceGroupByHybridId,
+                         groupsToRemove, toMakeGroupsOfDomains);
 
   updateMeshGroups(theHelper->GetMesh(), groupsToRemove);
   //removeEmptyGroupsOfDomains( theHelper->GetMesh(), notEmptyAsWell );
