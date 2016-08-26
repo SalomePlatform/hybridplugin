@@ -677,6 +677,7 @@ bool MG_HYBRID_API::LibData::Compute()
   status_t ret = hybrid_set_surface_mesh( _session, _surf_mesh );
   if ( ret != STATUS_OK ) MG_Error( "unable to set surface mesh");
 
+#ifndef WIN32
   // Set a sizemap
   if ( !_nodeSize.empty() )
   {
@@ -687,6 +688,7 @@ bool MG_HYBRID_API::LibData::Compute()
     ret = hybrid_set_sizemap( _session, _sizemap );
     if ( ret != STATUS_OK ) MG_Error( "unable to set sizemap");
   }
+#endif
 
   //////////////////////////////////////////////////////////////////////////////////////////
   // const char* file  =  "/tmp/ghs3d_IN.mesh";
