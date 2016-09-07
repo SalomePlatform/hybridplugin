@@ -721,13 +721,14 @@ bool MG_HYBRID_API::LibData::Compute()
 
 MG_HYBRID_API::MG_HYBRID_API(volatile bool& cancelled_flag, double& progress)
 {
+  _useLib = false;
 #ifdef USE_MG_LIBS
   _useLib = true;
   _libData = new LibData( cancelled_flag, progress );
   _libData->Init();
-#endif
   if ( getenv("MG_HYBRID_USE_EXE"))
     _useLib = false;
+#endif
 }
 
 //================================================================================
