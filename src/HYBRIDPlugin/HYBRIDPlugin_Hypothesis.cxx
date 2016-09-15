@@ -1931,7 +1931,11 @@ std::string HYBRIDPlugin_Hypothesis::GetFileName(const HYBRIDPlugin_Hypothesis* 
 std::string HYBRIDPlugin_Hypothesis::GetExeName()
 {
   //call mg-hybrid.bash is script which assumes new project version(s) mg-hybrid.exe in the prerequisite base and special? licence.
+#ifdef WIN32
+  return "mg-hybrid.exe"
+#else
   return "mg-hybrid.bash";
+#endif
 }
 
 //================================================================================
