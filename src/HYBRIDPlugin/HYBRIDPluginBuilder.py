@@ -53,9 +53,10 @@ Generation_Tetra_Dominant, Generation_Hexa_Dominant = 0,1
 #----------------------------
 
 ## Algorithm type: HYBRID tetra-hexahedron 3D algorithm, see HYBRID_Algorithm
-HYBRID = "HYBRID_3D"
+MG_Hybrid = "HYBRID_3D"
+HYBRID = MG_Hybrid
 
-## Tetrahedron HYBRID 3D algorithm
+## MG-Hybrid 3D algorithm
 #  
 #  It can be created by calling smeshBuilder.Mesh.Tetrahedron( smeshBuilder.HYBRID, geom=0 )
 class HYBRID_Algorithm(Mesh_Algorithm):
@@ -65,7 +66,7 @@ class HYBRID_Algorithm(Mesh_Algorithm):
     meshMethod = "Tetrahedron"
     ## type of algorithm used with helper function in smeshBuilder.Mesh class
     #  @internal
-    algoType   = HYBRID
+    algoType   = MG_Hybrid
     ## doc string of the method in smeshBuilder.Mesh class
     #  @internal
     docHelper  = "Creates tetrahedron 3D algorithm for volumes"

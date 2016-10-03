@@ -25,16 +25,16 @@
 
 <meshers>
 
-<meshers-group name="HYBRID"
-               resources="HYBRIDPlugin"
+<meshers-group name      ="HYBRID"
+               resources ="HYBRIDPlugin"
                idl-module="HYBRIDPlugin"
                server-lib="HYBRIDEngine"
-               gui-lib="HYBRIDPluginGUI">
+               gui-lib   ="HYBRIDPluginGUI">
   <hypotheses>
-    <hypothesis type="HYBRID_Parameters"
-		label-id="HYBRID Parameters"
-		icon-id="mesh_hypo_hybrid.png"
-		dim="3">
+    <hypothesis type    ="HYBRID_Parameters"
+		label-id="MG-Hybrid Parameters"
+		icon-id ="mesh_hypo_hybrid.png"
+		dim     ="3">
       <python-wrap>
         <accumulative-methods>
           SetEnforcedVertex,
@@ -54,13 +54,15 @@
   </hypotheses>
 
   <algorithms>
-    <algorithm type="HYBRID_3D"
-               label-id="Tetrahedron etc... (HYBRID)"
-               icon-id="mesh_tree_hypo_hybrid.png"
-               input="TRIA,QUAD"
+    <algorithm type     ="HYBRID_3D"
+               label-id ="MG-Hybrid"
+               icon-id  ="mesh_tree_hypo_hybrid.png"
+               group-id ="2"
+               priority ="40"
+               input    ="TRIA,QUAD"
 	       need-geom="false"
                opt-hypos="HYBRID_Parameters"
-               dim="3">
+               dim      ="3">
       <python-wrap>
         <algo>HYBRID_3D=Tetrahedron(algo=smeshBuilder.HYBRID)</algo>
         <hypo>HYBRID_Parameters=Parameters()</hypo>
