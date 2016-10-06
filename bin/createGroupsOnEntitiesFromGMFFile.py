@@ -65,4 +65,4 @@ if the_mesh != None:
     Group.SetColor( color )
   
   if salome.sg.hasDesktop():
-    salome.sg.updateObjBrowser(1)
+    salome.sg.updateObjBrowser(True)
