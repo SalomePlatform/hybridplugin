@@ -1056,6 +1056,25 @@ void MG_HYBRID_API::GmfGetLin(int iMesh, GmfKwdCod what,
 
 //================================================================================
 /*!
+ * \brief Return node indices of a next pyramid
+ */
+//================================================================================
+
+void MG_HYBRID_API::GmfGetLin(int iMesh, GmfKwdCod what,
+                              int* node1, int* node2, int* node3, int* node4,
+                              int* node5, int* domain )
+{
+  if ( _useLib ) {
+#ifdef USE_MG_LIBS
+    _libData->ReadPyramidNodes( node1, node2, node3, node4, node5, domain );
+    return;
+#endif
+  }
+  ::GmfGetLin(iMesh, what, node1, node2, node3, node4, node5, domain );
+}
+
+//================================================================================
+/*!
  * \brief Return node indices of a next prism
  */
 //================================================================================
