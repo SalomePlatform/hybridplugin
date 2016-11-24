@@ -42,5 +42,5 @@ $MESHGEMS_ROOT_DIR/bin/run_mg-hybrid.sh $*
 #$MESHGEMS_ROOT_DIR/bin/Linux_64/mg-hybrid.exe $*
 
 #to EZ and direct debug visualization (with gui salome load script createGroupsOnEntitiesFromGMFFile.py)
-cp -f $resFindOutFile /tmp/tmp.mesh
+#cp -f $resFindOutFile /tmp/tmp.mesh
 
