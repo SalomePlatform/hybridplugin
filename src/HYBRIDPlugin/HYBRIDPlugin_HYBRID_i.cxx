@@ -48,7 +48,6 @@ HYBRIDPlugin_HYBRID_i::HYBRIDPlugin_HYBRID_i (PortableServer::POA_ptr thePOA,
        SMESH_Algo_i( thePOA ),
        SMESH_3D_Algo_i( thePOA )
 {
-  MESSAGE( "HYBRIDPlugin_HYBRID_i::HYBRIDPlugin_HYBRID_i" );
   myBaseImpl = new ::HYBRIDPlugin_HYBRID (theGenImpl->GetANewId(),
                                         theStudyId,
                                         theGenImpl );
@@ -64,7 +63,6 @@ HYBRIDPlugin_HYBRID_i::HYBRIDPlugin_HYBRID_i (PortableServer::POA_ptr thePOA,
 
 HYBRIDPlugin_HYBRID_i::~HYBRIDPlugin_HYBRID_i()
 {
-  MESSAGE( "HYBRIDPlugin_HYBRID_i::~HYBRIDPlugin_HYBRID_i" );
 }
 
 //=============================================================================
@@ -77,7 +75,6 @@ HYBRIDPlugin_HYBRID_i::~HYBRIDPlugin_HYBRID_i()
 
 ::HYBRIDPlugin_HYBRID* HYBRIDPlugin_HYBRID_i::GetImpl()
 {
-  MESSAGE( "HYBRIDPlugin_HYBRID_i::GetImpl" );
   return ( ::HYBRIDPlugin_HYBRID* )myBaseImpl;
 }
 
@@ -91,7 +88,6 @@ HYBRIDPlugin_HYBRID_i::~HYBRIDPlugin_HYBRID_i()
 
 SMESH::SMESH_Mesh_ptr HYBRIDPlugin_HYBRID_i::importGMFMesh(const char* theGMFFileName)
 {
-  MESSAGE( "HYBRIDPlugin_HYBRID_i::importGMFMesh" );
   SMESH_Gen_i* smeshGen = SMESH_Gen_i::GetSMESHGen();
   SMESH::SMESH_Mesh_ptr theMesh = smeshGen->CreateEmptyMesh();
   smeshGen->RemoveLastFromPythonScript(smeshGen->GetCurrentStudy()->StudyId());

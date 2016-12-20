@@ -48,20 +48,21 @@
 #include CORBA_SERVER_HEADER(SMESH_Gen)
 #include CORBA_SERVER_HEADER(SMESH_Mesh)
 
-class QWidget;
-class QComboBox;
 class QCheckBox;
+class QComboBox;
+class QHeaderView;
 class QLineEdit;
 class QSpinBox;
 class QTableWidget;
 class QTableWidgetItem;
-class QHeaderView;
+class QWidget;
 
-class SMESHGUI_SpinBox;
-class StdMeshersGUI_ObjectReferenceParamWdg;
-class LightApp_SelectionMgr;
-class SUIT_SelectionFilter;
 class HYBRIDPluginGUI_AdvWidget;
+class LightApp_SelectionMgr;
+class SMESHGUI_SpinBox;
+class SUIT_SelectionFilter;
+class StdMeshersGUI_ObjectReferenceParamWdg;
+class StdMeshersGUI_SubShapeSelectorWdg;
 
 class QTEnfVertex
 {
@@ -162,6 +163,8 @@ typedef struct
           myBoundaryLayersProgression,
           myMultinormalsAngle;
   short   myNbOfBoundaryLayers;
+  SMESH::long_array_var myFaceWLIds;
+
 } HYBRIDHypothesisData;
 
 /*!
@@ -210,6 +213,7 @@ protected slots:
   void                onRemoveEnforcedMesh();
   //void                synchronizeEnforcedMesh();
   void                checkEnfMeshIsDefined();
+  void                onTabChanged( int );
   
 signals:
   void                vertexDefined(bool);
@@ -271,6 +275,7 @@ private:
   SMESHGUI_SpinBox*   myMultinormalsAngleSpin;
   QCheckBox*          mySmoothNormalsCheck;
 
+  StdMeshersGUI_SubShapeSelectorWdg* myFaceSelector;
 };
 
 class EnforcedVertexTableWidgetDelegate : public QItemDelegate

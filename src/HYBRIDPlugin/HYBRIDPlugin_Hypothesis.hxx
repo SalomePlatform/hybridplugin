@@ -130,6 +130,11 @@ public:
   void SetLayersOnAllWrap(bool toMesh);
   bool GetLayersOnAllWrap(bool checkFreeOption = false) const;
   /*!
+   * IDs of faces to grow the layers on
+   */
+  bool SetFacesWithLayers(const std::vector<int>& theVal);
+  const std::vector<int>& GetFacesWithLayers() const;
+  /*!
    * To make groups of volumes of different domains when mesh is generated from skin.
    * Default is to make groups.
    * This option works only (1) for the mesh w/o shape and (2) if GetToMeshHoles() == true
@@ -288,8 +293,7 @@ public:
   /*!
    * \brief Return command to run hybrid mesher excluding file prefix (-f)
    */
-  static std::string CommandToRun(const HYBRIDPlugin_Hypothesis* hyp,
-                                  const bool                    hasShapeToMesh=true);
+  static std::string CommandToRun(const HYBRIDPlugin_Hypothesis* hyp, SMESH_Mesh& mesh);
   /*!
    * \brief Return a unique file name
    */
@@ -298,6 +302,10 @@ public:
    * \brief Return the name of executable
    */
   static std::string GetExeName();
+  /*!
+   * \brief Return a tag of enforced triangles
+   */
+  static int EnforcedTag() { return -5; }
 
   /*!
    * To set an enforced vertex
@@ -408,33 +416,34 @@ public:
 
 private:
 
-  bool   myToMeshHoles;
-  bool   myLayersOnAllWrap;
-  bool   myToMakeGroupsOfDomains;
-  double myMaximumMemory;
-  double myInitialMemory;
-  short  myOptimizationLevel;
-  short  myCollisionMode;
-  short  myBoundaryLayersGrowth;
-  short  myElementGeneration;
-  bool   myKeepFiles;
-  std::string myWorkingDirectory;
-  short  myVerboseLevel;
-  bool   myToCreateNewNodes;
-  bool   myToUseBoundaryRecoveryVersion;
-  bool   myToUseFemCorrection;
-  bool   myToRemoveCentralPoint;
-  bool   myLogInStandardOutput;
-  bool   myRemoveLogOnSuccess;
-  std::string myTextOption;
-  double myGradation;
+  bool             myToMeshHoles;
+  bool             myLayersOnAllWrap;
+  std::vector<int> myFacesWithLayers;
+  bool             myToMakeGroupsOfDomains;
+  double           myMaximumMemory;
+  double           myInitialMemory;
+  short            myOptimizationLevel;
+  short            myCollisionMode;
+  short            myBoundaryLayersGrowth;
+  short            myElementGeneration;
+  bool             myKeepFiles;
+  std::string      myWorkingDirectory;
+  short            myVerboseLevel;
+  bool             myToCreateNewNodes;
+  bool             myToUseBoundaryRecoveryVersion;
+  bool             myToUseFemCorrection;
+  bool             myToRemoveCentralPoint;
+  bool             myLogInStandardOutput;
+  bool             myRemoveLogOnSuccess;
+  std::string      myTextOption;
+  double           myGradation;
 
-  bool    myAddMultinormals;
-  bool    mySmoothNormals;
-  double  myHeightFirstLayer;
-  double  myBoundaryLayersProgression;
-  double  myMultinormalsAngle;
-  short   myNbOfBoundaryLayers;
+  bool             myAddMultinormals;
+  bool             mySmoothNormals;
+  double           myHeightFirstLayer;
+  double           myBoundaryLayersProgression;
+  double           myMultinormalsAngle;
+  short            myNbOfBoundaryLayers;
    
   THYBRIDEnforcedVertexList _enfVertexList;
   THYBRIDEnforcedVertexCoordsValues _enfVertexCoordsSizeList;

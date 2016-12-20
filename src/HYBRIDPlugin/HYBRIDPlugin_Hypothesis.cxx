@@ -27,7 +27,7 @@
 
 #include <SMESHDS_Mesh.hxx>
 
-#include <TCollection_AsciiString.hxx>
+#include <TopExp_Explorer.hxx>
 
 #ifdef WIN32
 #include <process.h>
@@ -100,6 +100,32 @@ void HYBRIDPlugin_Hypothesis::SetLayersOnAllWrap(bool toMesh)
 bool HYBRIDPlugin_Hypothesis::GetLayersOnAllWrap(bool checkFreeOption) const
 {
   return myLayersOnAllWrap;
+}
+
+//=======================================================================
+//function : SetFacesWithLayers
+//purpose  : Set IDs of faces to grow the layers on
+//=======================================================================
+
+bool HYBRIDPlugin_Hypothesis::SetFacesWithLayers(const std::vector<int>& theVal)
+{
+  if ( myFacesWithLayers != theVal )
+  {
+    myFacesWithLayers = theVal;
+    NotifySubMeshesHypothesisModification();
+    return true;
+  }
+  return false;
+}
+
+//=======================================================================
+//function : GetFacesWithLayers
+//purpose  : Return IDs of faces to grow the layers on
+//=======================================================================
+
+const std::vector<int>& HYBRIDPlugin_Hypothesis::GetFacesWithLayers() const
+{
+  return myFacesWithLayers;
 }
 
 //=======================================================================
@@ -649,9 +675,6 @@ bool HYBRIDPlugin_Hypothesis::GetRemoveLogOnSuccess() const
 bool HYBRIDPlugin_Hypothesis::SetEnforcedVertex(std::string theName, std::string theEntry, std::string theGroupName,
                                                double size, double x, double y, double z, bool isCompound)
 {
-  MESSAGE("HYBRIDPlugin_Hypothesis::SetEnforcedVertex(\""<< theName << "\", \""<< theEntry << "\", \"" << theGroupName << "\", "
-                                                      << size << ", " << x << ", " << y << ", " << z  << ", "<< isCompound << ")");
-
   bool toNotify = false;
   bool toCreate = true;
 
@@ -675,19 +698,15 @@ bool HYBRIDPlugin_Hypothesis::SetEnforcedVertex(std::string theName, std::string
   if (it != _enfVertexList.end()) {
     toCreate = false;
     oldEnVertex = (*it);
-    MESSAGE("Enforced Vertex was found => Update");
     if (oldEnVertex->name != theName) {
-      MESSAGE("Update name from \"" << oldEnVertex->name << "\" to \"" << theName << "\"");
       oldEnVertex->name = theName;
       toNotify = true;
     }
     if (oldEnVertex->groupName != theGroupName) {
-      MESSAGE("Update group name from \"" << oldEnVertex->groupName << "\" to \"" << theGroupName << "\"");
       oldEnVertex->groupName = theGroupName;
       toNotify = true;
     }
     if (oldEnVertex->size != size) {
-      MESSAGE("Update size from \"" << oldEnVertex->size << "\" to \"" << size << "\"");
       oldEnVertex->size = size;
       toNotify = true;
     }
@@ -709,7 +728,6 @@ bool HYBRIDPlugin_Hypothesis::SetEnforcedVertex(std::string theName, std::string
 //   //////// CREATE ////////////
   if (toCreate) {
     toNotify = true;
-    MESSAGE("Creating new enforced vertex");
     _enfVertexList.insert(newEnfVertex);
     if (theEntry == "") {
       _coordsEnfVertexMap[newEnfVertex->coords] = newEnfVertex;
@@ -724,7 +742,6 @@ bool HYBRIDPlugin_Hypothesis::SetEnforcedVertex(std::string theName, std::string
   if (toNotify)
     NotifySubMeshesHypothesisModification();
 
-  MESSAGE("HYBRIDPlugin_Hypothesis::SetEnforcedVertex END");
   return toNotify;
 }
 
@@ -738,7 +755,6 @@ bool HYBRIDPlugin_Hypothesis::SetEnforcedMesh(SMESH_Mesh& theMesh, SMESH::Elemen
   SMDS_ElemIteratorPtr eIt = theMesh.GetMeshDS()->elementsIterator(SMDSAbs_ElementType(elementType));
   while ( eIt->more() )
     theElemSet.insert( eIt->next() );
-  MESSAGE("Add "<<theElemSet.size()<<" types["<<elementType<<"] from source mesh");
   bool added = SetEnforcedElements( theElemSet, elementType, groupName);
   if (added) {
     THYBRIDEnforcedMesh* newEnfMesh = new THYBRIDEnforcedMesh();
@@ -765,7 +781,6 @@ bool HYBRIDPlugin_Hypothesis::SetEnforcedMesh(SMESH_Mesh& theMesh, SMESH::Elemen
 //=======================================================================
 bool HYBRIDPlugin_Hypothesis::SetEnforcedGroup(const SMESHDS_Mesh* theMeshDS, SMESH::long_array_var theIDs, SMESH::ElementType elementType, std::string name, std::string entry, std::string groupName)
 {
-  MESSAGE("HYBRIDPlugin_Hypothesis::SetEnforcedGroup");
   TIDSortedElemSet theElemSet;
     if ( theIDs->length() == 0 ){MESSAGE("The source group is empty");}
     for ( CORBA::ULong i = 0; i < theIDs->length(); i++) {
@@ -788,7 +803,6 @@ bool HYBRIDPlugin_Hypothesis::SetEnforcedGroup(const SMESHDS_Mesh* theMeshDS, SM
 //   while ( it->more() ) 
 //     theElemSet.insert( it->next() );
 
-  MESSAGE("Add "<<theElemSet.size()<<" types["<<elementType<<"] from source group ");
   bool added = SetEnforcedElements( theElemSet, elementType, groupName);
   if (added) {
     THYBRIDEnforcedMesh* newEnfMesh = new THYBRIDEnforcedMesh();
@@ -811,7 +825,6 @@ bool HYBRIDPlugin_Hypothesis::SetEnforcedGroup(const SMESHDS_Mesh* theMeshDS, SM
 //=======================================================================
 bool HYBRIDPlugin_Hypothesis::SetEnforcedElements(TIDSortedElemSet theElemSet, SMESH::ElementType elementType, std::string groupName)
 {
-  MESSAGE("HYBRIDPlugin_Hypothesis::SetEnforcedElements");
   TIDSortedElemSet::const_iterator it = theElemSet.begin();
   const SMDS_MeshElement* elem;
   const SMDS_MeshNode* node;
@@ -829,7 +842,6 @@ bool HYBRIDPlugin_Hypothesis::SetEnforcedElements(TIDSortedElemSet theElemSet, S
           nodeRet = _enfNodes.insert(make_pair(node,groupName));
           added = added && nodeRet.second;
           std::string msg = added ? "yes":"no";
-          MESSAGE( "Node (" <<node->X()<<","<<node->Y()<<","<<node->Z()<< ") with ID " << node->GetID() <<" added ? " << msg);
         }
         else {
           SMDS_ElemIteratorPtr nodeIt = elem->nodesIterator();
@@ -932,28 +944,23 @@ bool HYBRIDPlugin_Hypothesis::RemoveEnforcedVertex(double x, double y, double z,
   TGeomEntryHYBRIDEnforcedVertexMap::iterator it_enfVertexEntry = _geomEntryEnfVertexMap.find(theEntry);
   if (it_enfVertexEntry != _geomEntryEnfVertexMap.end()) {
     // Success
-    MESSAGE("Found enforced vertex with geom entry " << theEntry);
     oldEnfVertex = it_enfVertexEntry->second;
     _geomEntryEnfVertexMap.erase(it_enfVertexEntry);
   } else {
     // Fail
-    MESSAGE("Enforced vertex with geom entry " << theEntry << " not found");
     // check that enf vertex with given coords exists
     TCoordsHYBRIDEnforcedVertexMap::iterator it_coords_enf = _coordsEnfVertexMap.find(coords);
     if (it_coords_enf != _coordsEnfVertexMap.end()) {
       // Success
-      MESSAGE("Found enforced vertex with coords " << x << ", " << y << ", " << z);
       oldEnfVertex = it_coords_enf->second;
       _coordsEnfVertexMap.erase(it_coords_enf);
       _enfVertexCoordsSizeList.erase(_enfVertexCoordsSizeList.find(coords));
     } else {
       // Fail
-      MESSAGE("Enforced vertex with coords " << x << ", " << y << ", " << z << " not found");
       throw std::invalid_argument(msg.str());
     }
   }
 
-  MESSAGE("Remove enf vertex from _enfVertexList");
 
   // update _enfVertexList
   THYBRIDEnforcedVertexList::iterator it = _enfVertexList.find(oldEnfVertex);
@@ -962,7 +969,6 @@ bool HYBRIDPlugin_Hypothesis::RemoveEnforcedVertex(double x, double y, double z,
       _groupsToRemove.insert((*it)->groupName);
     _enfVertexList.erase(it);
     toNotify = true;
-    MESSAGE("Done");
   }
 
   if (toNotify)
@@ -1148,7 +1154,7 @@ short  HYBRIDPlugin_Hypothesis::DefaultOptimizationLevel()
 
 std::string HYBRIDPlugin_Hypothesis::DefaultWorkingDirectory()
 {
-  TCollection_AsciiString aTmpDir;
+  std::string aTmpDir;
 
   char *Tmp_dir = getenv("SALOME_TMP_DIR");
   if(Tmp_dir != NULL) {
@@ -1156,12 +1162,12 @@ std::string HYBRIDPlugin_Hypothesis::DefaultWorkingDirectory()
   }
   else {
 #ifdef WIN32
-    aTmpDir = TCollection_AsciiString("C:\\");
+    aTmpDir = "C:\\";
 #else
-    aTmpDir = TCollection_AsciiString("/tmp/");
+    aTmpDir = "/tmp/";
 #endif
   }
-  return aTmpDir.ToCString();
+  return aTmpDir;
 }
 
 //=======================================================================
@@ -1328,7 +1334,7 @@ std::ostream & HYBRIDPlugin_Hypothesis::SaveTo(std::ostream & save)
     save << myTextOption << " ";
     save << "__OPTIONS_END__ ";
   }
-  
+
 
   THYBRIDEnforcedVertexList::iterator it  = _enfVertexList.begin();
   if (it != _enfVertexList.end()) {
@@ -1397,6 +1403,11 @@ std::ostream & HYBRIDPlugin_Hypothesis::SaveTo(std::ostream & save)
     }
     save << " "  << "__ENFORCED_MESHES_END__ ";
   }
+
+  save << " " << myFacesWithLayers.size();
+  for ( size_t i = 0; i < myFacesWithLayers.size(); ++i )
+    save << " " << myFacesWithLayers[i];
+
   return save;
 }
 
@@ -1584,7 +1595,6 @@ std::istream & HYBRIDPlugin_Hypothesis::LoadFrom(std::istream & load)
               name += txt;
             }
           }
-          MESSAGE("name: " <<name);
         }
 
         if (txt == "__BEGIN_ENTRY__") {  // __BEGIN_ENTRY__
@@ -1593,7 +1603,6 @@ std::istream & HYBRIDPlugin_Hypothesis::LoadFrom(std::istream & load)
           isOK = static_cast<bool>(load >> txt); // __END_ENTRY__
           if (txt != "__END_ENTRY__")
             throw std::exception();
-          MESSAGE("entry: " << entry);
         }
 
         if (txt == "__BEGIN_GROUP__") {  // __BEGIN_GROUP__
@@ -1605,7 +1614,6 @@ std::istream & HYBRIDPlugin_Hypothesis::LoadFrom(std::istream & load)
               groupName += txt;
             }
           }
-          MESSAGE("groupName: " << groupName);
         }
 
         if (txt == "__BEGIN_COORDS__") {  // __BEGIN_COORDS__
@@ -1614,7 +1622,6 @@ std::istream & HYBRIDPlugin_Hypothesis::LoadFrom(std::istream & load)
           isOK = static_cast<bool>(load >> txt); // __END_COORDS__
           if (txt != "__END_COORDS__")
             throw std::exception();
-          MESSAGE("coords: " << coords[0] <<","<< coords[1] <<","<< coords[2]);
         }
 
         if (txt == "__BEGIN_SIZE__") {  // __BEGIN_ENTRY__
@@ -1623,7 +1630,6 @@ std::istream & HYBRIDPlugin_Hypothesis::LoadFrom(std::istream & load)
           if (txt != "__END_SIZE__") {
             throw std::exception();
           }
-          MESSAGE("size: " << size);
         }
       }
       isOK = static_cast<bool>(load >> txt);  // __BEGIN_VERTEX__
@@ -1675,7 +1681,6 @@ std::istream & HYBRIDPlugin_Hypothesis::LoadFrom(std::istream & load)
               name += txt;
             }
           }
-          MESSAGE("name: " <<name);
         }
 
         if (txt == "__BEGIN_ENTRY__") {  // __BEGIN_ENTRY__
@@ -1683,7 +1688,6 @@ std::istream & HYBRIDPlugin_Hypothesis::LoadFrom(std::istream & load)
           isOK = static_cast<bool>(load >> txt); // __END_ENTRY__
           if (txt != "__END_ENTRY__")
             throw std::exception();
-          MESSAGE("entry: " << entry);
         }
 
         if (txt == "__BEGIN_ELEM_TYPE__") {  // __BEGIN_ELEM_TYPE__
@@ -1691,7 +1695,6 @@ std::istream & HYBRIDPlugin_Hypothesis::LoadFrom(std::istream & load)
           isOK = static_cast<bool>(load >> txt); // __END_ELEM_TYPE__
           if (txt != "__END_ELEM_TYPE__")
             throw std::exception();
-          MESSAGE("elementType: " << elementType);
         }
 
         if (txt == "__BEGIN_GROUP__") {  // __BEGIN_GROUP__
@@ -1703,12 +1706,10 @@ std::istream & HYBRIDPlugin_Hypothesis::LoadFrom(std::istream & load)
               groupName += txt;
             }
           } // while
-          MESSAGE("groupName: " << groupName);
         } // if
 
         if (txt == "__PERSIST_ID__") {
           isOK = static_cast<bool>(load >> persistID);
-          MESSAGE("persistID: " << persistID);
         }
         std::cout << "isOK: " << isOK << std::endl;
       } // while
@@ -1717,6 +1718,21 @@ std::istream & HYBRIDPlugin_Hypothesis::LoadFrom(std::istream & load)
     } // while
   } // if
 
+  if ( hasEnforcedMeshes )
+    isOK = static_cast<bool>(load >> separator);
+
+  if ( isOK )
+  {
+    i = atoi( separator.c_str() );
+    isOK = ( i >= 0 );
+    if ( isOK )
+    {
+      myFacesWithLayers.reserve( i );
+      while (( myFacesWithLayers.size() < myFacesWithLayers.capacity() ) &&
+             ( isOK = static_cast<bool>(load >> i)) )
+        myFacesWithLayers.push_back( i );
+    }
+  }
   return load;
 }
 
@@ -1750,26 +1766,26 @@ bool HYBRIDPlugin_Hypothesis::SetParametersByDefaults(const TDefaults&  dflts,
 //================================================================================
 
 std::string HYBRIDPlugin_Hypothesis::CommandToRun(const HYBRIDPlugin_Hypothesis* hyp,
-                                                  const bool         hasShapeToMesh)
+                                                  SMESH_Mesh&                    mesh)
 {
-  TCollection_AsciiString cmd = GetExeName().c_str();
+  SMESH_Comment cmd = GetExeName();
   // check if any option is overridden by hyp->myTextOption
-  bool p_h     = ( hyp && hyp->myTextOption.find("-h")  != std::string::npos );
-  bool p_v     = ( hyp && hyp->myTextOption.find("-v ")  != std::string::npos );
-  bool p_i     = ( hyp && hyp->myTextOption.find("-i")  != std::string::npos );
-  bool p_o     = ( hyp && hyp->myTextOption.find("-o")  != std::string::npos );
-  bool p_mnot  = ( hyp && hyp->myTextOption.find("--max_number_of_threads ")  != std::string::npos );
-  bool p_blsi  = ( hyp && hyp->myTextOption.find("--boundary_layer_surface_tags ")  != std::string::npos );
-  bool p_blii  = ( hyp && hyp->myTextOption.find("--boundary_layer_imprint_tags ")  != std::string::npos );
-  bool p_blsd  = ( hyp && hyp->myTextOption.find("--normal_direction ")  != std::string::npos );
-  bool p_hotfl = ( hyp && hyp->myTextOption.find("--boundary_layer_global_initial_height ")  != std::string::npos );
-  bool p_nobl  = ( hyp && hyp->myTextOption.find("--number_of_boundary_layers ")  != std::string::npos );
-  bool p_blgp  = ( hyp && hyp->myTextOption.find("--boundary_layer_geometric_progression ")  != std::string::npos );
-  bool p_eg    = ( hyp && hyp->myTextOption.find("--element_generation ")  != std::string::npos );
-  bool p_cm    = ( hyp && hyp->myTextOption.find("--collision_mode ")  != std::string::npos );
-  bool p_am    = ( hyp && hyp->myTextOption.find("--add_multinormals ")  != std::string::npos );
-  bool p_mat   = ( hyp && hyp->myTextOption.find("--multinormal_angle_threshold ")  != std::string::npos );
-  bool p_sn    = ( hyp && hyp->myTextOption.find("--smooth_normals ")  != std::string::npos );
+  bool p_h     = ( hyp && hyp->myTextOption.find("-h") != std::string::npos );
+  bool p_v     = ( hyp && hyp->myTextOption.find("-v") != std::string::npos );
+  bool p_i     = ( hyp && hyp->myTextOption.find("-i") != std::string::npos );
+  bool p_o     = ( hyp && hyp->myTextOption.find("-o") != std::string::npos );
+  bool p_mnot  = ( hyp && hyp->myTextOption.find("--max_number_of_threads ") != std::string::npos );
+  bool p_blsi  = ( hyp && hyp->myTextOption.find("--boundary_layer_surface_tags ") != std::string::npos );
+  bool p_blii  = ( hyp && hyp->myTextOption.find("--boundary_layer_imprint_tags ") != std::string::npos );
+  bool p_blsd  = ( hyp && hyp->myTextOption.find("--normal_direction ") != std::string::npos );
+  bool p_hotfl = ( hyp && hyp->myTextOption.find("--boundary_layer_global_initial_height ") != std::string::npos );
+  bool p_nobl  = ( hyp && hyp->myTextOption.find("--number_of_boundary_layers ") != std::string::npos );
+  bool p_blgp  = ( hyp && hyp->myTextOption.find("--boundary_layer_geometric_progression ") != std::string::npos );
+  bool p_eg    = ( hyp && hyp->myTextOption.find("--element_generation ") != std::string::npos );
+  bool p_cm    = ( hyp && hyp->myTextOption.find("--collision_mode ") != std::string::npos );
+  bool p_am    = ( hyp && hyp->myTextOption.find("--add_multinormals ") != std::string::npos );
+  bool p_mat   = ( hyp && hyp->myTextOption.find("--multinormal_angle_threshold ") != std::string::npos );
+  bool p_sn    = ( hyp && hyp->myTextOption.find("--smooth_normals ") != std::string::npos );
 
   //missing options :
   //- global_physical_size
@@ -1782,34 +1798,20 @@ std::string HYBRIDPlugin_Hypothesis::CommandToRun(const HYBRIDPlugin_Hypothesis*
 
   //help mode
   if ( p_h ) {
-    cmd += " --help ";
+    cmd << " --help ";
 #ifdef WIN32
-    cmd += " < NUL";
+    cmd << " < NUL";
 #endif
-    std::cout << "!!!!! CommandToRun help only !!!! " << cmd.ToCString() << std::endl;
-    return cmd.ToCString();
+    std::cout << "!!!!! CommandToRun help only !!!! " << cmd << std::endl;
+    return cmd;
   }
 
-  if ( !p_v && hyp ) {
-    cmd += " --verbose ";
-    cmd += hyp->myVerboseLevel;
-  }
+  if ( !p_v && hyp )
+    cmd << " --verbose " << hyp->myVerboseLevel;
 
-  if ( !p_mnot && hyp ) {
-    cmd += " --max_number_of_threads ";
-    cmd += 8; //TODO getenv NB CPU
-  }
-  
-  //if ( !p_blsi && hyp ) {
-  //  cmd += " --boundary_layers_surface_ids ";
-  //  cmd += 0; //TODO hyp->my;
-  //}
-  
-  //if ( !p_blii && hyp ) {
-  //  cmd += " --boundary_layers_imprint_ids ";
-  //  cmd += 0; //TODO hyp->my;
-  //}
-  
+  if ( !p_mnot && hyp )
+    cmd << " --max_number_of_threads " << 8; //TODO getenv NB CPU
+
   //no layers?
   if ( !p_nobl && hyp ) {
     if ( hyp->myNbOfBoundaryLayers < 1 ) nolayers = true;
@@ -1820,81 +1822,81 @@ std::string HYBRIDPlugin_Hypothesis::CommandToRun(const HYBRIDPlugin_Hypothesis*
     
   if ( !p_blsd && hyp ) {
     if ( hyp->myBoundaryLayersGrowth >= 0 && hyp->myBoundaryLayersGrowth <= 1 ) {
-      const char* value[] = { "1" , "-1" };
-      cmd += " --normal_direction ";
-      cmd += value[ hyp->myBoundaryLayersGrowth ];
+      const char* value[] = { "-1" , "1" }; // -1 == inside
+      cmd << " --normal_direction " << value[ hyp->myBoundaryLayersGrowth ];
     }
   }
   
   if ( !p_hotfl && hyp ) {
-    cmd += " --boundary_layer_global_initial_height ";
-    cmd += hyp->myHeightFirstLayer;
+    cmd << " --boundary_layer_global_initial_height " << hyp->myHeightFirstLayer;
   }
   
   if ( !p_nobl && hyp ) {
-    cmd += " --number_of_boundary_layers ";
-    if ( nolayers )
-      cmd += 0;
-    else
-      cmd += hyp->myNbOfBoundaryLayers;
-  }
-  
-  if ( !p_blgp && hyp ) {
-    cmd += " --boundary_layer_geometric_progression ";
-    cmd += hyp->myBoundaryLayersProgression;
+    cmd << " --number_of_boundary_layers " << ( nolayers ? 0 :  hyp->myNbOfBoundaryLayers );
   }
 
-  //--boundary_layers_surface_ids 5 #for all wrap shell
-  //--boundary_layers_surface_ids 6 #for all enfMeshList
-  //TODO? if ( !nolayers ) cmd += " --boundary_layers_surface_ids 5,6 "; //as all wrap shell and triangles of enforced mesh
-  if ( !nolayers ) {
-    if (layersOnAllWrap)
-      cmd += " --boundary_layer_surface_tags 5 "; //as triangles of all wrap
+  if ( !p_blgp && hyp ) {
+    cmd << " --boundary_layer_geometric_progression " << hyp->myBoundaryLayersProgression;
+  }
+
+  if ( !nolayers && hyp )
+  {
+    cmd << " --boundary_layer_size_mode " << ( layersOnAllWrap ? "global" : "local" );
+    cmd << " --boundary_layer_surface_tags ";
+    if ( layersOnAllWrap )
+    {
+      cmd << " 3 ";
+    }
     else
-      cmd += " --boundary_layer_surface_tags 6 "; //as triangles of enforced mesh
+    {
+      const std::vector<int>& faceIDs = hyp->GetFacesWithLayers();
+      const bool      hasEnforcedTria = !HYBRIDPlugin_Hypothesis::GetEnforcedTriangles(hyp).empty();
+      for ( size_t i = 0; i < faceIDs.size(); ++i )
+        cmd << faceIDs[i] << ",";
+      if ( hasEnforcedTria )
+        cmd << EnforcedTag();
+      cmd << " --boundary_layer_initial_height_on_surface_tags ";
+      for ( size_t i = 0; i < faceIDs.size() + hasEnforcedTria; ++i )
+        cmd << hyp->myHeightFirstLayer << ",";
+    }
   }
 
   if ( !p_eg && hyp ) {
     if ( hyp->myElementGeneration >= 0 && hyp->myElementGeneration <= 1 ) {
       const char* value[] = { "tetra-dominant" , "hexa-dominant" };
-      cmd += " --element_generation ";
-      cmd += value[ hyp->myElementGeneration ];
+      cmd << " --element_generation " << value[ hyp->myElementGeneration ];
     }
   }
   
   if ( !p_cm && hyp ) {
     if ( hyp->myCollisionMode >= 0 && hyp->myCollisionMode <= 1 ) {
       const char* value[] = { "decrease" , "stop" };
-      cmd += " --collision_mode ";
-      cmd += value[ hyp->myCollisionMode ];
+      cmd << " --collision_mode " << value[ hyp->myCollisionMode ];
     }
   }
   
   if ( !p_am && hyp ) {
     int res = hyp->myAddMultinormals ? 0 : 1 ;
     const char* value[] = { "yes" , "no" };
-    cmd += " --add_multinormals ";
-    cmd += value[ res ];
+    cmd << " --add_multinormals " << value[ res ];
   }
   
   if ( !p_mat && hyp ) {
-    cmd += " --multinormal_angle_threshold ";
-    cmd += hyp->myMultinormalsAngle;
+    cmd << " --multinormal_angle_threshold " << hyp->myMultinormalsAngle;
   }
   
   if ( !p_sn && hyp ) {
     int res = hyp->mySmoothNormals ? 0 : 1 ;
     const char* value[] = { "yes" , "no" };
-    cmd += " --smooth_normals ";
-    cmd += value[ res ];
+    cmd << " --smooth_normals " << value[ res ];
   }
   
 #ifdef WIN32
-  cmd += " < NUL";
+  cmd << " < NUL";
 #endif
-  //std::cout << "!!!!!CommandToRun end " << cmd.ToCString() << std::endl;
+  //std::cout << "!!!!!CommandToRun end " << cmd << std::endl;
     
-  return cmd.ToCString();
+  return cmd;
 }
 
 //================================================================================
@@ -1908,18 +1910,18 @@ std::string HYBRIDPlugin_Hypothesis::GetFileName(const HYBRIDPlugin_Hypothesis* 
   std::string aTmpDir = hyp ? hyp->GetWorkingDirectory() : DefaultWorkingDirectory();
   const char lastChar = *aTmpDir.rbegin();
 #ifdef WIN32
-    if(lastChar != '\\') aTmpDir+='\\';
+  if(lastChar != '\\') aTmpDir+='\\';
 #else
-    if(lastChar != '/') aTmpDir+='/';
+  if(lastChar != '/') aTmpDir+='/';
 #endif
 
-  TCollection_AsciiString aGenericName = (char*)aTmpDir.c_str();
-  aGenericName += "HYBRID_";
-  aGenericName += getpid();
-  aGenericName += "_";
-  aGenericName += Abs((Standard_Integer)(long) aGenericName.ToCString());
+  SMESH_Comment aGenericName = aTmpDir;
+  aGenericName << "HYBRID_";
+  aGenericName << getpid();
+  aGenericName << "_";
+  aGenericName << Abs((Standard_Integer)(long) aGenericName.c_str());
 
-  return aGenericName.ToCString();
+  return aGenericName;
 }
 
 //================================================================================

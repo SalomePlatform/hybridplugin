@@ -310,5 +310,13 @@ downward means inward and upward means outward ...
         <source>HYBRID_ENF_MESH_INFO</source>
         <translation>&lt;b&gt;Warning&lt;/b&gt;: Enforced meshes are currently only taken into account for meshes w/o associated geometry.</translation>
     </message>
+    <message>
+        <source>HYBRID_FACES_TAB</source>
+        <translation>Faces with layers</translation>
+    </message>
+    <message>
+        <source>HYBRID_FACE_IDS</source>
+        <translation>Face IDs</translation>
+    </message>
 </context>
 </TS>

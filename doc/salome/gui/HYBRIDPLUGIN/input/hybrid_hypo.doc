@@ -198,8 +198,6 @@ MG-HYBRID USAGE
         EMail: <support@distene.com> )
 
 \endverbatim
-\n
-- <b>Limitations</b> - Some of the MG-Hybrid parameters can not be changed in SALOME and are set to their default values. The parameters concerned are the following : global_physical_size, boundary_layer_size_mode, boundary_layer_initial_height_on_surface_tags, boundary_layer_max_element_angle and optimisation.
 
 \ref hybrid_top "Back to top"
 
@@ -257,6 +255,20 @@ only submeshes selected an added are meshed as layers (as boundary_layers_surfac
 Pay attention: theses groups should be defined
 into the shell mesh from a previous group defined in the geometry.
 
+
+\ref hybrid_top "Back to top"
+
+\section hybrid_layers_faces Faces with layers
+
+\image html hybrid_hypothesis_faces.png
+
+In case of a mesh based on geometry, if <b>Mesh layers on all wrap</b>
+on <b>Layers meshes</b> tab is unchecked, you can specify geometrical
+faces on which boundary layers should be constructed. After clicking
+\a Selection button (arrow) you can select faces either in the
+Viewer or in the Object Browser. \b Add button adds IDs of the
+selected faces to the <b>Face IDs</b> list. \b Remove button removes
+selected IDs from the list.
 
 <br><b>See Also</b> a sample TUI Script of the \ref tui_hybrid "creation of a MG-Hybrid hypothesis".
 

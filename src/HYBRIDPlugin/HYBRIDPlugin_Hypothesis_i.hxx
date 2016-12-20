@@ -55,6 +55,11 @@ class HYBRIDPLUGIN_EXPORT HYBRIDPlugin_Hypothesis_i:
    */
   void SetToMeshHoles(CORBA::Boolean toMesh);
   CORBA::Boolean GetToMeshHoles();
+   /*!
+   * IDs of faces to grow the layers on
+   */
+  void SetFacesWithLayers(const SMESH::long_array& faceIDs);
+  SMESH::long_array* GetFacesWithLayers();
   /*!
    * To mesh "layers on all wrap". Default is to mesh.
    */

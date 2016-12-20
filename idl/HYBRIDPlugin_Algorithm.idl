@@ -79,6 +79,11 @@ module HYBRIDPlugin
     void SetLayersOnAllWrap(in boolean toMesh);
     boolean GetLayersOnAllWrap();
     /*!
+     * To mesh layers on given faces.
+     */
+    void SetFacesWithLayers(in SMESH::long_array faceIDs);
+    SMESH::long_array GetFacesWithLayers();
+    /*!
      * To make groups of volumes of different domains when mesh is generated from skin.
      * Default is to make groups.
      * This option works only (1) for the mesh w/o shape and (2) if GetToMeshHoles() == true
