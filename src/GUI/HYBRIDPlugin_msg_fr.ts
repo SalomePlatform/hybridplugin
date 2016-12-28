@@ -60,7 +60,7 @@ en conséquence au dessous signifie à l&apos;intérieur et au dessus signifie �
     </message>
     <message>
         <source>HYBRID_GENERATION_TETRA_DOMINANT</source>
-        <translation>Dominance de tétrahedres</translation>
+        <translation>Dominance de tétraèdres</translation>
     </message>
     <message>
         <source>HYBRID_GENERATION_HEXA_DOMINANT</source>
