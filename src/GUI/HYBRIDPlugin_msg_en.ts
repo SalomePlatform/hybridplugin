@@ -67,6 +67,14 @@ downward means inward and upward means outward ...
         <translation>Hexahedra dominant</translation>
     </message>
     <message>
+        <source>HYBRID_GENERATION_CARTESIAN_CORE</source>
+        <translation>Cartesian core</translation>
+    </message>
+    <message>
+        <source>HYBRID_CORE_SIZE</source>
+        <translation>Core elements size (cartesian core only)</translation>
+    </message>
+    <message>
         <source>HYBRID_ADD_MULTINORMALS</source>
         <translation>Add extra normals at opening ridges and corners</translation>
     </message>

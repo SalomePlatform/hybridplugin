@@ -445,9 +445,14 @@ QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
   aStdLayout->addWidget( myElementGenerationCombo, row++, 1, 1, 1 );
   
   QStringList typesElementGeneration;
-  typesElementGeneration << tr( "HYBRID_GENERATION_TETRA_DOMINANT" ) << tr( "HYBRID_GENERATION_HEXA_DOMINANT" );
+  typesElementGeneration << tr( "HYBRID_GENERATION_TETRA_DOMINANT" ) << tr( "HYBRID_GENERATION_HEXA_DOMINANT" ) << tr( "HYBRID_GENERATION_CARTESIAN_CORE" );
   myElementGenerationCombo->addItems( typesElementGeneration );
   
+  aStdLayout->addWidget( new QLabel( tr( "HYBRID_CORE_SIZE" ), myStdGroup ), row, 0, 1, 1 );
+  myCoreSizeSpin = new SMESHGUI_SpinBox( myStdGroup );
+  myCoreSizeSpin->RangeStepAndValidator(0., COORD_MAX, 10., "length_precision");
+  aStdLayout->addWidget( myCoreSizeSpin, row++, 1, 1, 1 );
+
   myAddMultinormalsCheck = new QCheckBox( tr( "HYBRID_ADD_MULTINORMALS" ), myStdGroup );
   aStdLayout->addWidget( myAddMultinormalsCheck, row++, 0, 1, 1 );
   
@@ -1520,6 +1525,10 @@ void HYBRIDPluginGUI_HypothesisCreator::retrieveParams() const
   myHeightFirstLayerSpin          -> setValue( data.myHeightFirstLayer );
   myNbOfBoundaryLayersSpin        -> setValue( data.myNbOfBoundaryLayers );
   myBoundaryLayersProgressionSpin -> setValue( data.myBoundaryLayersProgression );
+  if (data.myCoreSize <= 0)
+    myCoreSizeSpin->setText("");
+  else
+    myCoreSizeSpin                -> setValue( data.myCoreSize );
   myMultinormalsAngleSpin         -> setValue( data.myMultinormalsAngle );
   myFaceSelector                  ->SetListOfIDs( data.myFaceWLIds );
 
@@ -1748,6 +1757,7 @@ bool HYBRIDPluginGUI_HypothesisCreator::readParamsFromHypo( HYBRIDHypothesisData
   h_data.mySmoothNormals              = h->GetSmoothNormals();
   h_data.myHeightFirstLayer           = h->GetHeightFirstLayer();
   h_data.myBoundaryLayersProgression  = h->GetBoundaryLayersProgression();
+  h_data.myCoreSize                   = h->GetCoreSize();
   h_data.myMultinormalsAngle          = h->GetMultinormalsAngle();
   h_data.myNbOfBoundaryLayers         = h->GetNbOfBoundaryLayers();
   h_data.myFaceWLIds                  = h->GetFacesWithLayers();
@@ -1855,6 +1865,8 @@ bool HYBRIDPluginGUI_HypothesisCreator::storeParamsToHypo( const HYBRIDHypothesi
       h->SetHeightFirstLayer       ( h_data.myHeightFirstLayer );
     if ( h->GetBoundaryLayersProgression() != h_data.myBoundaryLayersProgression )
       h->SetBoundaryLayersProgression       ( h_data.myBoundaryLayersProgression );
+    if ( h->GetCoreSize() != h_data.myCoreSize )
+      h->SetCoreSize       ( h_data.myCoreSize );
     if ( h->GetMultinormalsAngle() != h_data.myMultinormalsAngle )
       h->SetMultinormalsAngle       ( h_data.myMultinormalsAngle );
     if ( h->GetNbOfBoundaryLayers() != h_data.myNbOfBoundaryLayers )
@@ -1979,6 +1991,7 @@ bool HYBRIDPluginGUI_HypothesisCreator::readParamsFromWidgets( HYBRIDHypothesisD
   h_data.myHeightFirstLayer           = myHeightFirstLayerSpin -> value();
   h_data.myNbOfBoundaryLayers         = myNbOfBoundaryLayersSpin -> value();
   h_data.myBoundaryLayersProgression  = myBoundaryLayersProgressionSpin -> value();
+  h_data.myCoreSize                   = myCoreSizeSpin->text().isEmpty() ? 0.0 : myCoreSizeSpin -> value();
   h_data.myMultinormalsAngle          = myMultinormalsAngleSpin -> value();
   h_data.myFaceWLIds                  = myFaceSelector->GetListOfIDs();
 

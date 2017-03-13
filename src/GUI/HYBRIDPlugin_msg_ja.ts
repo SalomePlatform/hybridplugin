@@ -68,6 +68,14 @@ downward means inward and upward means outward ...
       <translation>主に六面体</translation>
     </message>
     <message>
+        <source>HYBRID_GENERATION_CARTESIAN_CORE</source>
+        <translation type="unfinished">Cartesian core</translation>
+    </message>
+    <message>
+        <source>HYBRID_CORE_SIZE</source>
+        <translation type="unfinished">Core elements size (cartesian core only)</translation>
+    </message>
+    <message>
       <source>HYBRID_ADD_MULTINORMALS</source>
       <translation>開いたリッジと角に別の法線を追加</translation>
     </message>

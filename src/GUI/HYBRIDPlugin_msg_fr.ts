@@ -67,6 +67,14 @@ en conséquence au dessous signifie à l&apos;intérieur et au dessus signifie �
         <translation>Dominance d&apos;hexaèdres</translation>
     </message>
     <message>
+        <source>HYBRID_GENERATION_CARTESIAN_CORE</source>
+        <translation>Cœur cartésien</translation>
+    </message>
+    <message>
+        <source>HYBRID_CORE_SIZE</source>
+        <translation>Taille des éléments du cœur (cœur cartésien uniquement)</translation>
+    </message>
+    <message>
         <source>HYBRID_ADD_MULTINORMALS</source>
         <translation>Ajout d&apos;extra normales extérieures aux arêtes et coins</translation>
     </message>

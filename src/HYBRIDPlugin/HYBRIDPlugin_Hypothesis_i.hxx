@@ -180,6 +180,9 @@ class HYBRIDPLUGIN_EXPORT HYBRIDPlugin_Hypothesis_i:
   void SetBoundaryLayersProgression(CORBA::Double toBoundaryLayersProgression);
   CORBA::Double GetBoundaryLayersProgression();
   
+  void SetCoreSize(CORBA::Double toCoreSize);
+  CORBA::Double GetCoreSize();
+
   void SetMultinormalsAngle(CORBA::Double toMultinormalsAngle);
   CORBA::Double GetMultinormalsAngle();
   

@@ -161,6 +161,7 @@ typedef struct
           mySmoothNormals;
   double  myHeightFirstLayer,
           myBoundaryLayersProgression,
+          myCoreSize,
           myMultinormalsAngle;
   short   myNbOfBoundaryLayers;
   SMESH::long_array_var myFaceWLIds;
@@ -272,6 +273,7 @@ private:
   SMESHGUI_SpinBox*   myHeightFirstLayerSpin;
   QSpinBox*           myNbOfBoundaryLayersSpin;
   SMESHGUI_SpinBox*   myBoundaryLayersProgressionSpin;
+  SMESHGUI_SpinBox*   myCoreSizeSpin;
   SMESHGUI_SpinBox*   myMultinormalsAngleSpin;
   QCheckBox*          mySmoothNormalsCheck;
 
