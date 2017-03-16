@@ -29,9 +29,9 @@
 enum {
   STD_TAB = 0,
   ADV_TAB,
-  ENF_MESH_TAB,
   FACE_SEL_LAYERS_TAB,
-  FACE_SEL_IMPRINTING_TAB
+  FACE_SEL_IMPRINTING_TAB,
+  ENF_MESH_TAB
 };
 
 // Enforced vertices array columns

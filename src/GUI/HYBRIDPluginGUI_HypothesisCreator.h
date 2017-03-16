@@ -280,6 +280,7 @@ private:
   SMESHGUI_SpinBox*   myMultinormalsAngleSpin;
   QCheckBox*          mySmoothNormalsCheck;
 
+  QLabel* myFacesLbl;
   StdMeshersGUI_SubShapeSelectorWdg* myFaceSelectorLayers;
   StdMeshersGUI_SubShapeSelectorWdg* myFaceSelectorImprinting;
 };

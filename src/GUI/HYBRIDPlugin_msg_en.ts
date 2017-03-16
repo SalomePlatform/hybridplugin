@@ -220,7 +220,7 @@ downward means inward and upward means outward ...
     </message>
     <message>
         <source>HYBRID_ENFORCED_MESHES</source>
-        <translation>Layers meshes</translation>
+        <translation>Enforced meshes</translation>
     </message>
     <message>
         <source>HYBRID_ENF_NAME_COLUMN</source>
