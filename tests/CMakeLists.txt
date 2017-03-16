@@ -19,6 +19,9 @@
 
 SET(HYBRIDPLUGIN_TEST_FILES
   test_cartesian_core_size.py
+  test_enforced_mesh.py
+  test_layers_imprinting.py
+  test_layers_imprinting_hexa_core.py
   test_mg_hybrid_pyramids.py
 )
 
