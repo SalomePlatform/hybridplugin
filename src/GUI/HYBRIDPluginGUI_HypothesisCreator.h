@@ -164,7 +164,10 @@ typedef struct
           myCoreSize,
           myMultinormalsAngle;
   short   myNbOfBoundaryLayers;
+  // IDs of faces with layers
   SMESH::long_array_var myFaceWLIds;
+  // IDs of faces with imprinting
+  SMESH::long_array_var myFaceWIIds;
 
 } HYBRIDHypothesisData;
 
@@ -277,7 +280,8 @@ private:
   SMESHGUI_SpinBox*   myMultinormalsAngleSpin;
   QCheckBox*          mySmoothNormalsCheck;
 
-  StdMeshersGUI_SubShapeSelectorWdg* myFaceSelector;
+  StdMeshersGUI_SubShapeSelectorWdg* myFaceSelectorLayers;
+  StdMeshersGUI_SubShapeSelectorWdg* myFaceSelectorImprinting;
 };
 
 class EnforcedVertexTableWidgetDelegate : public QItemDelegate

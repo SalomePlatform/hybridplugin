@@ -97,7 +97,7 @@ class HYBRID_Algorithm(Mesh_Algorithm):
         self.Parameters().SetLayersOnAllWrap(toMesh)
         pass
 
-    ## To mesh "holes" in a solid or not. Default is to mesh.
+    ## To mesh layers on given faces.
     #  @param faceIDs faces or face IDs to construct boundary layers on
     def SetFacesWithLayers(self, faceIDs):
         import GEOM
@@ -116,6 +116,29 @@ class HYBRID_Algorithm(Mesh_Algorithm):
                     "Face should be either ID or GEOM_Object, not %s" % type(fid)
             pass
         self.Parameters().SetFacesWithLayers(ids)
+        if ids:
+            self.SetLayersOnAllWrap( False )
+        pass
+
+    ## To imprint the layers on given faces.
+    #  @param faceIDs faces or face IDs to imprint the boundary layers on
+    def SetFacesWithImprinting(self, faceIDs):
+        import GEOM
+        ids = []
+        if not isinstance( faceIDs, list ) and not isinstance( faceIDs, tuple ):
+            faceIDs = [ faceIDs ]
+        for fid in faceIDs:
+            if isinstance( fid, int ):
+                ids.append( fid )
+            elif isinstance( fid, GEOM._objref_GEOM_Object):
+                faces = self.mesh.geompyD.SubShapeAll( fid, self.mesh.geompyD.ShapeType["FACE"])
+                for f in faces:
+                    ids.append( self.mesh.geompyD.GetSubShapeID( self.mesh.geom, f ))
+            else:
+                raise TypeError, \
+                    "Face should be either ID or GEOM_Object, not %s" % type(fid)
+            pass
+        self.Parameters().SetFacesWithImprinting(ids)
         if ids:
             self.SetLayersOnAllWrap( False )
         pass

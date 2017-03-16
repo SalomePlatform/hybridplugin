@@ -319,5 +319,17 @@ downward means inward and upward means outward ...
       <source>HYBRID_ENF_MESH_INFO</source>
       <translation>&lt;b&gt;警告&lt;/b&gt;: 強制メッシュは現在 w/o がジオメトリに関連付けたメッシュの説明を考慮のみしています。</translation>
     </message>
+    <message>
+        <source>HYBRID_FACES_LAYERS_TAB</source>
+        <translation type="unfinished">Faces with layers</translation>
+    </message>
+    <message>
+        <source>HYBRID_FACES_IMPRINTING_TAB</source>
+        <translation type="unfinished">Faces with imprinting</translation>
+    </message>
+    <message>
+        <source>HYBRID_FACE_IDS</source>
+        <translation type="unfinished">Face IDs</translation>
+    </message>
   </context>
 </TS>

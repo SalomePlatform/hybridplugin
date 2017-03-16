@@ -351,9 +351,28 @@ static bool readGMFFile(MG_HYBRID_API*                          MGOutput,
   SMESHDS_Mesh* theMeshDS = theHelper->GetMeshDS();
   const bool hasGeom = ( theHelper->GetMesh()->HasShapeToMesh() );
 
-  int nbInitialNodes = theNodeByHybridId.size();
+  // if imprinting, the original mesh faces are modified
+  // => we clear all the faces to retrieve them from Hybrid output mesh.
+  std::vector<int> facesWithImprinting = theAlgo->getHyp()->GetFacesWithImprinting();
+
+  if ( ! facesWithImprinting.empty() ) {
+#ifdef _DEBUG_
+      std::cout << "Imprinting => Clear original mesh" << std::endl;
+#endif
+      SMDS_ElemIteratorPtr eIt = theMeshDS->elementsIterator();
+      while( eIt->more() )
+        theMeshDS->RemoveFreeElement( eIt->next(), /*sm=*/0 );
+      SMDS_NodeIteratorPtr nIt = theMeshDS->nodesIterator();
+      while ( nIt->more() )
+        theMeshDS->RemoveFreeNode( nIt->next(), /*sm=*/0 );
+
+      theNodeByHybridId.clear();
+      theFaceByHybridId.clear();
+  }
+
   int nbMeshNodes = theMeshDS->NbNodes();
-  
+  int nbInitialNodes = theNodeByHybridId.size();
+
   const bool isQuadMesh = 
     theHelper->GetMesh()->NbEdges( ORDER_QUADRATIC ) ||
     theHelper->GetMesh()->NbFaces( ORDER_QUADRATIC ) ||
@@ -591,11 +610,21 @@ static bool readGMFFile(MG_HYBRID_API*                          MGOutput,
             aCreatedElem = theHelper->AddFace( node[0], node[1], node[2], noID, force3d );
             if (aFaceGroupByHybridId.size() && !aFaceGroupByHybridId[iElem].empty())
               addElemInMeshGroup(theHelper->GetMesh(), aCreatedElem, aFaceGroupByHybridId[iElem], groupsToRemove);
+            // add element in shape for groups on geom to work
+            theMeshDS->SetMeshElementOnShape( aCreatedElem, domainID[iElem] );
+            for ( int iN = 0; iN < 3; ++iN )
+              if ( node[iN]->getshapeId() < 1 )
+                theMeshDS->SetNodeOnFace( node[iN], domainID[iElem] );
           }
           break;
         case GmfQuadrilaterals:
           if (fullyCreatedElement) {
             aCreatedElem = theHelper->AddFace( node[0], node[1], node[2], node[3], noID, force3d );
+            // add element in shape for groups on geom to work
+            theMeshDS->SetMeshElementOnShape( aCreatedElem, domainID[iElem] );
+            for ( int iN = 0; iN < 3; ++iN )
+              if ( node[iN]->getshapeId() < 1 )
+                theMeshDS->SetNodeOnFace( node[iN], domainID[iElem] );
           }
           break;
         case GmfTetrahedra:

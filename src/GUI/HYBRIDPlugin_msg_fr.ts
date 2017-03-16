@@ -319,5 +319,17 @@ en conséquence au dessous signifie à l&apos;intérieur et au dessus signifie �
         <source>HYBRID_ENF_MESH_INFO</source>
         <translation>&lt;b&gt;Attention&lt;/b&gt;: Les éléments de contraintes ne sont pris en compte que pour des maillage sans géométrie associée.</translation>
     </message>
+    <message>
+        <source>HYBRID_FACES_LAYERS_TAB</source>
+        <translation>Faces avec couche prismatique</translation>
+    </message>
+    <message>
+        <source>HYBRID_FACES_IMPRINTING_TAB</source>
+        <translation>Faces avec empreinte</translation>
+    </message>
+    <message>
+        <source>HYBRID_FACE_IDS</source>
+        <translation>Numéros des faces</translation>
+    </message>
 </context>
 </TS>

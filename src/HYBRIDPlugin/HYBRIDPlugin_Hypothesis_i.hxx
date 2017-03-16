@@ -61,6 +61,11 @@ class HYBRIDPLUGIN_EXPORT HYBRIDPlugin_Hypothesis_i:
   void SetFacesWithLayers(const SMESH::long_array& faceIDs);
   SMESH::long_array* GetFacesWithLayers();
   /*!
+   * IDs of faces to imprint the layers on
+   */
+  void SetFacesWithImprinting(const SMESH::long_array& faceIDs);
+  SMESH::long_array* GetFacesWithImprinting();
+  /*!
    * To mesh "layers on all wrap". Default is to mesh.
    */
   void SetLayersOnAllWrap(CORBA::Boolean toMesh);

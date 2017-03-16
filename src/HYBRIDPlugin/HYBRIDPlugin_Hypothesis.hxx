@@ -135,6 +135,11 @@ public:
   bool SetFacesWithLayers(const std::vector<int>& theVal);
   const std::vector<int>& GetFacesWithLayers() const;
   /*!
+   * IDs of faces to imprint the layers on
+   */
+  bool SetFacesWithImprinting(const std::vector<int>& theVal);
+  const std::vector<int>& GetFacesWithImprinting() const;
+  /*!
    * To make groups of volumes of different domains when mesh is generated from skin.
    * Default is to make groups.
    * This option works only (1) for the mesh w/o shape and (2) if GetToMeshHoles() == true
@@ -426,6 +431,7 @@ private:
   bool             myToMeshHoles;
   bool             myLayersOnAllWrap;
   std::vector<int> myFacesWithLayers;
+  std::vector<int> myFacesWithImprinting;
   bool             myToMakeGroupsOfDomains;
   double           myMaximumMemory;
   double           myInitialMemory;
