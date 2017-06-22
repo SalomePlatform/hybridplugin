@@ -48,7 +48,7 @@ if the_mesh != None:
   yellow = SALOMEDS.Color(1,1,0)
 
   for i in dir(SMESH):
-    if "Entity_" in i: print i
+    if "Entity_" in i: print(i)
 
   entities = [("Tetra", SMESH.Entity_Tetra, blue), 
               ("Pyramid", SMESH.Entity_Pyramid, red), 
