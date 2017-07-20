@@ -345,7 +345,9 @@ static bool readGMFFile(MG_HYBRID_API*                          MGOutput,
 
   // if imprinting, the original mesh faces are modified
   // => we clear all the faces to retrieve them from Hybrid output mesh.
-  std::vector<int> facesWithImprinting = theAlgo->getHyp()->GetFacesWithImprinting();
+  std::vector<int> facesWithImprinting;
+  if (theAlgo->getHyp()) 
+    facesWithImprinting = theAlgo->getHyp()->GetFacesWithImprinting();
 
   if ( ! facesWithImprinting.empty() ) {
 #ifdef _DEBUG_
