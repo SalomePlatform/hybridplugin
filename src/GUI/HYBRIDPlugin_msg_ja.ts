@@ -68,12 +68,12 @@ downward means inward and upward means outward ...
       <translation>主に六面体</translation>
     </message>
     <message>
-        <source>HYBRID_GENERATION_CARTESIAN_CORE</source>
-        <translation type="unfinished">Cartesian core</translation>
+      <source>HYBRID_GENERATION_CARTESIAN_CORE</source>
+      <translation>カーテシアンコア</translation>
     </message>
     <message>
-        <source>HYBRID_CORE_SIZE</source>
-        <translation type="unfinished">Core elements size (cartesian core only)</translation>
+      <source>HYBRID_CORE_SIZE</source>
+      <translation>カーテシアンコアのサイズ (カーテシアンコアのみ)</translation>
     </message>
     <message>
       <source>HYBRID_ADD_MULTINORMALS</source>
@@ -320,16 +320,16 @@ downward means inward and upward means outward ...
       <translation>&lt;b&gt;警告&lt;/b&gt;: 強制メッシュは現在 w/o がジオメトリに関連付けたメッシュの説明を考慮のみしています。</translation>
     </message>
     <message>
-        <source>HYBRID_FACES_LAYERS_TAB</source>
-        <translation type="unfinished">Faces with layers</translation>
+      <source>HYBRID_FACES_LAYERS_TAB</source>
+      <translation>レイヤーのフェイス</translation>
     </message>
     <message>
-        <source>HYBRID_FACES_IMPRINTING_TAB</source>
-        <translation type="unfinished">Faces with imprinting</translation>
+      <source>HYBRID_FACES_IMPRINTING_TAB</source>
+      <translation>プリント付フェイス</translation>
     </message>
     <message>
-        <source>HYBRID_FACE_IDS</source>
-        <translation type="unfinished">Face IDs</translation>
+      <source>HYBRID_FACE_IDS</source>
+      <translation>面ID</translation>
     </message>
   </context>
 </TS>
