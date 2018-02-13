@@ -23,6 +23,7 @@ SET(HYBRIDPLUGIN_TEST_FILES
   test_layers_imprinting.py
   test_layers_imprinting_hexa_core.py
   test_mg_hybrid_pyramids.py
+  test_advanced_text_option.py
 )
 
 INSTALL(FILES ${HYBRIDPLUGIN_TEST_FILES} DESTINATION ${SALOME_HYBRIDPLUGIN_INSTALL_TESTS})
