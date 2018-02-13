@@ -1979,7 +1979,11 @@ std::string HYBRIDPlugin_Hypothesis::CommandToRun(const HYBRIDPlugin_Hypothesis*
     const char* value[] = { "yes" , "no" };
     cmd << " --smooth_normals " << value[ res ];
   }
-  
+
+  // options as text
+  if ( hyp && !hyp->myTextOption.empty() ) {
+    cmd += " " + hyp->myTextOption;
+  }
 #ifdef WIN32
   cmd << " < NUL";
 #endif
