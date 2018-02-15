@@ -18,10 +18,10 @@
 #
 
 SET(TEST_NAMES
-  test_cartesian_core_size
-  test_enforced_mesh
-  test_layers_imprinting
-  test_layers_imprinting_hexa_core
-  test_mg_hybrid_pyramids
-  test_advanced_text_option
+  cartesian_core_size
+  enforced_mesh
+  layers_imprinting
+  layers_imprinting_hexa_core
+  mg_hybrid_pyramids
+  advanced_text_option
 )
