@@ -19,6 +19,7 @@ geompy = geomBuilder.New(salome.myStudy)
 import SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 smesh =  smeshBuilder.New(salome.myStudy)
+from salome.HYBRIDPlugin import HYBRIDPluginBuilder
 
 box = geompy.MakeBoxDXDYDZ(200, 200, 200)
 geompy.addToStudy( box, "box" )
@@ -47,9 +48,12 @@ BLSURF_Parameters2.SetGeometricMesh( 1 )
 # Create the 3D algorithm and hypothesis
 HYBRID = smesh.CreateHypothesis('HYBRID_3D', 'HYBRIDEngine')
 HYBRID_Parameters_in = smesh.CreateHypothesis('HYBRID_Parameters', 'HYBRIDEngine')
-HYBRID_Parameters_in.SetBoundaryLayersInward( True )
+#HYBRID_Parameters_in.SetBoundaryLayersInward( True )
+# HYBRIDPluginBuilder.Layer_Growth_Inward : 0
+HYBRID_Parameters_in.SetBoundaryLayersGrowth(HYBRIDPluginBuilder.Layer_Growth_Inward)
 HYBRID_Parameters_out = smesh.CreateHypothesis('HYBRID_Parameters', 'HYBRIDEngine')
-HYBRID_Parameters_out.SetBoundaryLayersInward( False ) # to mesh outside the cylinder
+# HYBRIDPluginBuilder.Layer_Growth_Outward : 1
+HYBRID_Parameters_out.SetBoundaryLayersGrowth( HYBRIDPluginBuilder.Layer_Growth_Outward ) # to mesh outside the cylinder
 
 # Create the mesh on the cylinder
 Mesh_cylindre = smesh.Mesh(cylindre)
