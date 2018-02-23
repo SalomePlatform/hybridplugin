@@ -111,7 +111,7 @@ shape_volume = geompy.BasicProperties(piquage)[2]
 # Compare whole mesh volume
 volume_error_1 = abs(shape_volume-Mesh_1.GetVolume())/shape_volume
 
-assert volume_error_1 < 0.015
+assert volume_error_1 < 0.02
 
 # Viscous layers with imprinting
 # ==============================
