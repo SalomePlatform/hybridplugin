@@ -4,7 +4,6 @@ import sys
 import salome
 
 salome.salome_init()
-theStudy = salome.myStudy
 
 ###
 ### GEOM component
@@ -16,7 +15,7 @@ import math
 import SALOMEDS
 
 
-geompy = geomBuilder.New(theStudy)
+geompy = geomBuilder.New()
 
 # first cylinder
 r1 = 0.5
@@ -83,7 +82,7 @@ from salome.smesh import smeshBuilder
 
 from salome.StdMeshers import StdMeshersBuilder
 
-smesh = smeshBuilder.New(theStudy)
+smesh = smeshBuilder.New()
 
 Mesh_faces = smesh.Mesh(face)
 Mesh_faces.Triangle(algo=smeshBuilder.MG_CADSurf)
@@ -182,5 +181,3 @@ assert len(Mesh_3.GetGroups()) == 1
 assert Mesh_3.GetGroups()[0].GetName() == 'LayersGroup'
 assert Mesh_3.GetGroups()[0].Size() > 0
 
-if salome.sg.hasDesktop():
-  salome.sg.updateObjBrowser(1)

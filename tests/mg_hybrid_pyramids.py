@@ -5,7 +5,6 @@ import sys
 import salome
 
 salome.salome_init()
-theStudy = salome.myStudy
 
 ###
 ### GEOM component
@@ -17,7 +16,7 @@ import math
 import SALOMEDS
 
 
-geompy = geomBuilder.New(theStudy)
+geompy = geomBuilder.New()
 
 box_side = 200
 
@@ -39,7 +38,7 @@ geompy.addToStudy( Box_1, 'Box_1' )
 import  SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 
-smesh = smeshBuilder.New(theStudy)
+smesh = smeshBuilder.New()
 Mesh_1 = smesh.Mesh(Box_1)
 MG_CADSurf = Mesh_1.Triangle(algo=smeshBuilder.MG_CADSurf)
 MG_CADSurf_Parameters_1 = MG_CADSurf.Parameters()
@@ -87,6 +86,3 @@ assert abs(vol_mesh_2-vol_box)/vol_box < 1e-4
 # Check number of pyramids
 assert Mesh_2.NbPyramids() > 1000
 
-
-if salome.sg.hasDesktop():
-  salome.sg.updateObjBrowser(True)

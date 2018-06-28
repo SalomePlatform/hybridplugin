@@ -4,7 +4,6 @@ import sys
 import salome
 
 salome.salome_init()
-theStudy = salome.myStudy
 
 ###
 ### GEOM component
@@ -16,7 +15,7 @@ import math
 import SALOMEDS
 
 
-geompy = geomBuilder.New(theStudy)
+geompy = geomBuilder.New()
 
 # first cylinder
 r1 = 0.5
@@ -73,7 +72,7 @@ geompy.addToStudyInFather( piquage, corner, 'corner' )
 import  SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 
-smesh = smeshBuilder.New(theStudy)
+smesh = smeshBuilder.New()
 
 Mesh_with_imprinting_set_by_groups = smesh.Mesh(piquage)
 NETGEN_2D_1 = Mesh_with_imprinting_set_by_groups.Triangle(algo=smeshBuilder.NETGEN_1D2D)
@@ -105,7 +104,7 @@ if not isDone:
 
 Nb_elems_0 = Mesh_with_imprinting_set_by_groups.NbVolumes()
 
-print "Nb_elems_0: ", Nb_elems_0
+print("Nb_elems_0: ", Nb_elems_0)
 
 Inlet_x_3 = Mesh_with_imprinting_set_by_groups.GroupOnGeom(Inlet_x,'Inlet_x',SMESH.FACE)
 Inlet_z_3 = Mesh_with_imprinting_set_by_groups.GroupOnGeom(Inlet_z,'Inlet_z',SMESH.FACE)
@@ -121,10 +120,8 @@ if not isDone:
 
 Nb_elems_1 = Mesh_with_imprinting_set_by_groups.NbVolumes()
 
-print "Nb_elems_1: ", Nb_elems_1
+print("Nb_elems_1: ", Nb_elems_1)
 
 # Check that the number of elements is changed by the option
 assert Nb_elems_1> 1.5*Nb_elems_0, "Advanced option as text does not work"
 
-if salome.sg.hasDesktop():
-  salome.sg.updateObjBrowser(True)

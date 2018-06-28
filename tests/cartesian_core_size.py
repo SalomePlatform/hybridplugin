@@ -5,7 +5,6 @@ import sys
 import salome
 
 salome.salome_init()
-theStudy = salome.myStudy
 
 ###
 ### GEOM component
@@ -17,7 +16,7 @@ import math
 import SALOMEDS
 
 
-geompy = geomBuilder.New(theStudy)
+geompy = geomBuilder.New()
 
 O = geompy.MakeVertex(0, 0, 0)
 OX = geompy.MakeVectorDXDYDZ(1, 0, 0)
@@ -39,7 +38,7 @@ from salome.smesh import smeshBuilder
 
 from salome.HYBRIDPlugin import HYBRIDPluginBuilder
 
-smesh = smeshBuilder.New(theStudy)
+smesh = smeshBuilder.New()
 
 # Hybrid mesh with hexa dominant core
 # ===================================
@@ -103,5 +102,3 @@ nb_hexas_3 = Mesh_3.NbHexas()
 # check that more hexaedra have been genereted
 assert nb_hexas_3 > nb_hexas_2
 
-if salome.sg.hasDesktop():
-  salome.sg.updateObjBrowser(True)

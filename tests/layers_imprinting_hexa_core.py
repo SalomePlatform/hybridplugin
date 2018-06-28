@@ -6,7 +6,6 @@ import sys
 import salome
 
 salome.salome_init()
-theStudy = salome.myStudy
 
 ###
 ### GEOM component
@@ -18,7 +17,7 @@ import math
 import SALOMEDS
 
 
-geompy = geomBuilder.New(theStudy)
+geompy = geomBuilder.New()
 
 # first cylinder
 r1 = 0.5
@@ -81,7 +80,7 @@ from salome.smesh import smeshBuilder
 from salome.StdMeshers import StdMeshersBuilder
 from salome.HYBRIDPlugin import HYBRIDPluginBuilder
 
-smesh = smeshBuilder.New(theStudy)
+smesh = smeshBuilder.New()
 
 # Viscous layers with imprinting (hexa core)
 # ==========================================
@@ -150,6 +149,3 @@ for name in faces_imprinted:
   area_error_1 = abs(geom_area-smesh.GetArea(gr_4))/geom_area
   assert area_error_1 < 0.025
 
-
-if salome.sg.hasDesktop():
-  salome.sg.updateObjBrowser(1)
