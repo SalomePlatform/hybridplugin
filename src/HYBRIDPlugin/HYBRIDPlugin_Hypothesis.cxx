@@ -1783,6 +1783,7 @@ std::istream & HYBRIDPlugin_Hypothesis::LoadFrom(std::istream & load)
     }
   }
 
+  isOK = static_cast<bool>(load >> separator);
   if ( isOK )
   {
     i = atoi( separator.c_str() );
