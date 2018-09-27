@@ -22,6 +22,7 @@ SET(TEST_NAMES
   enforced_mesh
   layers_imprinting
   layers_imprinting_hexa_core
+  layers_with_snapping
   mg_hybrid_pyramids
   advanced_text_option
 )

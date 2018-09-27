@@ -328,6 +328,10 @@ en conséquence au dessous signifie à l&apos;intérieur et au dessus signifie �
         <translation>Faces avec empreinte</translation>
     </message>
     <message>
+        <source>HYBRID_FACES_SNAPPING_TAB</source>
+        <translation>Faces avec empreinte existante</translation>
+    </message>
+    <message>
         <source>HYBRID_FACE_IDS</source>
         <translation>Numéros des faces</translation>
     </message>

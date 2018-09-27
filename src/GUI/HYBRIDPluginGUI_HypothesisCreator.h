@@ -168,6 +168,8 @@ typedef struct
   SMESH::long_array_var myFaceWLIds;
   // IDs of faces with imprinting
   SMESH::long_array_var myFaceWIIds;
+  // IDs of faces with snapping
+  SMESH::long_array_var myFaceWSIds;
 
 } HYBRIDHypothesisData;
 
@@ -283,6 +285,7 @@ private:
   QLabel* myFacesLbl;
   StdMeshersGUI_SubShapeSelectorWdg* myFaceSelectorLayers;
   StdMeshersGUI_SubShapeSelectorWdg* myFaceSelectorImprinting;
+  StdMeshersGUI_SubShapeSelectorWdg* myFaceSelectorSnapping;
 };
 
 class EnforcedVertexTableWidgetDelegate : public QItemDelegate

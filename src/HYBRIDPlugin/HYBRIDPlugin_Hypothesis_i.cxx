@@ -144,6 +144,35 @@ SMESH::long_array* HYBRIDPlugin_Hypothesis_i::GetFacesWithImprinting()
 }
 
 //=======================================================================
+//function : SetFacesWithSnapping
+//=======================================================================
+
+void HYBRIDPlugin_Hypothesis_i::SetFacesWithSnapping(const ::SMESH::long_array& theVal)
+{
+  std::vector<int> ids( theVal.length() );
+  for ( size_t i = 0; i < ids.size(); ++i )
+   ids[i] = theVal[i];
+
+  bool valueChanged = this->GetImpl()->SetFacesWithSnapping(ids);
+  if (valueChanged)
+    SMESH::TPythonDump() << _this() << ".SetFacesWithSnapping( "<< theVal << " )";
+}
+
+//=======================================================================
+//function : GetFacesWithSnapping
+//=======================================================================
+
+SMESH::long_array* HYBRIDPlugin_Hypothesis_i::GetFacesWithSnapping()
+{
+  const std::vector<int>& idsVec = this->GetImpl()->GetFacesWithSnapping();
+  SMESH::long_array_var ids = new SMESH::long_array;
+  ids->length( idsVec.size() );
+  for ( size_t i = 0; i < idsVec.size(); ++i )
+    ids[i] = idsVec[i];
+  return ids._retn();
+}
+
+//=======================================================================
 //function : SetToMeshHoles
 //=======================================================================
 

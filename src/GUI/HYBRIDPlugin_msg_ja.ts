@@ -328,6 +328,10 @@ downward means inward and upward means outward ...
       <translation>プリント付フェイス</translation>
     </message>
     <message>
+      <source>HYBRID_FACES_SNAPPING_TAB</source>
+      <translation type="unfinished">Faces with snapping</translation>
+    </message>
+    <message>
       <source>HYBRID_FACE_IDS</source>
       <translation>面ID</translation>
     </message>

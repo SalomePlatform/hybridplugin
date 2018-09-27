@@ -717,6 +717,19 @@ QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
   faceSelImprintingLayout->addWidget( myFaceSelectorImprinting, 1, 0, 2, 2 );
   faceSelImprintingLayout->setRowStretch( 1, 10);
 
+  // selection of faces for snapping
+
+  QWidget* faceSelSnappingGroup = new QWidget( dlg() );
+  QGridLayout* faceSelSnappingLayout = new QGridLayout( faceSelSnappingGroup );
+
+  QLabel* facesLblSnapping = new QLabel( tr("HYBRID_FACE_IDS"), faceSelSnappingGroup );
+  faceSelSnappingLayout->addWidget( facesLblSnapping, 0, 0 );
+
+  myFaceSelectorSnapping = new StdMeshersGUI_SubShapeSelectorWdg( faceSelSnappingGroup, TopAbs_FACE, true, true );
+  myFaceSelectorSnapping->SetGeomShapeEntry( aSubEntry, aMainEntry );
+  faceSelSnappingLayout->addWidget( myFaceSelectorSnapping, 1, 0, 2, 2 );
+  faceSelSnappingLayout->setRowStretch( 1, 10);
+
   // add tabs
   tab->insertTab( STD_TAB, myStdGroup, tr( "SMESH_ARGUMENTS" ) );
   tab->insertTab( ADV_TAB, myAdvGroup, tr( "HYBRID_ADV_ARGS" ) );
@@ -725,6 +738,7 @@ QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
   else {
     tab->insertTab( FACE_SEL_LAYERS_TAB, faceSelLayersGroup, tr( "HYBRID_FACES_LAYERS_TAB" ));
     tab->insertTab( FACE_SEL_IMPRINTING_TAB, faceSelImprintingGroup, tr( "HYBRID_FACES_IMPRINTING_TAB" ));
+    tab->insertTab( FACE_SEL_SNAPPING_TAB, faceSelSnappingGroup, tr( "HYBRID_FACES_SNAPPING_TAB" ));
   }
   tab->insertTab( ENF_MESH_TAB, myEnfMeshGroup, tr( "HYBRID_ENFORCED_MESHES" ) );
   tab->setCurrentIndex( STD_TAB );
@@ -1473,6 +1487,8 @@ void HYBRIDPluginGUI_HypothesisCreator::onTabChanged( int )
   myFaceSelectorLayers->ShowPreview( false );
   myFaceSelectorImprinting->ActivateSelection( false );
   myFaceSelectorImprinting->ShowPreview( false );
+  myFaceSelectorSnapping->ActivateSelection( false );
+  myFaceSelectorSnapping->ShowPreview( false );
 }
 
 void HYBRIDPluginGUI_HypothesisCreator::updateWidgets()
@@ -1497,6 +1513,7 @@ void HYBRIDPluginGUI_HypothesisCreator::updateWidgets()
   myFaceSelectorLayers->setEnabled(enabled);
   if ( QTabWidget* tab = qobject_cast<QTabWidget*>( myStdGroup->parentWidget()->parentWidget() )) {
     tab->setTabEnabled( FACE_SEL_IMPRINTING_TAB, enabled );
+    tab->setTabEnabled( FACE_SEL_SNAPPING_TAB, enabled );
   }
 }
 
@@ -1547,6 +1564,7 @@ void HYBRIDPluginGUI_HypothesisCreator::retrieveParams() const
   myMultinormalsAngleSpin         -> setValue( data.myMultinormalsAngle );
   myFaceSelectorLayers            ->SetListOfIDs( data.myFaceWLIds );
   myFaceSelectorImprinting        ->SetListOfIDs( data.myFaceWIIds );
+  myFaceSelectorSnapping          ->SetListOfIDs( data.myFaceWSIds );
 
   myAdvWidget->workingDirectoryLineEdit       ->setText   ( data.myWorkingDir );
   myAdvWidget->keepWorkingFilesCheck          ->setChecked( data.myKeepFiles );
@@ -1778,6 +1796,7 @@ bool HYBRIDPluginGUI_HypothesisCreator::readParamsFromHypo( HYBRIDHypothesisData
   h_data.myNbOfBoundaryLayers         = h->GetNbOfBoundaryLayers();
   h_data.myFaceWLIds                  = h->GetFacesWithLayers();
   h_data.myFaceWIIds                  = h->GetFacesWithImprinting();
+  h_data.myFaceWSIds                  = h->GetFacesWithSnapping();
 
   h_data.myLayersOnAllWrap            = h->GetLayersOnAllWrap();
   h_data.myToMeshHoles                = h->GetToMeshHoles();
@@ -1890,6 +1909,7 @@ bool HYBRIDPluginGUI_HypothesisCreator::storeParamsToHypo( const HYBRIDHypothesi
       h->SetNbOfBoundaryLayers       ( h_data.myNbOfBoundaryLayers );
     h->SetFacesWithLayers( h_data.myFaceWLIds );
     h->SetFacesWithImprinting( h_data.myFaceWIIds );
+    h->SetFacesWithSnapping( h_data.myFaceWSIds );
 
     if ( h->GetKeepFiles() != h_data.myKeepFiles)
       h->SetKeepFiles       ( h_data.myKeepFiles);
@@ -2013,6 +2033,7 @@ bool HYBRIDPluginGUI_HypothesisCreator::readParamsFromWidgets( HYBRIDHypothesisD
   h_data.myMultinormalsAngle          = myMultinormalsAngleSpin -> value();
   h_data.myFaceWLIds                  = myFaceSelectorLayers->GetListOfIDs();
   h_data.myFaceWIIds                  = myFaceSelectorImprinting->GetListOfIDs();
+  h_data.myFaceWSIds                  = myFaceSelectorSnapping->GetListOfIDs();
 
   h_data.myKeepFiles                  = myAdvWidget->keepWorkingFilesCheck->isChecked();
   h_data.myWorkingDir                 = myAdvWidget->workingDirectoryLineEdit->text().trimmed();

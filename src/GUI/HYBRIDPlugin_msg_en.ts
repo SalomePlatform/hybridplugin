@@ -327,6 +327,10 @@ downward means inward and upward means outward ...
         <translation>Faces with imprinting</translation>
     </message>
     <message>
+        <source>HYBRID_FACES_SNAPPING_TAB</source>
+        <translation>Faces with snapping</translation>
+    </message>
+    <message>
         <source>HYBRID_FACE_IDS</source>
         <translation>Face IDs</translation>
     </message>
