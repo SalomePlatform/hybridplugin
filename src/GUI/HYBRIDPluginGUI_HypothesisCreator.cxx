@@ -419,7 +419,7 @@ QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
   
   aStdLayout->addWidget( new QLabel( tr( "HYBRID_HeightFirstLayer" ), myStdGroup ), row, 0, 1, 1 );
   myHeightFirstLayerSpin = new SMESHGUI_SpinBox( myStdGroup );
-  myHeightFirstLayerSpin->RangeStepAndValidator(0., 100., .1, "HeightFirstLayer");
+  myHeightFirstLayerSpin->RangeStepAndValidator(0., COORD_MAX, .1, "length_precision");
   aStdLayout->addWidget( myHeightFirstLayerSpin, row++, 1, 1, 1 );
 
   aStdLayout->addWidget( new QLabel( tr( "HYBRID_NbOfBoundaryLayers" ), myStdGroup ), row, 0, 1, 1 );
@@ -428,7 +428,7 @@ QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
 
   aStdLayout->addWidget( new QLabel( tr( "HYBRID_BoundaryLayersProgression" ), myStdGroup ), row, 0, 1, 1 );
   myBoundaryLayersProgressionSpin = new SMESHGUI_SpinBox( myStdGroup );
-  myBoundaryLayersProgressionSpin->RangeStepAndValidator(0., 10., .1, "BoundaryLayersProgression");
+  myBoundaryLayersProgressionSpin->RangeStepAndValidator(0., 10., .1, "length_precision");
   aStdLayout->addWidget( myBoundaryLayersProgressionSpin, row++, 1, 1, 1 );
 
   aStdLayout->addWidget( new QLabel( tr( "COLLISION_MODE" ), myStdGroup ), row, 0, 1, 1 );
