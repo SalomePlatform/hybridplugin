@@ -27,6 +27,6 @@
     <parameter name="plugins" value="NETGENPlugin,HYBRIDPlugin"/>
   </section>
   <section name="smesh_help" >
-    <parameter name="User's Guide/Mesh module/Plug-ins/HYBRID plugin" value="${HYBRIDPLUGIN_ROOT_DIR}/share/doc/salome/gui/HYBRIDPLUGIN/index.html"/>
+    <parameter name="User's Guide/Mesh module/Plug-ins/HYBRID plugin" value="${HYBRIDPLUGIN_ROOT_DIR}/share/doc/salome/gui/HYBRIDPLUGIN/index.html;;http://docs.salome-platform.org/latest/gui/HYBRIDPLUGIN/index.html"/>
   </section>
 </document>
