@@ -199,7 +199,7 @@ for name in faces_imprinted:
   assert area_error_1 < 0.025
   # Compare mesh group with imprinting and mesh group without imprinting
   area_error_2 = abs(smesh.GetArea(gr_1)-smesh.GetArea(gr_2))/smesh.GetArea(gr_1)
-  assert area_error_2 < 1e-10
+  assert area_error_2 < 1e-08
 
 # Compare whole mesh volume
 mesh_2_volume = Mesh_2.GetVolume()
