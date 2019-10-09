@@ -163,49 +163,6 @@ class HYBRID_Algorithm(Mesh_Algorithm):
             self.SetLayersOnAllWrap( False )
         pass
 
-    """
-    obsolete
-    ## To mesh "holes" in a solid or not. Default is to mesh.
-    #  @param toMesh "mesh holes" flag value
-    def SetToMeshHoles(self, toMesh):
-        self.Parameters().SetToMeshHoles(toMesh)
-        pass
-
-    ## To make groups of volumes of different domains when mesh is generated from skin.
-    #  Default is to make groups.
-    # This option works only (1) for the mesh w/o shape and (2) if GetToMeshHoles() == true
-    #  @param toMesh "mesh holes" flag value
-    def SetToMakeGroupsOfDomains(self, toMakeGroups):
-        self.Parameters().SetToMakeGroupsOfDomains(toMakeGroups)
-        pass
-
-    ## Set Optimization level:
-    #  @param level optimization level, one of the following values
-    #  - None_Optimization
-    #  - Light_Optimization
-    #  - Standard_Optimization
-    #  - StandardPlus_Optimization
-    #  - Strong_Optimization.
-    #  .
-    #  Default is Standard_Optimization
-    def SetOptimizationLevel(self, level):
-        self.Parameters().SetOptimizationLevel(level)
-        pass
-
-    ## Set maximal size of memory to be used by the algorithm (in Megabytes).
-    #  @param MB maximal size of memory
-    def SetMaximumMemory(self, MB):
-        self.Parameters().SetMaximumMemory(MB)
-        pass
-
-    ## Set initial size of memory to be used by the algorithm (in Megabytes) in
-    #  automatic memory adjustment mode.
-    #  @param MB initial size of memory
-    def SetInitialMemory(self, MB):
-        self.Parameters().SetInitialMemory(MB)
-        pass
-    """
-
     ## Set Collision Mode:
     #  @param mode Collision Mode, one of the following values
     #  - Decrease_Collision_Mode
@@ -258,6 +215,12 @@ class HYBRID_Algorithm(Mesh_Algorithm):
         self.Parameters().SetHeightFirstLayer(heightFirstLayer)
         pass
 
+    ## Sizes of boundary layers are relative to the surface size. Default no
+    #  @param isRelative boolean flag
+    def SetHeightIsRelative(self, isRelative):
+        self.Parameters().SetHeightIsRelative( isRelative )
+        pass
+
     ## To set boundary layers coefficient of geometric progression.
     # Default is 1.0
     # @param boundaryLayersProgression double value
@@ -284,6 +247,12 @@ class HYBRID_Algorithm(Mesh_Algorithm):
     # @param nbOfBoundaryLayers int value
     def SetNbOfBoundaryLayers(self, nbOfBoundaryLayers):
         self.Parameters().SetNbOfBoundaryLayers(nbOfBoundaryLayers)
+        pass
+
+    ## Set maximum internal angles of boundary elements (in degree)
+    #  @param angle angle in degree
+    def SetBoundaryLayersMaxElemAngle(self, angle):
+        self.Parameters().SetBoundaryLayersMaxElemAngle( angle )
         pass
 
     ## Set path to working directory.
@@ -422,6 +391,19 @@ class HYBRID_Algorithm(Mesh_Algorithm):
             pass
         pass
 
+    ## Set advanced option value
+    #  @param optionName option name
+    #  @param optionValue option value
+    def SetOptionValue(self, optionName, optionValue):
+        self.Parameters().SetOptionValue( optionName, optionValue )
+        pass
+
+    ## Sets command line option as text.
+    #  @param optionAndValue command line option in a form "option value"
+    def SetAdvancedOption(self, optionAndValue):
+        self.Parameters().SetAdvancedOption(optionAndValue)
+        pass
+    
     ## Sets command line option as text.
     #
     # OBSOLETE. Use SetAdvancedOption()
@@ -429,11 +411,5 @@ class HYBRID_Algorithm(Mesh_Algorithm):
     def SetTextOption(self, option):
         self.Parameters().SetAdvancedOption(option)
         pass
-    
-    ## Sets command line option as text.
-    #  @param option command line option
-    def SetAdvancedOption(self, option):
-        self.Parameters().SetAdvancedOption(option)
-        pass
-    
+   
     pass # end of HYBRID_Algorithm class

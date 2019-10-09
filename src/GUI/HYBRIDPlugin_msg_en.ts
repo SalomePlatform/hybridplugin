@@ -28,7 +28,7 @@
         <translation>Hypothesis Construction</translation>
     </message>
     <message>
-        <source>HYBRID_BOUNDARY_LAYERS_GROWTH</source>
+        <source>HYBRID_GROWTH_OF_LAYERS</source>
         <translation>Growth of boundary layers</translation>
     </message>
     <message>
@@ -56,7 +56,7 @@ downward means inward and upward means outward ...
     </message>
     <message>
         <source>HYBRID_GENERATION_ELEMENT</source>
-        <translation>Element type for mesh in the remaining volume</translation>
+        <translation>Element generation</translation>
     </message>
     <message>
         <source>HYBRID_GENERATION_TETRA_DOMINANT</source>
@@ -71,8 +71,12 @@ downward means inward and upward means outward ...
         <translation>Cartesian core</translation>
     </message>
     <message>
+        <source>HYBRID_GENERATION_EXTRUSION_ONLY</source>
+        <translation>Extrusion only</translation>
+    </message>
+    <message>
         <source>HYBRID_CORE_SIZE</source>
-        <translation>Core elements size (cartesian core only)</translation>
+        <translation>Core elements size</translation>
     </message>
     <message>
         <source>HYBRID_ADD_MULTINORMALS</source>
@@ -87,16 +91,68 @@ downward means inward and upward means outward ...
         <translation>Smooth normals at closed ridges and corners</translation>
     </message>
     <message>
-        <source>HYBRID_HeightFirstLayer</source>
+        <source>HYBRID_1ST_LAYER_HEIGHT</source>
         <translation>Height of first layer</translation>
     </message>
     <message>
-        <source>HYBRID_NbOfBoundaryLayers</source>
+        <source>HYBRID_NB_LAYERS</source>
         <translation>Number of boundary layers</translation>
     </message>
     <message>
-        <source>HYBRID_BoundaryLayersProgression</source>
-        <translation>Geometric progression of boundary layers</translation>
+        <source>HYBRID_HEIGHT_IS_RELATIVE</source>
+        <translation>Height relative to local surface</translation>
+    </message>
+    <message>
+        <source>HYBRID_SIZE_MODE</source>
+        <translation>Size mode</translation>
+    </message>
+    <message>
+        <source>HYBRID_GLOBAL</source>
+        <translation>Global</translation>
+    </message>
+    <message>
+        <source>HYBRID_LOCAL</source>
+        <translation>Local</translation>
+    </message>
+    <message>
+        <source>HYBRID_MAX_ELEM_ANGLE</source>
+        <translation>Maximal element angle (degrees)</translation>
+    </message>
+    <message>
+        <source>HYBRID_IMPRINTING</source>
+        <translation>Imprinting</translation>
+    </message>
+    <message>
+        <source>HYBRID_SNAPPING</source>
+        <translation>Snapping</translation>
+    </message>
+    <message>
+        <source>HYBRID_NO</source>
+        <translation>No</translation>
+    </message>
+    <message>
+        <source>HYBRID_YES</source>
+        <translation>Yes</translation>
+    </message>
+    <message>
+        <source>HYBRID_VL_OPTIONS</source>
+        <translation>Options for boundary layers</translation>
+    </message>
+    <message>
+        <source>HYBRID_OTHER_OPTIONS</source>
+        <translation>Other options</translation>
+    </message>
+    <message>
+        <source></source>
+        <translation></translation>
+    </message>
+    <message>
+        <source></source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>HYBRID_GEOM_PROGRESSION</source>
+        <translation>Geometric progression</translation>
     </message>
     <message>
         <source>HYBRID_TO_MESH_HOLES</source>
@@ -333,6 +389,34 @@ downward means inward and upward means outward ...
     <message>
         <source>HYBRID_FACE_IDS</source>
         <translation>Face IDs</translation>
+    </message>
+    <message>
+        <source>add_multinormals</source>
+        <translation>Add multi normals</translation>
+    </message>
+    <message>
+        <source>smooth_normals</source>
+        <translation>Smooth normals</translation>
+    </message>
+    <message>
+        <source>max_number_of_threads</source>
+        <translation>Maximum number of threads</translation>
+    </message>
+    <message>
+        <source>gradation</source>
+        <translation>Gradation</translation>
+    </message>
+    <message>
+        <source>multinormal_angle_threshold</source>
+        <translation>Multi normal angle threshold</translation>
+    </message>
+    <message>
+        <source>collision_mode</source>
+        <translation>Collision mode</translation>
+    </message>
+    <message>
+        <source>HYBRID_ADD_OPTION</source>
+        <translation>Add option</translation>
     </message>
 </context>
 </TS>

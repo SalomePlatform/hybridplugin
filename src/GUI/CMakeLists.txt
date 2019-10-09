@@ -34,6 +34,7 @@ INCLUDE_DIRECTORIES(
   ${CMAKE_CURRENT_BINARY_DIR}
   ${PROJECT_BINARY_DIR}/idl
   ${PROJECT_SOURCE_DIR}/src/HYBRIDPlugin
+  ${PROJECT_SOURCE_DIR}/src/GUI
 )
 
 # additional preprocessor / compiler flags
@@ -64,6 +65,7 @@ SET(_link_LIBRARIES
 
 # header files / to be processed by moc
 SET(_moc_HEADERS
+  HYBRIDPluginGUI_TreeWidget.h
   HYBRIDPluginGUI_HypothesisCreator.h
   HYBRIDPluginGUI_Dlg.h
 )
@@ -84,7 +86,9 @@ QT_WRAP_MOC(_moc_SOURCES ${_moc_HEADERS})
 SET(_other_SOURCES
   HYBRIDPluginGUI.cxx
   HYBRIDPluginGUI_HypothesisCreator.cxx
+  HYBRIDPluginGUI_StdWidget.cxx
   HYBRIDPluginGUI_AdvWidget.cxx
+  HYBRIDPluginGUI_TreeWidget.cxx
 )
 
 # --- resources ---
@@ -99,6 +103,7 @@ SET(_ts_RESOURCES
 
 # resource files / to be processed by uic
 SET(_uic_files
+  HYBRIDPluginGUI_StdWidget_QTD.ui
   HYBRIDPluginGUI_AdvWidget_QTD.ui
 )
 

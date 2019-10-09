@@ -57,6 +57,7 @@ class QTableWidget;
 class QTableWidgetItem;
 class QWidget;
 
+class HYBRIDPluginGUI_StdWidget;
 class HYBRIDPluginGUI_AdvWidget;
 class LightApp_SelectionMgr;
 class SMESHGUI_SpinBox;
@@ -142,27 +143,18 @@ typedef std::set< TEnfMesh*, CompareEnfMeshes > TEnfMeshList;
 
 typedef struct
 {
-  bool    myLayersOnAllWrap, myToMeshHoles, myToMakeGroupsOfDomains,
-          myKeepFiles, myToCreateNewNodes,
-          myBoundaryRecovery, myFEMCorrection,
-          myRemoveInitialCentralPoint,
-          myLogInStandardOutput, myRemoveLogOnSuccess;
-  double  myMaximumMemory,myInitialMemory;
-  int     myOptimizationLevel;
-  int     myCollisionMode;
-  int     myBoundaryLayersGrowth;
-  int     myElementGeneration;
-  QString myName,myWorkingDir,myTextOption;
+  bool    myHeightIsRelative, myImprinting, mySnapping, myLayersOnAllWrap,
+          myKeepFiles, myLogInStandardOutput, myRemoveLogOnSuccess;
+  int     myOptimizationLevel, myCollisionMode, myBoundaryLayersGrowth, myElementGeneration;
+  QString myName,myWorkingDir;
   double  myGradation;
   short   myVerboseLevel;
   TEnfVertexList myEnforcedVertices;
   TEnfMeshList myEnforcedMeshes;
-  bool    myAddMultinormals,
-          mySmoothNormals;
   double  myHeightFirstLayer,
           myBoundaryLayersProgression,
           myCoreSize,
-          myMultinormalsAngle;
+          myBoundaryLayersMaxElemAngle;
   short   myNbOfBoundaryLayers;
   // IDs of faces with layers
   SMESH::long_array_var myFaceWLIds;
@@ -197,8 +189,7 @@ protected:
   virtual QString  type() const;
 
 protected slots:
-  void                onLayersOnAllWrap(bool);
-  void                onToMeshHoles(bool);
+  void                onAddOption();
   void                onDirBtnClicked();
   void                updateWidgets();
   
@@ -235,18 +226,11 @@ private:
 private:
   QWidget*            myStdGroup;
   QLineEdit*          myName;
-  QCheckBox*          myLayersOnAllWrapCheck;
-  QCheckBox*          myToMeshHolesCheck;
-  QCheckBox*          myToMakeGroupsOfDomains;
-  QComboBox*          myOptimizationLevelCombo;
-  QComboBox*          myCollisionModeCombo;
-  QComboBox*          myBoundaryLayersGrowthCombo;
-  QComboBox*          myElementGenerationCombo;
-  QCheckBox*          myAddMultinormalsCheck;
-  QCheckBox*          mySmoothNormals;
-  QWidget*            myAdvGroup;
+  HYBRIDPluginGUI_StdWidget* myStdWidget;
   HYBRIDPluginGUI_AdvWidget* myAdvWidget;
-  
+
+  mutable HYBRIDPlugin::string_array_var myOptions, myCustomOptions;
+
   QWidget*            myEnfGroup;
   QPixmap             iconVertex, iconCompound;
   StdMeshersGUI_ObjectReferenceParamWdg *myEnfVertexWdg;

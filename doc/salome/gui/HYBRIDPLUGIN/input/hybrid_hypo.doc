@@ -20,10 +20,9 @@ To get a licence, visit http://www.distene.com and http://www.meshgems.com/
 
 $> mg-hybrid.exe --help
 
-
-    ==============================================
-    MG-Hybrid -- MeshGems 2.1-11 (September, 2015)
-    ==============================================
+    ==========================================
+    MG-Hybrid -- MeshGems 2.9-6 (August, 2019)
+    ==========================================
 
         Distene SAS
            Campus Teratec
@@ -33,11 +32,11 @@ $> mg-hybrid.exe --help
         Phone: +33(0)970-650-219   Fax: +33(0)169-269-033
         EMail: <support@distene.com>
 
-        Running MG-Hybrid (Copyright 2014-2015 by Distene SAS)
-           date of run: 26-Jan-2016 AT 12:24:16
-           running on : Linux 3.6.10-4.fc18.x86_64 x86_64
+        Running MG-Hybrid (Copyright 2014-2019 by Distene SAS)
+           date of run: 07-Oct-2019 AT 17:40:47
+           running on : Linux 3.16.0-4-amd64 x86_64
            using modules: 
-                MeshGems-Core 2.1-11
+                MeshGems-Core 2.9-6
 
         MeshGems is a Registered Trademark of Distene SAS
 
@@ -45,20 +44,19 @@ $> mg-hybrid.exe --help
 
 MG-HYBRID USAGE
     mg-hybrid.exe [-h] [-v <verbose>] [-i <filein>] [-o <fileout>] \
-        [--global_physical_size <size>] \
-        [--max_number_of_threads <maxthreads>] \
+        [--global_physical_size <size>] [--max_number_of_threads <maxthreads>] \
         [--boundary_layer_size_mode <mode>] \
-        [--number_of_boundary_layers <number>] \
-        [--boundary_layer_global_initial_height <height>] \
+        [--boundary_layer_height_relative_to_local_surface_size <yes|no>] \
+        [--number_of_boundary_layers <number>] [--boundary_layer_global_initial_height <height>] \
         [--boundary_layer_surface_tags <list>] \
         [--boundary_layer_initial_height_on_surface_tags <list>] \
-        [--boundary_layer_imprint_tags <list>] \
         [--boundary_layer_geometric_progression <real>] \
-        [--boundary_layer_max_element_angle <size>] \
-        [--normal_direction <dir>] [--gradation <real>] \
-        [--element_generation <type>] [--collision_mode <mode>] \
-        [--add_multinormals <yes|no>] [--multinormal_angle_threshold <angle>] \
-        [--smooth_normals <yes|no>] [--optimisation <type>]
+        [--boundary_layer_max_element_angle <size>] [--boundary_layer_imprinting <boolean>] \
+        [--boundary_layer_imprinting_tags <list>] [--boundary_layer_snapping <boolean>] \
+        [--boundary_layer_snapping_tags <list>] [--normal_direction <dir>] [--gradation <real>] \
+        [--element_generation <type>] [--collision_mode <mode>] [--add_multinormals <yes|no>] \
+        [--multinormal_angle_threshold <angle>] [--smooth_normals <yes|no>] \
+        [--optimisation <type>]
 
   -h --help
           prints this help.
@@ -91,12 +89,14 @@ MG-HYBRID USAGE
      --boundary_layer_size_mode <mode>
           Sets the behavior for the boundary layer sizes.
           If <mode> is:
-            global: the boundary_layer_global_initial_height is used to compute
-             the layer heights
+            global: the boundary_layer_global_initial_height is used to compute the layer heights
             local: the boundary_layer_surface_tags and
-             boundary_layer_initial_height_on_surface_tags are used to compute
-             the layer heights
+             boundary_layer_initial_height_on_surface_tags are used to compute the layer heights
           Default: global
+
+     --boundary_layer_height_relative_to_local_surface_size <yes|no>
+          If set to yes, the given sizes are relative to the surface size
+          Default: no
 
      --number_of_boundary_layers <number>
           Sets the number of boundary layers.
@@ -106,64 +106,72 @@ MG-HYBRID USAGE
           Sets the height of the first layer.
 
      --boundary_layer_surface_tags <list>
-          Comma separated list of surface references to be used to grow
-          boundary layers.
+          Comma separated list of surface references to be used to grow boundary layers.
 
      --boundary_layer_initial_height_on_surface_tags <list>
-          Comma separated list of initial heights to be used to grow boundary
-          layers.
-
-     --boundary_layer_imprint_tags <list>
-          Comma separated list of surface references that are imprinted by
-          boundary layers.
+          Comma separated list of initial heights to be used to grow boundary layers.
 
      --boundary_layer_geometric_progression <real>
-          Sets the geometric progression for all the boundary layer growths
-          (position of layer number i is h * g^(i-1)).
+          Sets the geometric progression for all the boundary layer growths (position of layer
+          number i is h * g^(i-1)).
           Default: 1.0
 
      --boundary_layer_max_element_angle <size>
-          Sets the maximum internal angles of elements (in degree). This
-          setting applies to the boundary layer elements only.
+          Sets the maximum internal angles of elements (in degree). This setting applies to the
+          boundary layer elements only.
           Default: 165.
 
+     --boundary_layer_imprinting <boolean>
+          Activates the imprinting of the boundary layers. The parts of the surface where the
+          layers have to be imprinted are defined through the option
+          --boundary_layer_imprinting_tags
+          Default: no imprinting
+
+     --boundary_layer_imprinting_tags <list>
+          Comma separated list of surface references that have to be imprinted by boundary layers.
+
+     --boundary_layer_snapping <boolean>
+          Activates the snapping of the generated boundary layers on the surface. The parts of the
+          surface where the layers have to be snapped into are defined through the option
+          --boundary_layer_snapping_tags
+          Default: no snapping
+
+     --boundary_layer_snapping_tags <list>
+          Comma separated list of surface references that are imprinted by boundary layers.
+
      --normal_direction <dir>
-          Specifies whether mg-hybrid should use the surface normals or the
-          inverse of the surface normals.
+          Specifies whether mg-hybrid should use the surface normals or the inverse of the surface
+          normals.
           if <dir> is:
-             1 : means the layers grow in the same direction as the normals to
-             the surface
-            -1 : means the layers grow in the opposite direction to the normals
-             of the surface
+             1 : means the layers grow in the same direction as the normals to the surface
+            -1 : means the layers grow in the opposite direction to the normals of the surface
           Default: 1
 
      --gradation <real>
-          Sets the desired maximum ratio between 2 adjacent edges. It applies
-          only to the edges which belong to the tetrahedra.
+          Sets the desired maximum ratio between 2 adjacent edges. It applies only to the edges
+          which belong to the tetrahedra.
           Default: 2.0
 
      --element_generation <type>
           Sets the element type for the mesh generation.
           If <type> is:
-            tetra_dominant : prismatic or hexahedral elements in the boundary
-             layers, tetrahedra in the remaining volume
-            hexa_dominant : prismatic or hexahedral elements in the boundary
-             layers, mixture of hexahedra and tetrahedra in the remaining
+            tetra_dominant : prismatic or hexahedral elements in the boundary layers, tetrahedra in
+             the remaining volume
+            hexa_dominant : prismatic or hexahedral elements in the boundary layers, mixture of
+             hexahedra and tetrahedra in the remaining volume
+            cartesian_core : cartesian hexa core with tetrahedra and pyramids in the remaining
              volume
-            cartesian_core : cartesian hexa core with tetrahedra and pyramids
-             in the remaining volume
-            extrusion_only : only prismatic or hexahedral elements near the
-             boundary are generated. The remaining volume is not filled.
+            extrusion_only : only prismatic or hexahedral elements near the boundary are generated.
+             The remaining volume is not filled.
           Default: tetra_dominant
 
      --collision_mode <mode>
           Sets the behavior in case of collision between layers.
           If <mode> is:
-            decrease : keeps the number of desired layer but decreases the
-             height of the layers to avoid any collision
-            stop : stops locally the generation of layers to avoid collisions;
-             the number of generated layers may differ from the specified
-             desired number
+            decrease : keeps the number of desired layer but decreases the height of the layers to
+             avoid any collision
+            stop : stops locally the generation of layers to avoid collisions; the number of
+             generated layers may differ from the specified desired number
           Default: stop
 
      --add_multinormals <yes|no>
@@ -188,9 +196,9 @@ MG-HYBRID USAGE
 
 
 ================================================================================
-                 MG-Hybrid -- MeshGems 2.1-11 (September, 2015)
-        END OF SESSION - MG-Hybrid (Copyright 2014-2015 by Distene SAS)
-                   compiled Sep  3 2015 13:52:38 on Linux_64
+                   MG-Hybrid -- MeshGems 2.9-6 (August, 2019)
+        END OF SESSION - MG-Hybrid (Copyright 2014-2019 by Distene SAS)
+                   compiled Sep  2 2019 23:42:41 on Linux_64
                MeshGems is a Registered Trademark of Distene SAS
 ================================================================================
        ( Distene SAS
@@ -204,6 +212,34 @@ MG-HYBRID USAGE
 \section hybrid_advanced_parameters Advanced parameters
 
 \image html hybrid_hypothesis_advanced.png
+
+\subsection advanced_meshing_options Advanced meshing options
+
+- A table allows to input in the command line any text
+  for hybrid argument from "mg-hybrid.exe help", and future advanced options... <br> 
+<b>Add option</b> - adds a line to the table where you can type an option and its value as text.
+A check box in the first column activates/deactivates the option of the current row. A deactivated option will be erased upon pressing \a Ok.
+
+- <b>Add multi normals</b> - Add extra normals at opening ridges and
+corners.
+
+- <b>Collision mode</b> - Sets the behavior in case of collision between layers.
+
+  - <b>decrease</b> - keeps the number of desired layer but decreases the height of the layers to
+             avoid any collision
+
+  - <b>stop</b> - stops locally the generation of layers to avoid collisions; the number of
+             generated layers may differ from the specified desired number
+
+- <b>Gradation</b> - Sets the desired maximum ratio between 2 adjacent edges. 
+  It applies only to the edges which belong to the tetrahedra.
+
+- <b>Maximum number of threads</b> - Sets the maximum number of threads to be used in parallel.
+
+- <b>Multi normal angle threshold</b> - Set the maximum angle (in
+  degrees) between the multiple normals at opening ridges.
+
+- <b>Smooth normals</b> - Smooth normals at closed ridges and corners.
 
 \subsection log Logs and debug
 
@@ -234,14 +270,6 @@ is enabled (there must be a log file to delete it) and <b>Keep all working files
 - <b>Keep all working files</b> - allows checking input and output files
 of hybrid software, while usually these files are removed after the
 launch of the mesher. The log file (if any) is also kept if this option is checked.
-
-\subsection advanced_meshing_options Advanced meshing options
-
-- A table allows to input in the command line any text
-for hybrid argument from "mg-hybrid.exe help", and future advanced options... <br> 
-<b>Add option</b> - adds a line to the table where you can type an option and its value as text.
-A check box in the first column activates/deactivates the option of the current row. A deactivated option will be erased upon pressing \a Ok.
-
 
 \ref hybrid_top "Back to top"
 

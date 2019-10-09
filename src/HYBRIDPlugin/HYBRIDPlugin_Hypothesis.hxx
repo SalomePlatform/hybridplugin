@@ -119,11 +119,18 @@ public:
   typedef std::set<std::string> TSetStrings;
 
   static const char* GetHypType() { return "HYBRID_Parameters"; }
+
+
   /*!
-   * To mesh "holes" in a solid or not. Default is to mesh.
+   * Sizes of boundary layers are relative to the surface size. Default no
    */
-  void SetToMeshHoles(bool toMesh);
-  bool GetToMeshHoles(bool checkFreeOption = false) const;
+  void SetHeightIsRelative( bool isRelative );
+  bool GetHeightIsRelative() const { return myHeightIsRelative; }
+  /*!
+   * Maximum internal angles of boundary elements (in degree)
+   */
+  void SetBoundaryLayersMaxElemAngle( double angle );
+  double GetBoundaryLayersMaxElemAngle() const { return myBoundaryLayersMaxElemAngle; }
   /*!
    * To mesh layers on all wrap. Default is yes.
    */
@@ -173,7 +180,7 @@ public:
    * Collision Mode: 0-decrease, 1-stop. Default is decrease
    */
   enum CollisionMode { Decrease = 0, Stop };
-  void SetCollisionMode(CollisionMode level);
+  void SetCollisionMode(CollisionMode mode);
   CollisionMode GetCollisionMode() const;
   /*!
    * BoundaryLayersGrowth: 0-Layer_Growth_Inward, 1-Layer_Growth_Outward. Default is Layer_Growth_Inward
@@ -184,7 +191,7 @@ public:
   /*!
    * ElementGeneration: 0-Generation_Tetra_Dominant, 1-Generation_Hexa_Dominant, 2-Generation_Cartesian_Core. Default is Generation_Tetra_Dominant
    */
-  enum ElementGeneration { Generation_Tetra_Dominant = 0, Generation_Hexa_Dominant, Generation_Cartesian_Core };
+  enum ElementGeneration { Generation_Tetra_Dominant = 0, Generation_Hexa_Dominant, Generation_Cartesian_Core, Generation_Extrusion_Only };
   void SetElementGeneration(ElementGeneration level);
   ElementGeneration GetElementGeneration() const;
     /*!
@@ -282,29 +289,38 @@ public:
   void SetAdvancedOption(const std::string& option);
   std::string GetAdvancedOption() const;
   /*!
-  * To define the volumic gradation
-  */
+   * To define the volumic gradation
+   */
   void SetGradation(double gradation);
   double GetGradation() const ;
   /*!
-  * Print log in standard output
-  */
+   * Print log in standard output
+   */
   void SetStandardOutputLog(bool logInStandardOutput);
   bool GetStandardOutputLog() const ;
   /*!
-  * Remove log file on success
-  */
+   * Remove log file on success
+   */
   void SetRemoveLogOnSuccess(bool removeLogOnSuccess);
   bool GetRemoveLogOnSuccess() const ;
-    
-  
-//   struct TEnforcedEdge {
-//     long ID;
-//     long node1;
-//     long node2;
-//     std::string groupName;
-//   };
-  
+
+
+  typedef std::map< std::string, std::string > TOptionValues;
+  typedef std::set< std::string >              TOptionNames;
+
+  void SetOptionValue(const std::string& optionName,
+                      const std::string& optionValue) throw (std::invalid_argument);
+  std::string GetOptionValue(const std::string& optionName,
+                             bool*              isDefault=0) const throw (std::invalid_argument);
+  bool HasOptionDefined( const std::string& optionName ) const;
+  void ClearOption(const std::string& optionName);
+  TOptionValues        GetOptionValues()       const;
+  const TOptionValues& GetCustomOptionValues() const { return _customOption2value; }
+
+  static bool  ToBool(const std::string& str, bool* isOk=0) throw (std::invalid_argument);
+  static double ToDbl(const std::string& str, bool* isOk=0) throw (std::invalid_argument);
+  static int    ToInt(const std::string& str, bool* isOk=0) throw (std::invalid_argument);
+
 
   /*!
    * \brief Return command to run hybrid mesher excluding file prefix (-f)
@@ -372,6 +388,8 @@ public:
   static bool GetToMakeGroupsOfDomains(const HYBRIDPlugin_Hypothesis* hyp);
   void ClearGroupsToRemove();
   
+  static bool   DefaultHeightIsRelative() { return false; }
+  static double DefaultBoundaryLayersMaxElemAngle() { return 165.0; }
   static bool   DefaultMeshHoles();
   static bool   DefaultLayersOnAllWrap();
   static bool   DefaultToMakeGroupsOfDomains();
@@ -398,28 +416,16 @@ public:
   static double DefaultBoundaryLayersProgression();
   static double DefaultCoreSize();
   static double DefaultMultinormalsAngle();
-    
-  static THYBRIDEnforcedVertex DefaultHYBRIDEnforcedVertex() {return THYBRIDEnforcedVertex();}
-  static THYBRIDEnforcedVertexList DefaultHYBRIDEnforcedVertexList() {return THYBRIDEnforcedVertexList();}
-  static THYBRIDEnforcedVertexCoordsValues DefaultHYBRIDEnforcedVertexCoordsValues() {return THYBRIDEnforcedVertexCoordsValues();}
-  static THYBRIDEnforcedVertexEntryValues DefaultHYBRIDEnforcedVertexEntryValues() {return THYBRIDEnforcedVertexEntryValues();}
-  static TCoordsHYBRIDEnforcedVertexMap DefaultCoordsHYBRIDEnforcedVertexMap() {return TCoordsHYBRIDEnforcedVertexMap();}
-  static TGeomEntryHYBRIDEnforcedVertexMap DefaultGeomEntryHYBRIDEnforcedVertexMap() {return TGeomEntryHYBRIDEnforcedVertexMap();}
-  static TGroupNameHYBRIDEnforcedVertexMap DefaultGroupNameHYBRIDEnforcedVertexMap() {return TGroupNameHYBRIDEnforcedVertexMap();}
-  
-  static THYBRIDEnforcedMesh        DefaultHYBRIDEnforcedMesh() {return THYBRIDEnforcedMesh();}
-  static THYBRIDEnforcedMeshList    DefaultHYBRIDEnforcedMeshList() {return THYBRIDEnforcedMeshList();}
-  static TEntryHYBRIDEnforcedMeshListMap DefaultEntryHYBRIDEnforcedMeshListMap() {return TEntryHYBRIDEnforcedMeshListMap();}
-  static TIDSortedNodeGroupMap      DefaultIDSortedNodeGroupMap() {return TIDSortedNodeGroupMap();}
-  static TIDSortedElemGroupMap      DefaultIDSortedElemGroupMap() {return TIDSortedElemGroupMap();}
-  static TID2SizeMap                DefaultID2SizeMap() {return TID2SizeMap();}
-  static TSetStrings                DefaultGroupsToRemove() {return TSetStrings();}
-  
+
+  /*!
+   * To mesh "holes" in a solid or not. Default is to mesh.
+   */
+  void SetToMeshHoles(bool toMesh);
+  bool GetToMeshHoles(bool checkFreeOption = false) const;
+
   // Persistence
   virtual std::ostream & SaveTo(std::ostream & save);
   virtual std::istream & LoadFrom(std::istream & load);
-  friend HYBRIDPLUGIN_EXPORT std::ostream & operator <<(std::ostream & save, HYBRIDPlugin_Hypothesis & hyp);
-  friend HYBRIDPLUGIN_EXPORT std::istream & operator >>(std::istream & load, HYBRIDPlugin_Hypothesis & hyp);
 
   /*!
    * \brief Does nothing
@@ -433,38 +439,50 @@ public:
 
 private:
 
-  bool             myToMeshHoles;
+  short            myNbOfBoundaryLayers;
+  double           myHeightFirstLayer;
+  bool             myHeightIsRelative;
+  short            myBoundaryLayersGrowth;
+  double           myBoundaryLayersMaxElemAngle;
+  double           myBoundaryLayersProgression;
+
+  short            myElementGeneration;
+  double           myCoreSize;
+
   bool             myLayersOnAllWrap;
-  std::vector<int> myFacesWithLayers;
   std::vector<int> myFacesWithImprinting;
   std::vector<int> myFacesWithSnapping;
-  bool             myToMakeGroupsOfDomains;
-  double           myMaximumMemory;
-  double           myInitialMemory;
-  short            myOptimizationLevel;
-  short            myCollisionMode;
-  short            myBoundaryLayersGrowth;
-  short            myElementGeneration;
-  bool             myKeepFiles;
-  std::string      myWorkingDirectory;
-  short            myVerboseLevel;
-  bool             myToCreateNewNodes;
-  bool             myToUseBoundaryRecoveryVersion;
-  bool             myToUseFemCorrection;
-  bool             myToRemoveCentralPoint;
-  bool             myLogInStandardOutput;
-  bool             myRemoveLogOnSuccess;
-  std::string      myTextOption;
-  double           myGradation;
+  std::vector<int> myFacesWithLayers;
 
+  // advanced (main params before redesign for 9.6.2)
+  short            myCollisionMode;
   bool             myAddMultinormals;
   bool             mySmoothNormals;
-  double           myHeightFirstLayer;
-  double           myBoundaryLayersProgression;
-  double           myCoreSize;
   double           myMultinormalsAngle;
-  short            myNbOfBoundaryLayers;
-   
+  double           myGradation;
+
+  std::string      myWorkingDirectory;
+  short            myVerboseLevel;
+  bool             myLogInStandardOutput;
+  bool             myRemoveLogOnSuccess;
+  bool             myKeepFiles;
+
+  TOptionValues _option2value, _customOption2value;         // user defined values
+  TOptionValues _defaultOptionValues;                       // default values
+  TOptionNames  _doubleOptions, _charOptions, _boolOptions; // to find a type of option
+
+  short            myOptimizationLevel;            // missing from plugin
+  bool             myToMakeGroupsOfDomains;        // missing from plugin
+
+  bool             myToMeshHoles;                  // missing from hybrid
+  double           myMaximumMemory;                // missing from hybrid
+  double           myInitialMemory;                // missing from hybrid
+  bool             myToCreateNewNodes;             // missing from hybrid
+  bool             myToUseBoundaryRecoveryVersion; // missing from hybrid
+  bool             myToUseFemCorrection;           // missing from hybrid
+  bool             myToRemoveCentralPoint;         // missing from hybrid
+
+
   THYBRIDEnforcedVertexList _enfVertexList;
   THYBRIDEnforcedVertexCoordsValues _enfVertexCoordsSizeList;
   THYBRIDEnforcedVertexEntryValues _enfVertexEntrySizeList;

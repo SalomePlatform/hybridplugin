@@ -50,11 +50,21 @@ class HYBRIDPLUGIN_EXPORT HYBRIDPlugin_Hypothesis_i:
   virtual ~HYBRIDPlugin_Hypothesis_i();
 
   /*!
+   * Sizes of boundary layers are relative to the surface size. Default no
+   */
+  void SetHeightIsRelative( CORBA::Boolean isRelative );
+  CORBA::Boolean GetHeightIsRelative();
+  /*!
+   * Maximum internal angles of boundary elements (in degree)
+   */
+  void SetBoundaryLayersMaxElemAngle( CORBA::Double angle );
+  CORBA::Double GetBoundaryLayersMaxElemAngle();
+  /*!
    * To mesh "holes" in a solid or not. Default is to mesh.
    */
   void SetToMeshHoles(CORBA::Boolean toMesh);
   CORBA::Boolean GetToMeshHoles();
-   /*!
+  /*!
    * IDs of faces to grow the layers on
    */
   void SetFacesWithLayers(const SMESH::long_array& faceIDs);
@@ -148,10 +158,23 @@ class HYBRIDPLUGIN_EXPORT HYBRIDPlugin_Hypothesis_i:
    */
   void SetToRemoveCentralPoint(CORBA::Boolean toRemove);
   CORBA::Boolean GetToRemoveCentralPoint();
+
+  void SetOptionValue(const char* optionName, const char* optionValue) throw (SALOME::SALOME_Exception);
+  char* GetOptionValue(const char* optionName) throw (SALOME::SALOME_Exception);
+  void UnsetOption(const char* optionName);
+
+  HYBRIDPlugin::string_array* GetOptionValues();
+  HYBRIDPlugin::string_array* GetAdvancedOptionValues();
+
+  void SetOptionValues(const HYBRIDPlugin::string_array& options) throw (SALOME::SALOME_Exception);
+  void SetAdvancedOptionValues(const HYBRIDPlugin::string_array& options);
+
+  void AddOption(const char* optionName, const char* optionValue);
+  char* GetOption(const char* optionName);
   /*!
    * To set hiden/undocumented/advanced options
    */
-  void SetAdvancedOption(const char* theOptAndVals );
+  void SetAdvancedOption(const char* theOptAndVals ) throw (SALOME::SALOME_Exception);
   char* GetAdvancedOption();
   void SetTextOption(const char* option);
   char* GetTextOption();
