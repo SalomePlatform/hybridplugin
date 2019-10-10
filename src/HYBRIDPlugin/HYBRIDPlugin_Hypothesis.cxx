@@ -1996,19 +1996,18 @@ bool HYBRIDPlugin_Hypothesis::SetParametersByDefaults(const TDefaults&  dflts,
  */
 //================================================================================
 
-std::string HYBRIDPlugin_Hypothesis::CommandToRun(const HYBRIDPlugin_Hypothesis* hyp,
-                                                  SMESH_Mesh&                    mesh)
+std::string HYBRIDPlugin_Hypothesis::CommandToRun(const HYBRIDPlugin_Hypothesis* hyp)
 {
   SMESH_Comment cmd = GetExeName();
   // check if any option is overridden by hyp->_option2value
   bool p_h     = ( hyp && hyp->HasOptionDefined("-h"));
   bool p_v     = ( hyp && hyp->HasOptionDefined("-v"));
-  bool p_blsd  = ( hyp && hyp->HasOptionDefined("--normal_direction "));
-  bool p_hotfl = ( hyp && hyp->HasOptionDefined("--boundary_layer_global_initial_height "));
-  bool p_nobl  = ( hyp && hyp->HasOptionDefined("--number_of_boundary_layers "));
-  bool p_blgp  = ( hyp && hyp->HasOptionDefined("--boundary_layer_geometric_progression "));
-  bool p_eg    = ( hyp && hyp->HasOptionDefined("--element_generation "));
-  bool p_cs    = ( hyp && hyp->HasOptionDefined("--global_physical_size "));
+  bool p_blsd  = ( hyp && hyp->HasOptionDefined("--normal_direction"));
+  bool p_hotfl = ( hyp && hyp->HasOptionDefined("--boundary_layer_global_initial_height"));
+  bool p_nobl  = ( hyp && hyp->HasOptionDefined("--number_of_boundary_layers"));
+  bool p_blgp  = ( hyp && hyp->HasOptionDefined("--boundary_layer_geometric_progression"));
+  bool p_eg    = ( hyp && hyp->HasOptionDefined("--element_generation"));
+  bool p_cs    = ( hyp && hyp->HasOptionDefined("--global_physical_size"));
 
   bool nolayers = false;
   bool layersOnAllWrap = hyp ? hyp->myLayersOnAllWrap : DefaultLayersOnAllWrap();
@@ -2193,7 +2192,7 @@ void HYBRIDPlugin_Hypothesis::SetOptionValue(const std::string& optionName,
   if (op_val == _option2value.end())
   {
     op_val = _customOption2value.find( optionName );
-    if ( op_val != _customOption2value.end() && op_val->second != optionValue )
+    if ( op_val == _customOption2value.end() || op_val->second != optionValue )
       NotifySubMeshesHypothesisModification();
     _customOption2value[ optionName ] = optionValue;
     return;

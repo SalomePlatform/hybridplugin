@@ -325,7 +325,7 @@ public:
   /*!
    * \brief Return command to run hybrid mesher excluding file prefix (-f)
    */
-  static std::string CommandToRun(const HYBRIDPlugin_Hypothesis* hyp, SMESH_Mesh& mesh);
+  static std::string CommandToRun(const HYBRIDPlugin_Hypothesis* hyp);
   /*!
    * \brief Return a unique file name
    */
