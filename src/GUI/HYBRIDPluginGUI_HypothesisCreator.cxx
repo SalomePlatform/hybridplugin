@@ -613,8 +613,11 @@ QFrame* HYBRIDPluginGUI_HypothesisCreator::buildFrame()
   // add tabs
   tab->insertTab( STD_TAB, myStdGroup, tr( "SMESH_ARGUMENTS" ) );
   tab->insertTab( ADV_TAB, myAdvWidget, tr( "HYBRID_ADV_ARGS" ) );
-  if ( aMainEntry.isEmpty() && aSubEntry.isEmpty() ) // mesh not based of geometry
+  if ( aMainEntry.isEmpty() && aSubEntry.isEmpty() ) { // mesh not based of geometry
     faceSelLayersGroup->hide();
+    faceSelImprintingGroup->hide();
+    faceSelSnappingGroup->hide();
+  }
   else {
     tab->insertTab( FACE_SEL_LAYERS_TAB, faceSelLayersGroup, tr( "HYBRID_FACES_LAYERS_TAB" ));
     tab->insertTab( FACE_SEL_IMPRINTING_TAB, faceSelImprintingGroup, tr( "HYBRID_FACES_IMPRINTING_TAB" ));
