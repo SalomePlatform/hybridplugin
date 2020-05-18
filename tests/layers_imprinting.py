@@ -252,6 +252,5 @@ for name in faces_imprinted:
   assert gr_2.GetMeshInfo()[7] == gr_3.GetMeshInfo()[7]
 
   # Compare mesh group with imprinting set by ids and mesh group with imprinting set by geom group
-  area_error_3 = abs(smesh.GetArea(gr_2)-smesh.GetArea(gr_3))/smesh.GetArea(gr_2)
-  assert area_error_3 < 1e-10
+  assert math.isclose( smesh.GetArea(gr_2), smesh.GetArea(gr_3))
 
