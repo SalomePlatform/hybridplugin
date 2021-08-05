@@ -49,13 +49,19 @@ resFindOutFile="None"
 echo "mg-hybrid.bash initial parameters are:" $*
 #$0 is ignored
 
-echo "mg-hybrid.bash assume licence file set:"
-env | grep DLIM
-
 findOutFile $*
 echo "result output File is:" $resFindOutFile
 
-$MESHGEMS_ROOT_DIR/bin/run_mg-hybrid.sh $*
+if test -f "$MESHGEMS_ROOT_DIR/bin/run_mg-hybrid.sh"; then
+
+    echo "mg-hybrid.bash assume licence file set:"
+    env | grep DLIM
+
+
+    $MESHGEMS_ROOT_DIR/bin/run_mg-hybrid.sh $*
+else
+    $MESHGEMS_ROOT_DIR/bin/Linux_64/mg-hybrid.exe $*
+fi
 
 #$MESHGEMS_ROOT_DIR/bin/Linux_64/mg-hybrid.exe $*
 
