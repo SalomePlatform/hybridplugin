@@ -22,9 +22,6 @@ SALOME_CONFIGURE_FILE(VERSION.in VERSION INSTALL ${SALOME_INSTALL_BINS})
 # scripts / static / binaries
 # temporary standalone project version of mg-hybrid.exe
 SET(_bin_SCRIPTS
-  mg-hybrid.bash
-  mg-hybrid.exe_Linux_64_avril2014
-  mg-hybrid.exe_Linux_64_juillet2014
   createGroupsOnEntitiesFromGMFFile.py
 )
 
