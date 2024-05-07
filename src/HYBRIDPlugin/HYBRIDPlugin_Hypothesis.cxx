@@ -76,7 +76,8 @@ HYBRIDPlugin_Hypothesis::HYBRIDPlugin_Hypothesis(int hypId, SMESH_Gen * gen)
     myToCreateNewNodes(DefaultToCreateNewNodes()),
     myToUseBoundaryRecoveryVersion(DefaultToUseBoundaryRecoveryVersion()),
     myToUseFemCorrection(DefaultToUseFEMCorrection()),
-    myToRemoveCentralPoint(DefaultToRemoveCentralPoint())
+    myToRemoveCentralPoint(DefaultToRemoveCentralPoint()),
+    myUseLib(DefaultToUseLib())
 {
   _name = "HYBRID_Parameters";
   _param_algo_dim = 3;
@@ -161,6 +162,41 @@ void HYBRIDPlugin_Hypothesis::SetBoundaryLayersMaxElemAngle( double angle )
     myBoundaryLayersMaxElemAngle = angle;
     NotifySubMeshesHypothesisModification();
   }
+}
+
+//=======================================================================
+//function : SetToUseLibrary
+//=======================================================================
+
+void HYBRIDPlugin_Hypothesis::SetToUseLibrary(bool toUseLib)
+{
+  if ( myUseLib != toUseLib ) {
+    myUseLib = toUseLib;
+    NotifySubMeshesHypothesisModification();
+  }
+}
+
+//=======================================================================
+//function : GetToUseLibrary
+//=======================================================================
+
+bool HYBRIDPlugin_Hypothesis::GetToUseLibrary() const
+{
+  return myUseLib;
+}
+
+//=======================================================================
+//function : GetToUseLibrary
+//=======================================================================
+
+bool HYBRIDPlugin_Hypothesis::GetToUseLibrary(const HYBRIDPlugin_Hypothesis* hyp)
+{
+  bool res;
+  if ( hyp )
+    res = hyp->GetToUseLibrary();
+  else
+    res = DefaultToUseLib();
+  return res;
 }
 
 
@@ -1187,6 +1223,17 @@ void HYBRIDPlugin_Hypothesis::ClearGroupsToRemove()
   _groupsToRemove.clear();
 }
 
+//=======================================================================
+//function : DefaultToUseLib
+//=======================================================================
+
+bool HYBRIDPlugin_Hypothesis::DefaultToUseLib()
+{
+  // default is false but it can be change by environment variable
+  if (getenv("MG_HYBRID_USE_LIB"))
+    return true;
+  return false;
+}
 
 //=======================================================================
 //function : DefaultLayersOnAllWrap
@@ -1586,6 +1633,9 @@ std::ostream & HYBRIDPlugin_Hypothesis::SaveTo(std::ostream & save)
   for ( o2v = _customOption2value.begin(); o2v != _customOption2value.end(); ++o2v )
     save << " -" << o2v->first << " -" << o2v->second;
 
+  // New in SALOME 9.13
+  save << " " << myUseLib;
+
   return save;
 }
 
@@ -1963,6 +2013,10 @@ std::istream & HYBRIDPlugin_Hypothesis::LoadFrom(std::istream & load)
     }
   }
 
+  // New in SALOME 9.13
+  if ( static_cast<bool>(load >> i))
+    myUseLib = (bool) i;
+
   return load;
 }
 
@@ -2067,7 +2121,11 @@ std::string HYBRIDPlugin_Hypothesis::CommandToRun(const HYBRIDPlugin_Hypothesis*
       if ( !faceLayersIDs.empty() )
         cmd << " --boundary_layer_surface_tags ";
       for ( size_t i = 0; i < faceLayersIDs.size(); ++i )
-        cmd << faceLayersIDs[i] << ",";
+      {
+        cmd << faceLayersIDs[i];
+        if (i<faceLayersIDs.size()-1)
+          cmd << ",";
+      }
       // Don't need to set the height of the layer face by face since:
       // - the same height is already set on all the faces with boundary_layer_global_initial_height
       // - we don't allow the user to set different heights for specific faces for now
@@ -2082,14 +2140,22 @@ std::string HYBRIDPlugin_Hypothesis::CommandToRun(const HYBRIDPlugin_Hypothesis*
       if ( !faceImprintingIDs.empty() )
         cmd << " --boundary_layer_imprinting yes --boundary_layer_imprinting_tags ";
       for ( size_t i = 0; i < faceImprintingIDs.size(); ++i )
-        cmd << faceImprintingIDs[i] << ",";
+      {
+        cmd << faceImprintingIDs[i];
+        if (i<faceImprintingIDs.size()-1)
+          cmd << ",";
+      }
 
       // faces with snapping
       const std::vector<int>& faceSnappingIDs = hyp->GetFacesWithSnapping();
       if ( !faceSnappingIDs.empty() )
         cmd << " --boundary_layer_snapping yes --boundary_layer_snapping_tags ";
       for ( size_t i = 0; i < faceSnappingIDs.size(); ++i )
-        cmd << faceSnappingIDs[i] << ",";
+      {
+        cmd << faceSnappingIDs[i];
+        if (i<faceSnappingIDs.size()-1)
+          cmd << ",";
+      }
     }
   }
 
@@ -2254,7 +2320,8 @@ std::string HYBRIDPlugin_Hypothesis::GetOptionValue(const std::string& optionNam
     op_val = _customOption2value.find(optionName);
     if (op_val == _customOption2value.end())
     {
-      std::string msg = "Unknown MG-Tetra option: <" + optionName + ">";
+      std::string msg = "Unknown MG-Hybrid option: <" + optionName + ">";
+      MESSAGE(msg);
       throw std::invalid_argument(msg);
     }
   }
@@ -2267,6 +2334,7 @@ std::string HYBRIDPlugin_Hypothesis::GetOptionValue(const std::string& optionNam
     if (op_val != _defaultOptionValues.end())
       val = op_val->second;
   }
+  MESSAGE("GetOptionValue " << optionName << " = " << val);
   return val;
 }
 

@@ -80,6 +80,11 @@ class HYBRIDPLUGIN_EXPORT HYBRIDPlugin_Hypothesis_i:
   void SetFacesWithSnapping(const SMESH::long_array& faceIDs);
   SMESH::long_array* GetFacesWithSnapping();
   /*!
+   * To call MG-Hybrid by library. Default is no (i.e. by executable)
+   */
+  void SetToUseLibrary(CORBA::Boolean toUseLib);
+  CORBA::Boolean GetToUseLibrary();
+  /*!
    * To mesh "layers on all wrap". Default is to mesh.
    */
   void SetLayersOnAllWrap(CORBA::Boolean toMesh);

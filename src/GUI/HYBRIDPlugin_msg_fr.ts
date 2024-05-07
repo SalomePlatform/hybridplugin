@@ -171,6 +171,10 @@ en conséquence au dessous signifie à l&apos;intérieur et au dessus signifie �
         <translation>Conserver tous les fichiers temporaires</translation>
     </message>
     <message>
+        <source>HYBRID_USE_LIBRARY</source>
+        <translation>Utiliser la librairie</translation>
+    </message>
+    <message>
         <source>COLLISION_MODE</source>
         <translation>Comportement en cas de collision entre les couches</translation>
     </message>

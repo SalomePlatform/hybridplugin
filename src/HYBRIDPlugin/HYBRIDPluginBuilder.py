@@ -91,6 +91,12 @@ class HYBRID_Algorithm(Mesh_Algorithm):
             pass
         return self.params
 
+    ## To call MG-Hybrid by library. Default is no (i.e. by executable)
+    #  @param toUseLib "mesh layers on all wrap" flag value
+    def SetToUseLibrary(self, toUseLib):
+        self.Parameters().SetToUseLibrary(toUseLib)
+        pass
+
     ## To mesh layers on all wrap. Default is to mesh.
     #  @param toMesh "mesh layers on all wrap" flag value
     def SetLayersOnAllWrap(self, toMesh):

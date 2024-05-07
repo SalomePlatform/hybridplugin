@@ -132,6 +132,11 @@ public:
   void SetBoundaryLayersMaxElemAngle( double angle );
   double GetBoundaryLayersMaxElemAngle() const { return myBoundaryLayersMaxElemAngle; }
   /*!
+   * To call MG-Hybrid by library. Default is no (i.e. by executable)
+   */
+  void SetToUseLibrary(bool toUseLib);
+  bool GetToUseLibrary() const;
+  /*!
    * To mesh layers on all wrap. Default is yes.
    */
   void SetLayersOnAllWrap(bool toMesh);
@@ -386,11 +391,13 @@ public:
   static TID2SizeMap GetNodeIDToSizeMap(const HYBRIDPlugin_Hypothesis* hyp);
   static TSetStrings GetGroupsToRemove(const HYBRIDPlugin_Hypothesis* hyp);
   static bool GetToMakeGroupsOfDomains(const HYBRIDPlugin_Hypothesis* hyp);
+  static bool GetToUseLibrary(const HYBRIDPlugin_Hypothesis* hyp);
   void ClearGroupsToRemove();
   
   static bool   DefaultHeightIsRelative() { return false; }
   static double DefaultBoundaryLayersMaxElemAngle() { return 165.0; }
   static bool   DefaultMeshHoles();
+  static bool   DefaultToUseLib();
   static bool   DefaultLayersOnAllWrap();
   static bool   DefaultToMakeGroupsOfDomains();
   static double DefaultMaximumMemory();
@@ -481,6 +488,7 @@ private:
   bool             myToUseBoundaryRecoveryVersion; // missing from hybrid
   bool             myToUseFemCorrection;           // missing from hybrid
   bool             myToRemoveCentralPoint;         // missing from hybrid
+  bool             myUseLib;
 
 
   THYBRIDEnforcedVertexList _enfVertexList;

@@ -1493,6 +1493,12 @@ bool HYBRIDPlugin_HYBRID::Compute(SMESH_Mesh&         theMesh,
 
   MG_HYBRID_API mgHybrid( _computeCanceled, _progress );
 
+  bool useLibrary = HYBRIDPlugin_Hypothesis::GetToUseLibrary(_hyp);
+  if (useLibrary)
+    mgHybrid.SetUseLibrary();
+  else
+    mgHybrid.SetUseExecutable();
+
   Ok = writeGMFFile(&mgHybrid,
                     aGMFFileName.c_str(),
                     aRequiredVerticesFileName.c_str(),

@@ -1459,6 +1459,7 @@ void HYBRIDPluginGUI_HypothesisCreator::retrieveParams() const
   myAdvWidget->verboseLevelSpin               ->setValue  ( data.myVerboseLevel );
   myAdvWidget->logInFileCheck                 ->setChecked( !data.myLogInStandardOutput );
   myAdvWidget->removeLogOnSuccessCheck        ->setChecked( data.myRemoveLogOnSuccess );
+  myAdvWidget->useLibraryCheck                ->setChecked( data.myUseLib );
 
   if ( myOptions.operator->() ) {
     for ( int i = 0, nb = myOptions->length(); i < nb; ++i )
@@ -1641,6 +1642,7 @@ bool HYBRIDPluginGUI_HypothesisCreator::readParamsFromHypo( HYBRIDHypothesisData
   h_data.myVerboseLevel               = h->GetVerboseLevel();
   h_data.myLogInStandardOutput        = h->GetStandardOutputLog();
   h_data.myRemoveLogOnSuccess         = h->GetRemoveLogOnSuccess();
+  h_data.myUseLib                     = h->GetToUseLibrary();
 
   HYBRIDPluginGUI_HypothesisCreator* that = (HYBRIDPluginGUI_HypothesisCreator*)this;
   that->myOptions       = h->GetOptionValues();
@@ -1736,6 +1738,8 @@ bool HYBRIDPluginGUI_HypothesisCreator::storeParamsToHypo( const HYBRIDHypothesi
       h->SetStandardOutputLog       ( h_data.myLogInStandardOutput );
     if ( h->GetRemoveLogOnSuccess() != h_data.myRemoveLogOnSuccess )
       h->SetRemoveLogOnSuccess        ( h_data.myRemoveLogOnSuccess );
+    if ( h->GetToUseLibrary() != h_data.myUseLib )
+      h->SetToUseLibrary        ( h_data.myUseLib );
     
     // Enforced vertices
     //int nbVertex = (int) h_data.myEnforcedVertices.size();
@@ -1834,6 +1838,7 @@ bool HYBRIDPluginGUI_HypothesisCreator::readParamsFromWidgets( HYBRIDHypothesisD
   h_data.myVerboseLevel               = myAdvWidget->verboseLevelSpin->value();
   h_data.myLogInStandardOutput        = !myAdvWidget->logInFileCheck->isChecked();
   h_data.myRemoveLogOnSuccess         = myAdvWidget->removeLogOnSuccessCheck->isChecked();
+  h_data.myUseLib                     = myAdvWidget->useLibraryCheck->isChecked();
 
   // Enforced vertices
   h_data.myEnforcedVertices.clear();

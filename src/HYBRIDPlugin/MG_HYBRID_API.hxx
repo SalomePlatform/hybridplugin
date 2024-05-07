@@ -40,6 +40,7 @@ public:
 
   bool IsLibrary();
   bool IsExecutable() { return !IsLibrary(); }
+  void SetUseLibrary();
   void SetUseExecutable();
 
   // IN to MESHGEMS

@@ -106,6 +106,27 @@ CORBA::Double HYBRIDPlugin_Hypothesis_i::GetBoundaryLayersMaxElemAngle()
 }
 
 //=======================================================================
+//function : SetToUseLibrary
+//=======================================================================
+
+void HYBRIDPlugin_Hypothesis_i::SetToUseLibrary(CORBA::Boolean toUseLib)
+{
+  ASSERT(myBaseImpl);
+  this->GetImpl()->SetToUseLibrary(toUseLib);
+  SMESH::TPythonDump() << _this() << ".SetToUseLibrary( " << toUseLib << " )";
+}
+
+//=======================================================================
+//function : GetToUseLibrary
+//=======================================================================
+
+CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetToUseLibrary()
+{
+  ASSERT(myBaseImpl);
+  return this->GetImpl()->GetToUseLibrary();
+}
+
+//=======================================================================
 //function : SetLayersOnAllWrap
 //=======================================================================
 

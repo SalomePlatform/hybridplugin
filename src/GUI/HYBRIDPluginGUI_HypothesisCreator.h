@@ -144,7 +144,7 @@ typedef std::set< TEnfMesh*, CompareEnfMeshes > TEnfMeshList;
 typedef struct
 {
   bool    myHeightIsRelative, myImprinting, mySnapping, myLayersOnAllWrap,
-          myKeepFiles, myLogInStandardOutput, myRemoveLogOnSuccess;
+          myKeepFiles, myLogInStandardOutput, myRemoveLogOnSuccess, myUseLib;
   int     myOptimizationLevel, myCollisionMode, myBoundaryLayersGrowth, myElementGeneration;
   QString myName,myWorkingDir;
   double  myGradation;

@@ -23,11 +23,13 @@
 #include <SMESH_File.hxx>
 #include <SMESH_MGLicenseKeyGen.hxx>
 #include <Utils_SALOME_Exception.hxx>
+#include "utilities.h"
 
 #include <cstring>
 #include <iostream>
 #include <iterator>
 #include <vector>
+#include <sstream>
 
 #ifdef USE_MG_LIBS
 
@@ -109,16 +111,67 @@ struct MG_HYBRID_API::LibData
   {
     SMESH_Comment msg("\nMeshGems error. ");
     msg << txt << "\n";
+    std::cout << msg;
     AddError( msg.c_str() );
   }
 
+  //================================================================================
+  /*!
+   * \brief SetParam to define a parameter by its value
+   *  \param [in] param - the parameter to set
+   *  \param [in] valus - its value
+   *  \return bool - Ok or not
+   */
+  //================================================================================
   bool SetParam( const std::string& param, const std::string& value )
   {
     status_t ret = hybrid_set_param( _session, param.c_str(), value.c_str() );
-#ifdef _DEBUG_
-    //std::cout << param << " = " << value << std::endl;
-#endif
+    MESSAGE(param << " = " << value);
     return ( ret == STATUS_OK );
+  }
+
+
+  //================================================================================
+  /*!
+   * \brief SetTags to define boundary layers
+   *  \param [in] param - the parameter to set
+   *  \param [in] values - a list of ids separated by a comma
+   *  \param [in] size - the size of the boundary layer
+   *  \return bool - Ok or not
+   */
+  //================================================================================
+  bool SetTags( const std::string& param, const std::string& values, const std::string& size )
+  {
+    // constructing stream from the string
+    std::stringstream ss(values);
+    std::string s;
+    // for each string value separated by ',' call hybrid API to set the tag
+    while (getline(ss, s, ','))
+    {
+      status_t ret;
+      int tag = stoi(s);
+      if ( param=="boundary_layer_imprinting_tags" )
+      {
+        ret = hybrid_set_boundary_layer_imprinting_tag(_session, tag);
+        MESSAGE("imprinting " << tag);
+      }
+      else if ( param=="boundary_layer_snapping_tags" )
+      {
+        ret = hybrid_set_boundary_layer_snapping_tag(_session, tag);
+        MESSAGE("snapping " << tag);
+      }
+      else if ( param=="boundary_layer_surface_tags" )
+      {
+        ret = hybrid_set_initial_height_on_surface_tag(_session, tag, stod(size));
+        MESSAGE("height " << tag << " = " << stod(size));
+      }
+      if ( ret != STATUS_OK )
+      {
+        MESSAGE("PBBBBBBBBBBBBBBBBBBBBBB STATUS not OK ");
+        return false;
+      }
+    }
+    return true;
   }
 
   bool Cancelled()
@@ -197,6 +250,15 @@ struct MG_HYBRID_API::LibData
     status_t ret = mesh_get_prism_count( _hybrid_mesh, & nb );
 
     if ( ret != STATUS_OK ) MG_Error("mesh_get_prism_count problem");
+    return nb;
+  }
+
+  int ReadNbPyramids()
+  {
+    integer nb = 0;
+    status_t ret = mesh_get_pyramid_count( _hybrid_mesh, & nb );
+
+    if ( ret != STATUS_OK ) MG_Error("mesh_get_pyramid_count problem");
     return nb;
   }
 
@@ -637,6 +699,39 @@ namespace // functions called by MG library to exchange with the application
   status_t my_message_cb(message_t * msg, void *user_data)
   {
     char *desc;
+    integer e, n, m;
+    integer i, i_data[10];
+    real r_data[10];
+    n = m = 0;
+    message_get_description(msg, &desc);
+    message_get_number(msg, &e);
+
+    if (e < 0) {
+      printf("mg-hybrid ERROR %i : %s", MESHGEMS_ABS_CODE(e), desc);
+      message_get_integer_data_count(msg, &n);
+      message_get_real_data_count(msg, &m);
+      printf("MGMESSAGE %i ", e);
+      printf(" %i", n);
+      if (n > 0) {
+        message_get_integer_data(msg, 1, n, i_data);
+        for (i = 0; i < n; i++)
+          printf(" %i", i_data[i]);
+      }
+      printf(" %i", m);
+      if (m > 0) {
+        message_get_real_data(msg, 1, m, r_data);
+        for (i = 0; i < m; i++)
+          printf(" %f", r_data[i]);
+      }
+      printf(" \n");
+
+    }
+    if (e >= 0) {
+      if (e == 0)
+        printf("\rmg-hybrid info : %s", desc);
+      else
+        printf("mg-hybrid info %i : %s", MESHGEMS_CODE(e), desc);
+    }
     message_get_description(msg, &desc);
 
     MG_HYBRID_API::LibData* data = (MG_HYBRID_API::LibData *) user_data;
@@ -765,12 +860,6 @@ MG_HYBRID_API::MG_HYBRID_API(volatile bool& cancelled_flag, double& progress)
 {
   _useLib = false;
   _libData = new LibData( cancelled_flag, progress );
-#ifdef USE_MG_LIBS
-  _useLib = true;
-  _libData->Init();
-  if ( getenv("MG_HYBRID_USE_EXE"))
-    _useLib = false;
-#endif
 }
 
 //================================================================================
@@ -781,10 +870,8 @@ MG_HYBRID_API::MG_HYBRID_API(volatile bool& cancelled_flag, double& progress)
 
 MG_HYBRID_API::~MG_HYBRID_API()
 {
-#ifdef USE_MG_LIBS
   delete _libData;
   _libData = 0;
-#endif
   std::set<int>::iterator id = _openFiles.begin();
   for ( ; id != _openFiles.end(); ++id )
     ::GmfCloseMesh( *id );
@@ -800,6 +887,20 @@ MG_HYBRID_API::~MG_HYBRID_API()
 bool MG_HYBRID_API::IsLibrary()
 {
   return _useLib;
+}
+
+//================================================================================
+/*!
+ * \brief Switch to usage of MG-HYBRID library
+ */
+//================================================================================
+
+void MG_HYBRID_API::SetUseLibrary()
+{
+  _useLib = true;
+#ifdef USE_MG_LIBS
+  _libData->Init();
+#endif
 }
 
 //================================================================================
@@ -825,7 +926,6 @@ bool MG_HYBRID_API::Compute( const std::string& cmdLine, std::string& errStr )
 {
   if ( _useLib ) {
 #ifdef USE_MG_LIBS
-
     // split cmdLine
     std::istringstream strm( cmdLine );
     std::istream_iterator<std::string> sIt( strm ), sEnd;
@@ -833,24 +933,35 @@ bool MG_HYBRID_API::Compute( const std::string& cmdLine, std::string& errStr )
 
     // set parameters
     std::string param, value;
-    for ( size_t i = 1; i < args.size(); ++i )
+    std::string boundary_layer_size;
+
+    for ( size_t i = 1; i < args.size(); i=i+2 )
     {
-      // look for a param name; it starts from "-"
       param = args[i];
-      if ( param.size() < 2 || param[0] != '-')
+      value = args[i+1];
+      MESSAGE("param: " <<  param);
+      MESSAGE("value: " <<  value);
+
+      // skipping output redirection, it is not a param to set
+      if (param=="1>")
         continue;
+
+      // removing -- from param
       while ( param[0] == '-')
         param = param.substr( 1 );
 
-      value = "";
-      while ( i+1 < args.size() && args[i+1][0] != '-' )
+      // store this value for boundary layer definition (needed by setTags after)
+      if (param == "boundary_layer_global_initial_height")
+        boundary_layer_size = value;
+
+      // set parameters with list of tags (string of ids separated by a comma)
+      if (param=="boundary_layer_imprinting_tags" || param=="boundary_layer_snapping_tags" || param=="boundary_layer_surface_tags")
       {
-        if ( strncmp( "1>", args[i+1].c_str(), 2 ) == 0 )
-          break;
-        if ( !value.empty() ) value += " ";
-        value += args[++i];
+        if (!_libData->SetTags(param, value, boundary_layer_size))
+          std::cout << "Warning: error in SetTags(" << param << ", " << value << ", " << boundary_layer_size << ")" << std::endl;
       }
-      if ( !_libData->SetParam( param, value ))
+      // set other parameters
+      else if ( !_libData->SetParam( param, value ))
         std::cout << "Warning: wrong param: '" << param <<"' = '" << value << "'" << std::endl;
     }
 
@@ -863,6 +974,8 @@ bool MG_HYBRID_API::Compute( const std::string& cmdLine, std::string& errStr )
     return ok;
 #endif
   }
+
+  // not library => call executable
 
   // add MG license key
   {
@@ -926,6 +1039,7 @@ int MG_HYBRID_API::GmfStatKwd( int iMesh, GmfKwdCod what )
     case GmfQuadrilaterals:    return _libData->ReadNbQuads();
     case GmfTetrahedra:        return _libData->ReadNbTetra();
     case GmfPrisms:            return _libData->ReadNbPrisms();
+    case GmfPyramids:          return _libData->ReadNbPyramids();
     case GmfHexahedra:         return _libData->ReadNbHexa();
     case GmfCorners:           return _libData->ReadNbCorners();
     default:                   return 0;

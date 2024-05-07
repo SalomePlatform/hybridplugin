@@ -86,6 +86,11 @@ module HYBRIDPlugin
     void SetToMeshHoles(in boolean toMesh);
     boolean GetToMeshHoles();
     /*!
+     * To call MG-Hybrid by library. Default is no (i.e. by executable)
+     */
+    void SetToUseLibrary(in boolean toUseLib);
+    boolean GetToUseLibrary();
+    /*!
      * To mesh layers on all wrap Default is yes.
      */
     void SetLayersOnAllWrap(in boolean toMesh);

@@ -124,6 +124,10 @@ downward means inward and upward means outward ...
       <translation>すべての作業ファイルを維持</translation>
     </message>
     <message>
+        <source>HYBRID_USE_LIBRARY</source>
+        <translation>図書館を利用する</translation>
+    </message>
+    <message>
       <source>COLLISION_MODE</source>
       <translation>レイヤー間の干渉時の振る舞い</translation>
     </message>

@@ -179,6 +179,10 @@ downward means inward and upward means outward ...
         <translation>Keep all working files</translation>
     </message>
     <message>
+        <source>HYBRID_USE_LIBRARY</source>
+        <translation>Use library</translation>
+    </message>
+    <message>
         <source>COLLISION_MODE</source>
         <translation>Behavior in case of collision between layers</translation>
     </message>
