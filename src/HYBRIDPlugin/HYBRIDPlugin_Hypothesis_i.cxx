@@ -853,7 +853,7 @@ char* HYBRIDPlugin_Hypothesis_i::GetAdvancedOption()
 }
 
 //=======================================================================
-//function : SetToRemoveCentralPoint
+//function : SetGradation
 //=======================================================================
 
 void HYBRIDPlugin_Hypothesis_i::SetGradation(CORBA::Double gradation)
@@ -861,14 +861,14 @@ void HYBRIDPlugin_Hypothesis_i::SetGradation(CORBA::Double gradation)
   if (gradation <= 1)
     THROW_SALOME_CORBA_EXCEPTION( "The volumic gradation must be > 1",SALOME::BAD_PARAM );
   ASSERT(myBaseImpl);
-  if (gradation != GetGradation()) {
-    this->GetImpl()->SetGradation(gradation);
+  this->GetImpl()->SetGradation(gradation);
+  if (gradation != this->GetImpl()->DefaultGradation()) {
     SMESH::TPythonDump() << _this() << ".SetGradation( " << gradation << " )";
   }
 }
 
 //=======================================================================
-//function : GetToRemoveCentralPoint
+//function : GetGradation
 //=======================================================================
 
 CORBA::Double HYBRIDPlugin_Hypothesis_i::GetGradation()

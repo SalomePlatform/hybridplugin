@@ -25,4 +25,5 @@ SET(TEST_NAMES
   layers_with_snapping
   mg_hybrid_pyramids
   advanced_text_option
+  gradation
 )

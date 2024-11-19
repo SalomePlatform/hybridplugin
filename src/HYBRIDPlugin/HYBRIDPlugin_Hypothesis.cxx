@@ -23,6 +23,7 @@
 // Author    : Edward AGAPOV (eap)
 //=============================================================================
 //
+#include <clocale>
 #include "HYBRIDPlugin_Hypothesis.hxx"
 
 #include <SMESHDS_Mesh.hxx>
@@ -1430,7 +1431,7 @@ bool HYBRIDPlugin_Hypothesis::DefaultToRemoveCentralPoint()
 
 double HYBRIDPlugin_Hypothesis::DefaultGradation()
 {
-  return 1.05;
+  return 2;
 }
 
 //=======================================================================
@@ -2418,7 +2419,13 @@ double HYBRIDPlugin_Hypothesis::ToDbl(const std::string& str, bool* isOk )
   if ( str.empty() ) throw std::invalid_argument("Empty value provided");
 
   char * endPtr;
+  // Save locale setting
+  const std::string oldLocale=std::setlocale(LC_NUMERIC, nullptr);
+  // Force '.' as the radix point, otherwise it is comma in French and "1.2" will result to 1
+  std::setlocale(LC_NUMERIC,"C");
   double val = strtod(&str[0], &endPtr);
+  // Restore locale setting
+  std::setlocale(LC_NUMERIC, oldLocale.c_str());
   bool ok = (&str[0] != endPtr);
 
   if ( isOk ) *isOk = ok;
