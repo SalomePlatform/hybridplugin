@@ -20,6 +20,7 @@
 # --- options ---
 # additional include directories
 INCLUDE_DIRECTORIES(
+  ${SALOMEBOOTSTRAP_INCLUDE_DIRS}
   ${KERNEL_INCLUDE_DIRS}
   ${OpenCASCADE_INCLUDE_DIR}
   ${GEOM_INCLUDE_DIRS}
@@ -56,8 +57,8 @@ SET(_link_LIBRARIES
   ${SMESH_MeshDriverGMF}
   ${SMESH_SMESHUtils}
   ${KERNEL_SalomeGenericObj}
-  ${KERNEL_SALOMELocalTrace}
-  ${KERNEL_SALOMEBasics}
+  ${SALOMEBOOTSTRAP_SALOMELocalTrace}
+  ${SALOMEBOOTSTRAP_SALOMEBasics}
   ${KERNEL_SalomeNS}
   ${KERNEL_OpUtil}
   SalomeIDLHYBRIDPLUGIN
