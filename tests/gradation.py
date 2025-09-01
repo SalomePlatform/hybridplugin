@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 
 import sys
-import salome
+from salome.kernel import salome
 
 salome.salome_init()
 
@@ -61,7 +61,7 @@ Cut_1_1, box_faces, sphere_face, = SHAPERSTUDY.shape(model.featureStringId(Cut_1
 ### SMESH component
 ###
 
-import  SMESH, SALOMEDS
+from salome.kernel import SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 
 smesh = smeshBuilder.New()

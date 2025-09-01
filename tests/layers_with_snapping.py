@@ -19,7 +19,7 @@
 #
 
 import sys
-import salome
+from salome.kernel import salome
 
 salome.salome_init()
 
@@ -27,10 +27,10 @@ salome.salome_init()
 ### GEOM component
 ###
 
-import GEOM
+from salome.kernel import GEOM
 from salome.geom import geomBuilder
 import math
-import SALOMEDS
+from salome.kernel import SALOMEDS
 
 
 geompy = geomBuilder.New()
@@ -90,11 +90,11 @@ d_geom_groups = {}
 ### SMESH component
 ###
 
-import  SMESH, SALOMEDS
+from salome.kernel import SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 
-from salome.StdMeshers import StdMeshersBuilder
-from salome.HYBRIDPlugin import HYBRIDPluginBuilder
+from salome.kernel.StdMeshers import StdMeshersBuilder
+from salome.kernel.HYBRIDPlugin import HYBRIDPluginBuilder
 
 smesh = smeshBuilder.New()
 

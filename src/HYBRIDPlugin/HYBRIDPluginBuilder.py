@@ -28,7 +28,8 @@ from salome.smesh.smeshBuilder import AssureGeomPublished
 # import HYBRIDPlugin module if possible
 noHYBRIDPlugin = 0
 try:
-    import HYBRIDPlugin
+    from salome.kernel import HYBRIDPlugin
+    from salome.kernel import HYBRIDPlugin__POA
 except ImportError:
     noHYBRIDPlugin = 1
     pass
@@ -106,7 +107,7 @@ class HYBRID_Algorithm(Mesh_Algorithm):
     ## To mesh layers on given faces.
     #  @param faceIDs faces or face IDs to construct boundary layers on
     def SetFacesWithLayers(self, faceIDs):
-        import GEOM
+        from salome.kernel import GEOM
         ids = []
         if not isinstance( faceIDs, list ) and not isinstance( faceIDs, tuple ):
             faceIDs = [ faceIDs ]
@@ -128,7 +129,7 @@ class HYBRID_Algorithm(Mesh_Algorithm):
     ## To imprint the layers on given faces.
     #  @param faceIDs faces or face IDs to imprint the boundary layers on
     def SetFacesWithImprinting(self, faceIDs):
-        import GEOM
+        from salome.kernel import GEOM
         ids = []
         if not isinstance( faceIDs, list ) and not isinstance( faceIDs, tuple ):
             faceIDs = [ faceIDs ]
@@ -150,7 +151,7 @@ class HYBRID_Algorithm(Mesh_Algorithm):
     ## To snap the layers on given surface (use existing surface layers as base for volume layers).
     #  @param faceIDs faces or face IDs that already have surface layers
     def SetFacesWithSnapping(self, faceIDs):
-        import GEOM
+        from salome.kernel import GEOM
         ids = []
         if not isinstance( faceIDs, list ) and not isinstance( faceIDs, tuple ):
             faceIDs = [ faceIDs ]
