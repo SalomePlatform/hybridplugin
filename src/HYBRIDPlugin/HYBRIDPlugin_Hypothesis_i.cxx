@@ -283,7 +283,7 @@ CORBA::Boolean HYBRIDPlugin_Hypothesis_i::GetToMakeGroupsOfDomains()
 void HYBRIDPlugin_Hypothesis_i::SetMaximumMemory(CORBA::Double MB)
 {
   if ( MB == 0 )
-    THROW_SALOME_CORBA_EXCEPTION( "Invalid memory size",SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Invalid memory size",SALOME_CMOD::BAD_PARAM );
   ASSERT(myBaseImpl);
   this->GetImpl()->SetMaximumMemory(MB);
   SMESH::TPythonDump() << _this() << ".SetMaximumMemory( " << MB << " )";
@@ -306,7 +306,7 @@ CORBA::Double HYBRIDPlugin_Hypothesis_i::GetMaximumMemory()
 void HYBRIDPlugin_Hypothesis_i::SetInitialMemory(CORBA::Double MB)
 {
   if ( MB == 0 )
-    THROW_SALOME_CORBA_EXCEPTION( "Invalid memory size",SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Invalid memory size",SALOME_CMOD::BAD_PARAM );
   ASSERT(myBaseImpl);
   this->GetImpl()->SetInitialMemory(MB);
   SMESH::TPythonDump() << _this() << ".SetInitialMemory( " << MB << " )";
@@ -332,7 +332,7 @@ void HYBRIDPlugin_Hypothesis_i::SetOptimizationLevel(CORBA::Short level)
       (::HYBRIDPlugin_Hypothesis::OptimizationLevel) level;
   if ( l < ::HYBRIDPlugin_Hypothesis::None ||
        l > ::HYBRIDPlugin_Hypothesis::Strong )
-    THROW_SALOME_CORBA_EXCEPTION( "Invalid optimization level",SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Invalid optimization level",SALOME_CMOD::BAD_PARAM );
     
   ASSERT(myBaseImpl);
   this->GetImpl()->SetOptimizationLevel(l);
@@ -359,7 +359,7 @@ void HYBRIDPlugin_Hypothesis_i::SetCollisionMode(CORBA::Short level)
       (::HYBRIDPlugin_Hypothesis::CollisionMode) level;
   if ( l < ::HYBRIDPlugin_Hypothesis::Decrease ||
        l > ::HYBRIDPlugin_Hypothesis::Stop )
-    THROW_SALOME_CORBA_EXCEPTION( "Invalid collision mode",SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Invalid collision mode",SALOME_CMOD::BAD_PARAM );
     
   ASSERT(myBaseImpl);
   this->GetImpl()->SetCollisionMode(l);
@@ -381,7 +381,7 @@ CORBA::Short HYBRIDPlugin_Hypothesis_i::GetCollisionMode()
 void HYBRIDPlugin_Hypothesis_i::SetWorkingDirectory(const char* path)
 {
   if (!path )
-    THROW_SALOME_CORBA_EXCEPTION( "Null working directory",SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Null working directory",SALOME_CMOD::BAD_PARAM );
 
   std::string file(path);
   const char lastChar = *file.rbegin();
@@ -433,7 +433,7 @@ void HYBRIDPlugin_Hypothesis_i::SetVerboseLevel(CORBA::Short level)
 {
   if (level < 0 || level > 10 )
     THROW_SALOME_CORBA_EXCEPTION( "Invalid verbose level, valid range is [0-10]",
-                                  SALOME::BAD_PARAM );
+                                  SALOME_CMOD::BAD_PARAM );
   ASSERT(myBaseImpl);
   this->GetImpl()->SetVerboseLevel(level);
   SMESH::TPythonDump() << _this() << ".SetVerboseLevel( " << level << " )";
@@ -621,9 +621,9 @@ void HYBRIDPlugin_Hypothesis_i::SetOptionValue(const char* optionName, const cha
       }
     }
   } catch (const std::invalid_argument& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -636,9 +636,9 @@ char* HYBRIDPlugin_Hypothesis_i::GetOptionValue(const char* optionName)
     bool isDefault;
     return CORBA::string_dup(this->GetImpl()->GetOptionValue(optionName,&isDefault).c_str());
   } catch (const std::invalid_argument& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   } catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
   return 0;
 }
@@ -786,7 +786,7 @@ void HYBRIDPlugin_Hypothesis_i::SetAdvancedOption(const char* optionsAndValues)
     else
     {
       if ( nbPairs > 0 )
-        THROW_SALOME_CORBA_EXCEPTION( "Uneven number of options and values" ,SALOME::BAD_PARAM );
+        THROW_SALOME_CORBA_EXCEPTION( "Uneven number of options and values" ,SALOME_CMOD::BAD_PARAM );
       AddOption( option.c_str(), "" );
     }
   }
@@ -859,7 +859,7 @@ char* HYBRIDPlugin_Hypothesis_i::GetAdvancedOption()
 void HYBRIDPlugin_Hypothesis_i::SetGradation(CORBA::Double gradation)
 {
   if (gradation <= 1)
-    THROW_SALOME_CORBA_EXCEPTION( "The volumic gradation must be > 1",SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "The volumic gradation must be > 1",SALOME_CMOD::BAD_PARAM );
   ASSERT(myBaseImpl);
   this->GetImpl()->SetGradation(gradation);
   if (gradation != this->GetImpl()->DefaultGradation()) {
@@ -924,7 +924,7 @@ void HYBRIDPlugin_Hypothesis_i::SetBoundaryLayersGrowth(CORBA::Short level)
       (::HYBRIDPlugin_Hypothesis::BoundaryLayersGrowth) level;
   if ( l < ::HYBRIDPlugin_Hypothesis::Layer_Growth_Inward ||
        l > ::HYBRIDPlugin_Hypothesis::Layer_Growth_Outward )
-    THROW_SALOME_CORBA_EXCEPTION( "Invalid BoundaryLayersGrowth mode",SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Invalid BoundaryLayersGrowth mode",SALOME_CMOD::BAD_PARAM );
     
   ASSERT(myBaseImpl);
   this->GetImpl()->SetBoundaryLayersGrowth(l);
@@ -949,7 +949,7 @@ void HYBRIDPlugin_Hypothesis_i::SetElementGeneration(CORBA::Short level)
       (::HYBRIDPlugin_Hypothesis::ElementGeneration) level;
   if ( l < ::HYBRIDPlugin_Hypothesis::Generation_Tetra_Dominant ||
        l > ::HYBRIDPlugin_Hypothesis::Generation_Extrusion_Only )
-    THROW_SALOME_CORBA_EXCEPTION( "Invalid ElementGeneration mode",SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Invalid ElementGeneration mode",SALOME_CMOD::BAD_PARAM );
     
   ASSERT(myBaseImpl);
   this->GetImpl()->SetElementGeneration(l);
@@ -1131,7 +1131,7 @@ bool HYBRIDPlugin_Hypothesis_i::SetEnforcedVertexGeom(GEOM::GEOM_Object_ptr theV
   ASSERT(myBaseImpl);
   
   if ((theVertex->GetShapeType() != GEOM::VERTEX) && (theVertex->GetShapeType() != GEOM::COMPOUND)) {
-    THROW_SALOME_CORBA_EXCEPTION("theVertex shape type is not VERTEX or COMPOUND", SALOME::BAD_PARAM);
+    THROW_SALOME_CORBA_EXCEPTION("theVertex shape type is not VERTEX or COMPOUND", SALOME_CMOD::BAD_PARAM);
   }
   
   std::string theVertexEntry = theVertex->GetStudyEntry();
@@ -1153,7 +1153,7 @@ bool HYBRIDPlugin_Hypothesis_i::SetEnforcedVertexGeom(GEOM::GEOM_Object_ptr theV
       theVertexEntry = theSVertex->GetID();
   }
   if (theVertexEntry.empty())
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
 
   if (theVertex->GetShapeType() == GEOM::VERTEX) {
     GEOM::GEOM_IMeasureOperations_var measureOp = geomGen->GetIMeasureOperations();
@@ -1174,7 +1174,7 @@ bool HYBRIDPlugin_Hypothesis_i::SetEnforcedVertexGeomWithGroup(GEOM::GEOM_Object
   
   if ((theVertex->GetShapeType() != GEOM::VERTEX) && (theVertex->GetShapeType() != GEOM::COMPOUND)) {
     MESSAGE("theVertex shape type is not VERTEX or COMPOUND");
-    THROW_SALOME_CORBA_EXCEPTION("theVertex shape type is not VERTEX or COMPOUND", SALOME::BAD_PARAM);
+    THROW_SALOME_CORBA_EXCEPTION("theVertex shape type is not VERTEX or COMPOUND", SALOME_CMOD::BAD_PARAM);
   }
   
   std::string theVertexEntry = theVertex->GetStudyEntry();
@@ -1196,7 +1196,7 @@ bool HYBRIDPlugin_Hypothesis_i::SetEnforcedVertexGeomWithGroup(GEOM::GEOM_Object
       theVertexEntry = theSVertex->GetID();
   }
   if (theVertexEntry.empty())
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
 
   if (theVertex->GetShapeType() == GEOM::VERTEX) {
     GEOM::GEOM_IMeasureOperations_var measureOp = geomGen->GetIMeasureOperations();
@@ -1298,15 +1298,15 @@ CORBA::Double HYBRIDPlugin_Hypothesis_i::GetEnforcedVertex(CORBA::Double x, CORB
     return isDone;
   }
   catch (const std::invalid_argument& ex) {
-    SALOME::ExceptionStruct ExDescription;
+    SALOME_CMOD::ExceptionStruct ExDescription;
     ExDescription.text = ex.what();
-    ExDescription.type = SALOME::BAD_PARAM;
+    ExDescription.type = SALOME_CMOD::BAD_PARAM;
     ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
     ExDescription.lineNumber = 513;
-    throw SALOME::SALOME_Exception(ExDescription);
+    throw SALOME_CMOD::SALOME_Exception(ExDescription);
   }
   catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -1320,7 +1320,7 @@ CORBA::Double HYBRIDPlugin_Hypothesis_i::GetEnforcedVertexGeom(GEOM::GEOM_Object
   
   if ((theVertex->GetShapeType() != GEOM::VERTEX) && (theVertex->GetShapeType() != GEOM::COMPOUND)) {
     MESSAGE("theVertex shape type is not VERTEX or COMPOUND");
-    THROW_SALOME_CORBA_EXCEPTION("theVertex shape type is not VERTEX or COMPOUND", SALOME::BAD_PARAM);
+    THROW_SALOME_CORBA_EXCEPTION("theVertex shape type is not VERTEX or COMPOUND", SALOME_CMOD::BAD_PARAM);
   }
   
   std::string theVertexEntry = theVertex->GetStudyEntry();
@@ -1337,7 +1337,7 @@ CORBA::Double HYBRIDPlugin_Hypothesis_i::GetEnforcedVertexGeom(GEOM::GEOM_Object
       theVertexEntry = theSVertex->GetID();
   }
   if (theVertexEntry.empty())
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
 
   std::string theVertexName = theVertex->GetName();
   
@@ -1347,15 +1347,15 @@ CORBA::Double HYBRIDPlugin_Hypothesis_i::GetEnforcedVertexGeom(GEOM::GEOM_Object
     return isDone;
   }
   catch (const std::invalid_argument& ex) {
-    SALOME::ExceptionStruct ExDescription;
+    SALOME_CMOD::ExceptionStruct ExDescription;
     ExDescription.text = ex.what();
-    ExDescription.type = SALOME::BAD_PARAM;
+    ExDescription.type = SALOME_CMOD::BAD_PARAM;
     ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
     ExDescription.lineNumber = 538;
-    throw SALOME::SALOME_Exception(ExDescription);
+    throw SALOME_CMOD::SALOME_Exception(ExDescription);
   }
   catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -1414,15 +1414,15 @@ bool HYBRIDPlugin_Hypothesis_i::RemoveEnforcedVertex(CORBA::Double x, CORBA::Dou
     return res;
   }
   catch (const std::invalid_argument& ex) {
-    SALOME::ExceptionStruct ExDescription;
+    SALOME_CMOD::ExceptionStruct ExDescription;
     ExDescription.text = ex.what();
-    ExDescription.type = SALOME::BAD_PARAM;
+    ExDescription.type = SALOME_CMOD::BAD_PARAM;
     ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
     ExDescription.lineNumber = 625;
-    throw SALOME::SALOME_Exception(ExDescription);
+    throw SALOME_CMOD::SALOME_Exception(ExDescription);
   }
   catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -1432,7 +1432,7 @@ bool HYBRIDPlugin_Hypothesis_i::RemoveEnforcedVertexGeom(GEOM::GEOM_Object_ptr t
   
   if ((theVertex->GetShapeType() != GEOM::VERTEX) && (theVertex->GetShapeType() != GEOM::COMPOUND)) {
     MESSAGE("theVertex shape type is not VERTEX or COMPOUND");
-    THROW_SALOME_CORBA_EXCEPTION("theVertex shape type is not VERTEX or COMPOUND", SALOME::BAD_PARAM);
+    THROW_SALOME_CORBA_EXCEPTION("theVertex shape type is not VERTEX or COMPOUND", SALOME_CMOD::BAD_PARAM);
   }
   
   std::string theVertexEntry = theVertex->GetStudyEntry();
@@ -1449,7 +1449,7 @@ bool HYBRIDPlugin_Hypothesis_i::RemoveEnforcedVertexGeom(GEOM::GEOM_Object_ptr t
       theVertexEntry = theSVertex->GetID();
   }
   if (theVertexEntry.empty())
-    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( "Geom object is not published in study" ,SALOME_CMOD::BAD_PARAM );
   
   try {
     bool res = this->GetImpl()->RemoveEnforcedVertex(0,0,0, theVertexEntry.c_str());
@@ -1457,15 +1457,15 @@ bool HYBRIDPlugin_Hypothesis_i::RemoveEnforcedVertexGeom(GEOM::GEOM_Object_ptr t
     return res;
   }
   catch (const std::invalid_argument& ex) {
-    SALOME::ExceptionStruct ExDescription;
+    SALOME_CMOD::ExceptionStruct ExDescription;
     ExDescription.text = ex.what();
-    ExDescription.type = SALOME::BAD_PARAM;
+    ExDescription.type = SALOME_CMOD::BAD_PARAM;
     ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
     ExDescription.lineNumber = 648;
-    throw SALOME::SALOME_Exception(ExDescription);
+    throw SALOME_CMOD::SALOME_Exception(ExDescription);
   }
   catch (SALOME_Exception& ex) {
-    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+    THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
   }
 }
 
@@ -1533,12 +1533,12 @@ bool HYBRIDPlugin_Hypothesis_i::SetEnforcedMeshWithGroup(SMESH::SMESH_IDSource_p
 // #if HYBRID_VERSION >= 42
   return p_SetEnforcedMesh(theSource, theType, "", theGroupName);
 // #else
-//   SALOME::ExceptionStruct ExDescription;
+//   SALOME_CMOD::ExceptionStruct ExDescription;
 //   ExDescription.text = "Bad version of HYBRID. It must >= 4.2.";
-//   ExDescription.type = SALOME::BAD_PARAM;
+//   ExDescription.type = SALOME_CMOD::BAD_PARAM;
 //   ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
 //   ExDescription.lineNumber = 719;
-//   throw SALOME::SALOME_Exception(ExDescription);
+//   throw SALOME_CMOD::SALOME_Exception(ExDescription);
 // #endif
 }
 
@@ -1550,12 +1550,12 @@ bool HYBRIDPlugin_Hypothesis_i::SetEnforcedMesh(SMESH::SMESH_IDSource_ptr theSou
 // #if HYBRID_VERSION >= 42
   return p_SetEnforcedMesh(theSource, theType);
 // #else
-//   SALOME::ExceptionStruct ExDescription;
+//   SALOME_CMOD::ExceptionStruct ExDescription;
 //   ExDescription.text = "Bad version of HYBRID. It must >= 4.2.";
-//   ExDescription.type = SALOME::BAD_PARAM;
+//   ExDescription.type = SALOME_CMOD::BAD_PARAM;
 //   ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
 //   ExDescription.lineNumber = 750;
-//   throw SALOME::SALOME_Exception(ExDescription);
+//   throw SALOME_CMOD::SALOME_Exception(ExDescription);
 // #endif
 }
 
@@ -1567,12 +1567,12 @@ bool HYBRIDPlugin_Hypothesis_i::SetEnforcedMeshSizeWithGroup(SMESH::SMESH_IDSour
 // #if HYBRID_VERSION >= 42
   return p_SetEnforcedMesh(theSource, theType, "", theGroupName);
 // #else
-//   SALOME::ExceptionStruct ExDescription;
+//   SALOME_CMOD::ExceptionStruct ExDescription;
 //   ExDescription.text = "Bad version of HYBRID. It must >= 4.2.";
-//   ExDescription.type = SALOME::BAD_PARAM;
+//   ExDescription.type = SALOME_CMOD::BAD_PARAM;
 //   ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
 //   ExDescription.lineNumber = 750;
-//   throw SALOME::SALOME_Exception(ExDescription);
+//   throw SALOME_CMOD::SALOME_Exception(ExDescription);
 // #endif
 }
 
@@ -1584,12 +1584,12 @@ bool HYBRIDPlugin_Hypothesis_i::SetEnforcedMeshSize(SMESH::SMESH_IDSource_ptr th
 // #if HYBRID_VERSION >= 42
   return p_SetEnforcedMesh(theSource, theType);
 // #else
-//   SALOME::ExceptionStruct ExDescription;
+//   SALOME_CMOD::ExceptionStruct ExDescription;
 //   ExDescription.text = "Bad version of HYBRID. It must >= 4.2.";
-//   ExDescription.type = SALOME::BAD_PARAM;
+//   ExDescription.type = SALOME_CMOD::BAD_PARAM;
 //   ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
 //   ExDescription.lineNumber = 750;
-//   throw SALOME::SALOME_Exception(ExDescription);
+//   throw SALOME_CMOD::SALOME_Exception(ExDescription);
 // #endif
 }
 
@@ -1599,12 +1599,12 @@ bool HYBRIDPlugin_Hypothesis_i::p_SetEnforcedMesh(SMESH::SMESH_IDSource_ptr theS
   
   if (CORBA::is_nil( theSource ))
   {
-    SALOME::ExceptionStruct ExDescription;
+    SALOME_CMOD::ExceptionStruct ExDescription;
     ExDescription.text = "The source mesh CORBA object is NULL";
-    ExDescription.type = SALOME::BAD_PARAM;
+    ExDescription.type = SALOME_CMOD::BAD_PARAM;
     ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
     ExDescription.lineNumber = 840;
-    throw SALOME::SALOME_Exception(ExDescription);
+    throw SALOME_CMOD::SALOME_Exception(ExDescription);
   }
   
   switch (theType) {
@@ -1621,12 +1621,12 @@ bool HYBRIDPlugin_Hypothesis_i::p_SetEnforcedMesh(SMESH::SMESH_IDSource_ptr theS
   if ( types->length() >= 1 && types[types->length()-1] <  theType)
   {
     return false;
-//     SALOME::ExceptionStruct ExDescription;
+//     SALOME_CMOD::ExceptionStruct ExDescription;
 //     ExDescription.text = "The source mesh has bad type";
-//     ExDescription.type = SALOME::BAD_PARAM;
+//     ExDescription.type = SALOME_CMOD::BAD_PARAM;
 //     ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
 //     ExDescription.lineNumber = 840;
-//     throw SALOME::SALOME_Exception(ExDescription);
+//     throw SALOME_CMOD::SALOME_Exception(ExDescription);
   }
 
 
@@ -1657,15 +1657,15 @@ bool HYBRIDPlugin_Hypothesis_i::p_SetEnforcedMesh(SMESH::SMESH_IDSource_ptr theS
       return res;
     }
     catch (const std::invalid_argument& ex) {
-      SALOME::ExceptionStruct ExDescription;
+      SALOME_CMOD::ExceptionStruct ExDescription;
       ExDescription.text = ex.what();
-      ExDescription.type = SALOME::BAD_PARAM;
+      ExDescription.type = SALOME_CMOD::BAD_PARAM;
       ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
       ExDescription.lineNumber = 840;
-      throw SALOME::SALOME_Exception(ExDescription);
+      throw SALOME_CMOD::SALOME_Exception(ExDescription);
     }
     catch (SALOME_Exception& ex) {
-      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
     }
   }
   else if (theGroup_i)// && types->length() == 1 && types[0] == theType)
@@ -1683,15 +1683,15 @@ bool HYBRIDPlugin_Hypothesis_i::p_SetEnforcedMesh(SMESH::SMESH_IDSource_ptr theS
       return res;
     }
     catch (const std::invalid_argument& ex) {
-      SALOME::ExceptionStruct ExDescription;
+      SALOME_CMOD::ExceptionStruct ExDescription;
       ExDescription.text = ex.what();
-      ExDescription.type = SALOME::BAD_PARAM;
+      ExDescription.type = SALOME_CMOD::BAD_PARAM;
       ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
       ExDescription.lineNumber = 840;
-      throw SALOME::SALOME_Exception(ExDescription);
+      throw SALOME_CMOD::SALOME_Exception(ExDescription);
     }
     catch (SALOME_Exception& ex) {
-      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
     }
   }
   else if (theGroupOnGeom_i)// && types->length() == 1 && types[0] == theType)
@@ -1709,15 +1709,15 @@ bool HYBRIDPlugin_Hypothesis_i::p_SetEnforcedMesh(SMESH::SMESH_IDSource_ptr theS
         return res;
       }
       catch (const std::invalid_argument& ex) {
-        SALOME::ExceptionStruct ExDescription;
+        SALOME_CMOD::ExceptionStruct ExDescription;
       ExDescription.text = ex.what();
-      ExDescription.type = SALOME::BAD_PARAM;
+      ExDescription.type = SALOME_CMOD::BAD_PARAM;
       ExDescription.sourceFile = "HYBRIDPlugin_Hypothesis_i.cxx";
       ExDescription.lineNumber = 840;
-      throw SALOME::SALOME_Exception(ExDescription);
+      throw SALOME_CMOD::SALOME_Exception(ExDescription);
     }
     catch (SALOME_Exception& ex) {
-      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME::BAD_PARAM );
+      THROW_SALOME_CORBA_EXCEPTION( ex.what() ,SALOME_CMOD::BAD_PARAM );
     }
   }
   return false;
