@@ -1408,7 +1408,7 @@ bool HYBRIDPluginGUI_HypothesisCreator::checkParams(QString& msg) const
     try {
       h->SetOptionValue( name.toLatin1().constData(), value.toLatin1().constData() );
     }
-    catch ( const SALOME_CMOD::SALOME_Exception& ex )
+    catch ( const SALOME::SALOME_Exception& ex )
     {
       msg = ex.details.text.in();
       ok = false;
@@ -1808,7 +1808,7 @@ bool HYBRIDPluginGUI_HypothesisCreator::storeParamsToHypo( const HYBRIDHypothesi
 //     std::cout << "Exception: " << ex.what() << std::endl;
 //     throw ex;
 //   }
-  catch ( const SALOME_CMOD::SALOME_Exception& ex )
+  catch ( const SALOME::SALOME_Exception& ex )
   {
     SalomeApp_Tools::QtCatchCorbaException( ex );
     ok = false;

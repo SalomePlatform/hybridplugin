@@ -121,36 +121,36 @@ module HYBRIDPlugin
      * Maximal size of memory to be used by the algorithm (in Megabytes).
      * Negative value means not to use this option
      */
-    void SetMaximumMemory(in double MB) raises (SALOME_CMOD::SALOME_Exception);
+    void SetMaximumMemory(in double MB) raises (SALOME::SALOME_Exception);
     double GetMaximumMemory();
     /*!
      * Initial size of memory to be used by the algorithm (in Megabytes) in
      * automatic memory adjustment mode. Default is zero.
      * Negative value means not to use this option
      */
-    void SetInitialMemory(in double MB) raises (SALOME_CMOD::SALOME_Exception);
+    void SetInitialMemory(in double MB) raises (SALOME::SALOME_Exception);
     double GetInitialMemory();
     /*!
      * Optimization level: 0-none, 1-light, 2-medium, 3-strong. Default is medium
      */
-    void SetOptimizationLevel(in short level) raises (SALOME_CMOD::SALOME_Exception);
+    void SetOptimizationLevel(in short level) raises (SALOME::SALOME_Exception);
     short GetOptimizationLevel();
 
 
     /*!
      * Collision mode: 0-decrease, 1-stop. Default is decrease
      */
-    void SetCollisionMode(in short level) raises (SALOME_CMOD::SALOME_Exception);
+    void SetCollisionMode(in short level) raises (SALOME::SALOME_Exception);
     short GetCollisionMode();
     /*!
      * BoundaryLayersGrowth: 0-Layer_Growth_Inward, 1-Layer_Growth_Outward. Default is Layer_Growth_Inward
      */
-    void SetBoundaryLayersGrowth(in short level) raises (SALOME_CMOD::SALOME_Exception);
+    void SetBoundaryLayersGrowth(in short level) raises (SALOME::SALOME_Exception);
     short GetBoundaryLayersGrowth();
     /*!
      * ElementGeneration: 0-Generation_Tetra_Dominant, 1-Generation_Hexa_Dominant, 2-Generation_Cartesian_Core. Default is Generation_Tetra_Dominant
      */
-    void SetElementGeneration(in short level) raises (SALOME_CMOD::SALOME_Exception);
+    void SetElementGeneration(in short level) raises (SALOME::SALOME_Exception);
     short GetElementGeneration();
     
     /*!
@@ -168,31 +168,31 @@ module HYBRIDPlugin
     /*!
      * To set height of the first layer.
      */
-    void SetHeightFirstLayer(in double HFL) raises (SALOME_CMOD::SALOME_Exception);
+    void SetHeightFirstLayer(in double HFL) raises (SALOME::SALOME_Exception);
     double GetHeightFirstLayer();
     /*!
      * To set boundary layers coefficient of geometric progression.
      * Default is 1.0
      */
-    void SetBoundaryLayersProgression(in double BLP) raises (SALOME_CMOD::SALOME_Exception);
+    void SetBoundaryLayersProgression(in double BLP) raises (SALOME::SALOME_Exception);
     double GetBoundaryLayersProgression();
     /*!
      * To set core size.
      * Default is 0.0
      */
-    void SetCoreSize(in double CS) raises (SALOME_CMOD::SALOME_Exception);
+    void SetCoreSize(in double CS) raises (SALOME::SALOME_Exception);
     double GetCoreSize();
     /*!
      * To set multinormals angle threshold at opening ridges.
      * Default is 30.0
      */
-    void SetMultinormalsAngle(in double MNA) raises (SALOME_CMOD::SALOME_Exception);
+    void SetMultinormalsAngle(in double MNA) raises (SALOME::SALOME_Exception);
     double GetMultinormalsAngle();
     /*!
      * To set number of boundary layers.
      * Default is 1
      */
-    void SetNbOfBoundaryLayers(in short NBL) raises (SALOME_CMOD::SALOME_Exception);
+    void SetNbOfBoundaryLayers(in short NBL) raises (SALOME::SALOME_Exception);
     short GetNbOfBoundaryLayers();
     
  
@@ -200,7 +200,7 @@ module HYBRIDPlugin
     /*!
      * Path to working directory
      */
-    void SetWorkingDirectory(in string path) raises (SALOME_CMOD::SALOME_Exception);
+    void SetWorkingDirectory(in string path) raises (SALOME::SALOME_Exception);
     string GetWorkingDirectory();
     /*!
      * To keep working files or remove them. Log file remains in case of errors anyway.
@@ -247,14 +247,14 @@ module HYBRIDPlugin
      * Set advanced option value
      */
     void SetOptionValue(in string optionName,
-                        in string optionValue) raises (SALOME_CMOD::SALOME_Exception);
-    string GetOptionValue(in string optionName) raises (SALOME_CMOD::SALOME_Exception);
+                        in string optionValue) raises (SALOME::SALOME_Exception);
+    string GetOptionValue(in string optionName) raises (SALOME::SALOME_Exception);
     void UnsetOption(in string optionName);
     /*!
      * Adds custom advanced option and its value
      */
     void SetAdvancedOption(in string optionsAndValues) // in a form "option_1 v1 option_2 v2'"
-      raises (SALOME_CMOD::SALOME_Exception);
+      raises (SALOME::SALOME_Exception);
     string GetAdvancedOption();
     void AddOption(in string optionName, in string optionValue);
     string GetOption(in string optionName);
@@ -273,7 +273,7 @@ module HYBRIDPlugin
      * Set option values each in the form "option_name[:option_value][:option_type]".
      * Note: the method is mostly for interaction with GUI.
      */
-    void SetOptionValues(in string_array options) raises (SALOME_CMOD::SALOME_Exception);
+    void SetOptionValues(in string_array options) raises (SALOME::SALOME_Exception);
     void SetAdvancedOptionValues(in string_array options);
 
     /*!
@@ -294,16 +294,16 @@ module HYBRIDPlugin
     /*!
      * To set an enforced vertex
      */
-    boolean SetEnforcedVertex(in double x, in double y, in double z, in double size) raises (SALOME_CMOD::SALOME_Exception);
-    boolean SetEnforcedVertexNamed(in double x, in double y, in double z, in double size, in string vertexName) raises (SALOME_CMOD::SALOME_Exception);
-    boolean SetEnforcedVertexWithGroup(in double x, in double y, in double z, in double size, in string groupName) raises (SALOME_CMOD::SALOME_Exception);
-    boolean SetEnforcedVertexNamedWithGroup(in double x, in double y, in double z, in double size, in string vertexName, in string groupName) raises (SALOME_CMOD::SALOME_Exception);
-    boolean SetEnforcedVertexGeom(in GEOM::GEOM_Object theVertex, in double size) raises (SALOME_CMOD::SALOME_Exception);
-    boolean SetEnforcedVertexGeomWithGroup(in GEOM::GEOM_Object theVertex, in double size, in string groupName) raises (SALOME_CMOD::SALOME_Exception);
-    double GetEnforcedVertex(in double x, in double y, in double z) raises (SALOME_CMOD::SALOME_Exception);
-    double GetEnforcedVertexGeom(in GEOM::GEOM_Object theVertex) raises (SALOME_CMOD::SALOME_Exception);
-    boolean RemoveEnforcedVertex(in double x, in double y, in double z) raises (SALOME_CMOD::SALOME_Exception);
-    boolean RemoveEnforcedVertexGeom(in GEOM::GEOM_Object theVertex) raises (SALOME_CMOD::SALOME_Exception);
+    boolean SetEnforcedVertex(in double x, in double y, in double z, in double size) raises (SALOME::SALOME_Exception);
+    boolean SetEnforcedVertexNamed(in double x, in double y, in double z, in double size, in string vertexName) raises (SALOME::SALOME_Exception);
+    boolean SetEnforcedVertexWithGroup(in double x, in double y, in double z, in double size, in string groupName) raises (SALOME::SALOME_Exception);
+    boolean SetEnforcedVertexNamedWithGroup(in double x, in double y, in double z, in double size, in string vertexName, in string groupName) raises (SALOME::SALOME_Exception);
+    boolean SetEnforcedVertexGeom(in GEOM::GEOM_Object theVertex, in double size) raises (SALOME::SALOME_Exception);
+    boolean SetEnforcedVertexGeomWithGroup(in GEOM::GEOM_Object theVertex, in double size, in string groupName) raises (SALOME::SALOME_Exception);
+    double GetEnforcedVertex(in double x, in double y, in double z) raises (SALOME::SALOME_Exception);
+    double GetEnforcedVertexGeom(in GEOM::GEOM_Object theVertex) raises (SALOME::SALOME_Exception);
+    boolean RemoveEnforcedVertex(in double x, in double y, in double z) raises (SALOME::SALOME_Exception);
+    boolean RemoveEnforcedVertexGeom(in GEOM::GEOM_Object theVertex) raises (SALOME::SALOME_Exception);
     HYBRIDEnforcedVertexList GetEnforcedVertices();
     void ClearEnforcedVertices();
    /*!
@@ -311,14 +311,14 @@ module HYBRIDPlugin
     */
     boolean p_SetEnforcedVertex(in double size, in double x, in double y, in double z,
                                 in string theVertexName, in string theVertexEntry, in string groupName,
-                                in boolean isCompound) raises (SALOME_CMOD::SALOME_Exception);
+                                in boolean isCompound) raises (SALOME::SALOME_Exception);
     
-    boolean SetEnforcedMesh(in SMESH::SMESH_IDSource theSource, in SMESH::ElementType elementType) raises (SALOME_CMOD::SALOME_Exception);
-    boolean SetEnforcedMeshWithGroup(in SMESH::SMESH_IDSource theSource, in SMESH::ElementType elementType, in string groupName) raises (SALOME_CMOD::SALOME_Exception);
+    boolean SetEnforcedMesh(in SMESH::SMESH_IDSource theSource, in SMESH::ElementType elementType) raises (SALOME::SALOME_Exception);
+    boolean SetEnforcedMeshWithGroup(in SMESH::SMESH_IDSource theSource, in SMESH::ElementType elementType, in string groupName) raises (SALOME::SALOME_Exception);
     
     /* OBSOLETE FUNCTIONS */
-    boolean SetEnforcedMeshSize(in SMESH::SMESH_IDSource theSource, in SMESH::ElementType elementType, in double size) raises (SALOME_CMOD::SALOME_Exception);
-    boolean SetEnforcedMeshSizeWithGroup(in SMESH::SMESH_IDSource theSource, in SMESH::ElementType elementType, in double size, in string groupName) raises (SALOME_CMOD::SALOME_Exception);
+    boolean SetEnforcedMeshSize(in SMESH::SMESH_IDSource theSource, in SMESH::ElementType elementType, in double size) raises (SALOME::SALOME_Exception);
+    boolean SetEnforcedMeshSizeWithGroup(in SMESH::SMESH_IDSource theSource, in SMESH::ElementType elementType, in double size, in string groupName) raises (SALOME::SALOME_Exception);
     /* OBSOLETE FUNCTIONS */
     
     HYBRIDEnforcedMeshList GetEnforcedMeshes();
@@ -327,7 +327,7 @@ module HYBRIDPlugin
    /*!
     * Set/get/unset an enforced vertex (private method for GUI)
     */
-    boolean p_SetEnforcedMesh(in SMESH::SMESH_IDSource theSource, in SMESH::ElementType elementType, in string name, in string groupName) raises (SALOME_CMOD::SALOME_Exception);
+    boolean p_SetEnforcedMesh(in SMESH::SMESH_IDSource theSource, in SMESH::ElementType elementType, in string name, in string groupName) raises (SALOME::SALOME_Exception);
   };
 };
 

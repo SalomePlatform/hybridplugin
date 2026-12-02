@@ -19,7 +19,7 @@
 #
 
 import sys
-from salome.kernel import salome
+import salome
 
 salome.salome_init()
 
@@ -27,10 +27,10 @@ salome.salome_init()
 ### GEOM component
 ###
 
-from salome.kernel import GEOM
+import GEOM
 from salome.geom import geomBuilder
 import math
-from salome.kernel import SALOMEDS
+import SALOMEDS
 
 
 geompy = geomBuilder.New()
@@ -95,10 +95,10 @@ face = geompy.MakeFace(wire, 1, theName="face")
 ### SMESH component
 ###
 
-from salome.kernel import SMESH, SALOMEDS
+import  SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 
-from salome.kernel.StdMeshers import StdMeshersBuilder
+from salome.StdMeshers import StdMeshersBuilder
 
 smesh = smeshBuilder.New()
 

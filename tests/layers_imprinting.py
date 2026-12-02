@@ -19,7 +19,7 @@
 #
 
 import sys
-from salome.kernel import salome
+import salome
 
 salome.salome_init()
 
@@ -27,10 +27,10 @@ salome.salome_init()
 ### GEOM component
 ###
 
-from salome.kernel import GEOM
+import GEOM
 from salome.geom import geomBuilder
 import math
-from salome.kernel import SALOMEDS
+import SALOMEDS
 
 
 geompy = geomBuilder.New()
@@ -95,11 +95,11 @@ shape_volume = geompy.BasicProperties(piquage)[2]
 ### SMESH component
 ###
 
-from salome.kernel import SMESH, SALOMEDS
+import  SMESH, SALOMEDS
 from salome.smesh import smeshBuilder
 
-from salome.kernel.StdMeshers import StdMeshersBuilder
-from salome.kernel.HYBRIDPlugin import HYBRIDPluginBuilder
+from salome.StdMeshers import StdMeshersBuilder
+from salome.HYBRIDPlugin import HYBRIDPluginBuilder
 
 smesh = smeshBuilder.New()
 
